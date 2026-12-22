@@ -1,4 +1,0 @@
-pymupdf==2.3
-pikepdf==10.18.5
-Pillow==13.0.0
-jsonschema==4.26.0

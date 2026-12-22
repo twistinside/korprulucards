@@ -50,6 +50,7 @@
       "weapons": [
         {
           "name": "C-14 RIFLE",
+          "aliases": ["C-14 RIFFLE"],
           "range": "12",
           "target": "All",
           "roa": "2",

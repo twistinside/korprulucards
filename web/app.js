@@ -1,4 +1,5 @@
-"use strict";
+import {describe,library,render} from "./browser.mjs";
+import { active, applying, choices, choose, clearChoices, moveToFront, previewFace, setFront, setMode } from "./loadout.mjs";
 const $ = selector => document.querySelector(selector);
 const make = (tag, cls, text) => {
   const el = document.createElement(tag);
@@ -26,7 +27,7 @@ function error(message) {
   $("#error").hidden = !message;
   $("#error").textContent = message || "";
 }
-let units, drafts, index = 0, face = "unit", tab = "Details";
+let units, drafts, index = 0, face = "unit", tab = "Loadout";
 let generation = 0, timer, previewURL, modalURL, smallFields = [];
 const current = () => drafts[index];
 const fresh = i => structuredClone(units[i].card);
@@ -46,13 +47,6 @@ function portrait(i,src) {
 function status(text, warn=false) {
   $("#status").classList.toggle("warn",warn);
   $("#status").textContent = text;
-}
-async function render(data, endpoint="preview") {
-  const result = await fetch("/api/"+endpoint, {
-    method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(data)
-  });
-  if (!result.ok) throw Error(await result.text());
-  return {blob:await result.blob(), small:(result.headers.get("X-Small-Fields") || "").split(",").filter(Boolean)};
 }
 function update(delay=0) {
   const id = ++generation;
@@ -90,7 +84,8 @@ function update(delay=0) {
 }
 function showFocus(field) {
   const box = $("#focusBox");
-  const coords = field && units[index].boxes[field.key]?.[face];
+  const coords = field && !(active(current()) && field.key.startsWith(face+"."))
+    && units[index].boxes[field.key]?.[face];
   box.hidden = !coords;
   if (!coords) return;
   const [l,t,r,b] = coords;
@@ -131,7 +126,7 @@ function addField(group, field) {
     obj[leaf] = Array.isArray(raw) ? input.value.split(",").map(s=>s.trim()).filter(Boolean)
       : key==="combat" ? (input.value.trim() ? Number(input.value) || input.value : null)
       : input.value;
-    if (key==="faction") {
+    if (key==="faction" || key==="combat") {
       units[index].boxes={};
     }
     if (key==="name") {
@@ -177,13 +172,116 @@ function addArt(group) {
     group.append(label);
   });
 }
+function loadoutPanel(panel, card, rows) {
+  const enabled = active(card);
+  const apply = applying(card);
+  const front = moveToFront(card);
+  const count = rows.filter(r => r.item.selected).length;
+  const weapons = rows.some(r => r.weapon);
+  const controls = make("section", "loadout");
+  panel.append(controls);
+
+  function change(key, preferredFace = face) {
+    const offset = panel.scrollTop;
+    face = preferredFace;
+    refresh();
+    panel.scrollTop = offset;
+    panel.querySelector('[data-choice="'+key+'"]')?.focus({preventScroll:true});
+  }
+  const mode = make("div", "switch");
+  mode.setAttribute("role","group");
+  mode.setAttribute("aria-label","Cards to preview and export");
+  for (const [label, useSelection] of [["Original",false],["Selected · "+count,true]]) {
+    const toggle = button(label, () => {
+      setMode(card, useSelection);
+      change(label.split(" ")[0], useSelection && front ? "unit" : face);
+    });
+    toggle.dataset.choice = label.split(" ")[0];
+    toggle.setAttribute("aria-pressed", enabled === useSelection);
+    mode.append(toggle);
+  }
+  const clear = button("Clear", () => {
+    clearChoices(card);
+    change("Selected", previewFace(card));
+  });
+  clear.disabled = count === 0;
+  const header = make("div", "selectionHeader");
+  header.append(mode, clear);
+  controls.append(header);
+  const help = !enabled
+    ? "Showing the original cards. Pick an upgrade to start a loadout."
+    : front ? "Checked weapons and abilities appear on the unit face, grouped by phase."
+    : !count ? "No upgrades selected. The upgrade face is empty."
+    : "Only checked items appear on the upgrade face.";
+  controls.append(make("p", "selectionHelp", help));
+  const placement = make("label", "weaponOption");
+  const move = make("input");
+  move.type = "checkbox";
+  move.dataset.choice = "front";
+  move.checked = front;
+  move.onchange = () => {
+    setFront(card, move.checked);
+    change("front", previewFace(card));
+  };
+  placement.append(move, "Move selected upgrades to front");
+  controls.append(placement);
+  if (weapons && !front) {
+    const label = make("label", "weaponOption");
+    const box = make("input");
+    box.type = "checkbox";
+    box.dataset.choice = "apply";
+    box.checked = apply;
+    box.onchange = () => {
+      card.loadout = { ...card.loadout, enabled: enabled || count > 0, applyWeapons: box.checked };
+      change("apply", "unit");
+    };
+    label.append(box, "Apply selected weapons to unit face");
+    controls.append(label);
+  }
+
+  let previous;
+  rows.forEach((row, i) => {
+    const {phase, item, weapon, target, specialist} = row;
+    if (previous !== phase) {
+      const name = phase.phase;
+      controls.append(make("h3", "eyebrow", /phase$/i.test(name) ? name : name+" phase"));
+      previous = phase;
+    }
+    const label = make("label", "upgradeChoice");
+    const box = make("input");
+    box.type = "checkbox";
+    box.checked = !!item.selected;
+    box.dataset.choice = i;
+    box.onchange = () => {
+      choose(card, row, box.checked);
+      change(i, previewFace(card, row));
+    };
+    const copy = make("span");
+    const name = make("strong", "", item.name);
+    let detail;
+    if (specialist) {
+      detail = target ? "Specialist · Keeps "+target.name+" listed" : "Specialist · Adds a weapon";
+    } else if (weapon) {
+      detail = item.replaces ? "Replaces "+(target?.name || item.replaces) : "Adds a weapon";
+      if (target && rows.some(r=>r !== row && !r.specialist && r.target === target)) detail += " · Choose one";
+    } else {
+      detail = [title(item.type),item.cost].filter(v => v !== "" && v != null).join(" · ");
+      label.title = item.text;
+    }
+    copy.append(name, make("span", "upgradeDetail", detail));
+    label.append(box, copy);
+    controls.append(label);
+  });
+}
 function inspector() {
   showFocus(null);
   const card=current();
   $("#title").textContent=title(card.name);
-  $("#sideLabel").textContent=face+" face";
+  const rows=choices(card);
+  const count=rows.filter(r=>r.item.selected).length;
+  $("#sideLabel").textContent=face+" face"+(active(card)?" · "+count+" selected":"");
   $("#originalArt").hidden=!units[index].thumb;
-  const sections={Details:[],Abilities:[],Weapons:[]};
+  const sections={Details:[],Abilities:[],Weapons:[],Loadout:rows};
   const group=(category,heading,prefix,fields)=>{
     sections[category].push({heading,fields:Object.entries(fields).map(([key,label])=>({key:prefix+key,label}))});
   };
@@ -195,16 +293,25 @@ function inspector() {
   } else {
     group("Details","Classification","",{role:"Combat role",slot:"Army slot",base:"Base diameter",combat:"Combat indicator (1–5)"});
   }
-  card[face].forEach((phase,i)=>{
-    const prefix=face+"."+i+".";
+  const combined = active(card) && moveToFront(card) && face==="unit";
+  function phaseFields(side, phase, i) {
+    const moved = side!==face;
+    const prefix=side+"."+i+".";
+    const heading=phase.phase+(moved?" · Upgrade · ":" · ");
     phase.abilities.forEach((a,j)=>{
+      if (moved && !a.selected) return;
       const path=prefix+"abilities."+j+".";
-      group("Abilities",phase.phase+" · "+a.name,path,{name:"Ability",type:"Type",cost:"Cost",text:"Rules"});
+      group("Abilities",heading+a.name,path,{name:"Ability",type:"Type",cost:"Cost",text:"Rules"});
       a.orders.forEach((_,k)=>group("Abilities","Order "+(k+1),path+"orders."+k+".",{cost:"Cost",text:"Order"}));
     });
-    phase.weapons.forEach((w,j)=>group("Weapons",phase.phase+" · "+w.name,prefix+"weapons."+j+".",
-        {name:"Weapon",replaces:"Replaces",range:"Range",target:"Target",roa:"RoA",hit:"Hit",surgeType:"Surge type",surgeDice:"S Dice",damage:"Damage",keywords:"Keywords"}));
-  });
+    phase.weapons.forEach((w,j)=>{
+      if (moved && !w.selected) return;
+      group("Weapons",heading+w.name,prefix+"weapons."+j+".",
+        {name:"Weapon",replaces:"Replaces",range:"Range",target:"Target",roa:"RoA",hit:"Hit",surgeType:"Surge type",surgeDice:"S Dice",damage:"Damage",keywords:"Keywords"});
+    });
+  }
+  card[face].forEach((phase,i)=>phaseFields(face,phase,i));
+  if (combined) card.upgrade.forEach((phase,i)=>phaseFields("upgrade",phase,i));
   if (!sections[tab].length) tab="Details";
   $("#tabs").replaceChildren();
   for(const name of Object.keys(sections)){
@@ -215,6 +322,16 @@ function inspector() {
   }
   const panel=$("#fields");
   panel.replaceChildren();
+  if(tab==="Loadout") {
+    loadoutPanel(panel,card,rows);
+    panel.scrollTop=0;
+    return;
+  }
+  if(active(card) && tab!=="Details") {
+    panel.append(make("p","hint",combined
+      ? "Selected upgrades follow the base entries. Edits are shared across both views."
+      : "Editing the full list. Loadout controls which entries appear on the cards."));
+  }
   if (tab==="Abilities") panel.append(make("p","hint","Game terms and names are bolded automatically."));
   for(const section of sections[tab]){
     const el=make("section","group");
@@ -275,19 +392,14 @@ const dataURL = file => new Promise((resolve,reject)=>{
   reader.onerror = ()=>reject(Error("Could not read the file."));
   reader.readAsDataURL(file);
 });
-async function describe(data){
-  const response=await fetch("/api/import",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});
-  if(!response.ok)throw Error(await response.text());
-  return response.json();
-}
 async function importUnit(data,append=true){
-  const spec=await describe(data);
+  const spec=describe(data);
   if(append){
     index=units.length;
     units.push(spec);
     drafts.push(fresh(index));
     face=data.face==="upgrade"?"upgrade":"unit";
-    tab="Details";
+    tab=active(spec.card)?"Loadout":"Details";
   } else {
     drafts[index]=spec.card;
     units[index].boxes=spec.boxes;
@@ -302,7 +414,9 @@ async function importFile(file, isArt) {
     if(!isArt)return await importUnit(JSON.parse(await file.text()));
     const draft=current();
     const image=await dataURL(file);
+    if (current() !== draft) return;
     await render({card:{...draft,image,crop:[50,50,1]},face});
+    if (current() !== draft) return;
     draft.image=image;
     draft.crop=[50,50,1];
     refresh();
@@ -342,7 +456,7 @@ function editJSON(create=false){
   $("#jsonDialog").showModal();
 }
 async function fullSize(zoom) {
-  const name = slug()+"-"+face+".png";
+  const name = slug()+(active(current())?"-loadout":"")+"-"+face+".png";
   const button = zoom ? $("#zoom") : $("#download");
   button.disabled = true;
   try {
@@ -355,9 +469,7 @@ async function fullSize(zoom) {
   finally { button.disabled = false; }
 }
 async function start() {
-  const response = await fetch("/api/units");
-  if (!response.ok) throw Error("Open the editor from the local Unit Studio server.");
-  const result=await response.json();
+  const result = library();
   units=result.cards;
   if(!units.length) units.push(await describe(newUnit("TERRAN")));
   drafts=units.map((_,i)=>fresh(i));
@@ -403,10 +515,10 @@ async function start() {
     const blob = new Blob([JSON.stringify(current(),null,2)],{type:"application/json"});
     downloadBlob(blob,slug()+".json");
   };
-  $("#originalArt").onclick = ()=>download(units[index].thumb,slug()+"-portrait."+units[index].thumb.split("/")[1].split(";")[0]);
+  $("#originalArt").onclick = ()=>download(units[index].thumb,slug()+"-portrait."+units[index].thumb.split(".").pop());
   $("#reset").onclick = async ()=>{
     if (changed(index) && !confirm("Reset both sides and the portrait for this unit?")) return;
-    units[index]=await describe(units[index].card);
+    units[index]=describe(units[index].card);
     drafts[index] = fresh(index);
     refresh();
   };

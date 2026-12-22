@@ -45,7 +45,15 @@
     "base": {"$ref": "#/$defs/value"},
     "combat": {"type": ["integer","null"], "minimum": 1, "maximum": 5},
     "unit": {"$ref": "#/$defs/face"},
-    "upgrade": {"$ref": "#/$defs/face"}
+    "upgrade": {"$ref": "#/$defs/face"},
+    "loadout": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "enabled": {"type": "boolean", "default": true},
+        "applyWeapons": {"type": "boolean", "default": true},
+        "moveToFront": {"type": "boolean", "default": false}
+      }
+    }
   },
   "$defs": {
     "value": {"type": ["string","integer"], "maxLength": 50, "minimum": -999999, "maximum": 999999},
@@ -68,6 +76,8 @@
       "type":"object", "additionalProperties":false, "required":["name"],
       "properties": {
         "name":{"$ref":"#/$defs/name"},
+        "aliases":{"$ref":"#/$defs/list"},
+        "selected":{"type":"boolean"},
         "replaces":{"$ref":"#/$defs/label"},
         "range":{"$ref":"#/$defs/value"},
         "target":{"$ref":"#/$defs/value"},
@@ -83,6 +93,7 @@
       "type":"object","additionalProperties":false,"required":["name","text"],
       "properties":{
         "name":{"$ref":"#/$defs/name"},
+        "selected":{"type":"boolean"},
         "type":{"$ref":"#/$defs/label"},
         "cost":{"$ref":"#/$defs/value"},
         "text":{"$ref":"#/$defs/text"},
