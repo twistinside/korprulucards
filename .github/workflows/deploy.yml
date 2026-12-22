@@ -1,8 +1,6 @@
-name: Test and deploy Unit Studio
+name: Deploy Site
 
 on:
-  pull_request:
-    branches: [main]
   push:
     branches: [main]
   workflow_dispatch:
@@ -11,45 +9,46 @@ permissions:
   contents: read
 
 concurrency:
-  group: unit-studio-${{ github.ref }}
-  cancel-in-progress: true
+  group: korprulucards-production
+  cancel-in-progress: false
 
 jobs:
-  build:
+  deploy:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    env:
+      FTP_CONFIGURED: ${{ secrets.FTP_URL != '' && secrets.FTP_USERNAME != '' && secrets.FTP_PASSWORD != '' }}
+
     steps:
-      - uses: actions/checkout@v7
+      - name: Check out code
+        uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
-      - run: npm ci
-      - run: npm test
-      - run: npm run build
-      - run: node scripts/check-build.mjs
-      - uses: actions/upload-artifact@v7
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-        with:
-          name: static-site
-          path: dist/
-          if-no-files-found: error
-          retention-days: 7
 
-  deploy:
-    needs: build
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v7
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Test and build the static site
+        run: npm run check
+
+      - name: Report missing FTP credentials
+        if: env.FTP_CONFIGURED != 'true'
+        run: |
+          echo "Upload skipped. Add FTP_URL, FTP_USERNAME and FTP_PASSWORD as repository secrets and run Deploy Site again on main." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload to Porkbun
+        if: env.FTP_CONFIGURED == 'true'
+        uses: SamKirkland/FTP-Deploy-Action@3a9c65ae0fc12ac924ccef8afc26941cc43aad0b # v4.4.0
         with:
-          persist-credentials: true
-      - uses: actions/download-artifact@v8
-        with:
-          name: static-site
-          path: dist
-      - name: Publish the static site for Porkbun GitHub Connect
-        run: bash scripts/publish.sh
+          server: ${{ secrets.FTP_URL }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          security: strict
+          local-dir: ./dist/

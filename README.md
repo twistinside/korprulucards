@@ -12,9 +12,18 @@ From a terminal in this directory, run `npm ci` once, then `npm run dev`. Use th
 
 ## Deploy to korprulucards.app
 
-1. Push the source to the GitHub repository's `main` branch with GitHub Actions enabled. The [workflow](.github/workflows/deploy.yml) tests and builds each pull request. A successful push to main or a manual run on main also publishes the contents of `dist/` to a dedicated branch named **porkbun**. The publish job needs permission to write that branch with the built-in GitHub token.
-2. After the first successful run, open **Static Hosting → GitHub Connect** for the domain at Porkbun. [Connect the repository and choose the porkbun branch](https://kb.porkbun.com/article/145-how-to-connect-static-hosting-to-github). No FTP secrets are needed.
-3. Subsequent pushes to main update the site after the checks pass. The workflow keeps deployment history, skips unchanged builds and never force pushes. Revert the corresponding source commit on main to redeploy an earlier version.
+[Deploy Site](.github/workflows/deploy.yml) runs on pushes to `main` and manual runs on `main`. It installs dependencies, tests the editor, builds the site and checks the output. The [FTP action](https://github.com/SamKirkland/FTP-Deploy-Action) then syncs the contents of `dist/` to the hosting account's root using explicit FTPS with certificate verification. The workflow does not clear the server directory before uploading. [Pull requests](.github/workflows/pr.yml) run the checks without deploying.
+
+1. Open [Porkbun Static Hosting](https://kb.porkbun.com/article/238-how-to-connect-to-porkbuns-static-hosting-with-an-ftp-client-like-filezilla) for **korprulucards.app** and find **Publishing → FTP Credentials**.
+2. Add these [repository secrets](https://github.com/twistinside/korprulucards/settings/secrets/actions).
+
+   | Secret | Porkbun value |
+   | --- | --- |
+   | `FTP_URL` | Hostname only, without a protocol or path |
+   | `FTP_USERNAME` | FTP username for this site |
+   | `FTP_PASSWORD` | FTP password for this site |
+
+3. Choose [Actions → Deploy Site → Run workflow](https://github.com/twistinside/korprulucards/actions/workflows/deploy.yml) on `main`. If any secret is missing, the checks still run and the summary explains why the upload was skipped. Adding secrets alone does not start a deployment.
 
 For a manual upload, place the **contents** of `dist/` at the root of the site with `index.html` at the top level. The site assumes a root deployment. Keep the original PDF sheets, local drafts and working directories out of the hosting folder. Anyone visiting the public site can retrieve the bundled unit text, portraits, print layers and glyph outlines. Check that you have permission to publish them before going live.
 
