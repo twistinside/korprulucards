@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "name": "ASH BROOD",
+  "faction": "ZERG",
+  "stats": {"speed":"5/8","armour":"6+","evade":"4+","hp":2,"size":1},
+  "tags": ["BIOLOGICAL","LIGHT","GROUND"],
+  "supply": [{"models":"1-5","supply":0}],
+  "base": "32MM",
+  "role": "SWARM",
+  "slot": "CORE",
+  "combat": 1,
+  "unit": [
+    {"phase":"Any phase","abilities":[
+      {"name":"Spore Haze","type":"REACTION","cost":"1 BM","text":"When an Enemy Unit Within 4\" makes a Ranged Attack, apply DEBUFF Range (2)."}
+    ]},
+    {"phase":"Combat","weapons":[
+      {"name":"Cinder Claws","range":"E","target":"Ground","roa":2,"hit":"4+","damage":1}
+    ]}
+  ],
+  "upgrade": [
+    {"phase":"Combat","abilities":[
+      {"name":"Serrated Tips","text":"This Unit’s Cinder Claws gain CRITICAL HIT (2)."}
+    ]}
+  ]
+}

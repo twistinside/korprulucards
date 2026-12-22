@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "name": "POINT DEFENSE DRONE",
+  "faction": "TERRAN",
+  "portrait": "point-defense-drone",
+  "stats": {
+    "speed": "-",
+    "armour": "6+",
+    "evade": "6+",
+    "hp": "3",
+    "size": "-"
+  },
+  "supply": [
+    {
+      "models": "1-1",
+      "supply": "0"
+    }
+  ],
+  "tags": [
+    "ARMOURED",
+    "FLYING",
+    "MECHANICAL"
+  ],
+  "role": "LIFESAVER",
+  "slot": "",
+  "base": "32MM",
+  "combat": null,
+  "unit": [
+    {
+      "phase": "Any phase",
+      "abilities": [
+        {
+          "name": "POINT DEFENSE LASER",
+          "type": "PASSIVE",
+          "text": "When another Friendly Unit Within 4\" is targeted by a Ranged Attack without the INSTANT keyword, remove up to 2 dice from the Attack Pool. Then remove this Unit from the battlefield."
+        },
+        {
+          "name": "GLIDING",
+          "type": "PASSIVE",
+          "text": "This model has DISPLACEMENT."
+        },
+        {
+          "name": "STRUCTURE",
+          "type": "PASSIVE",
+          "text": "This Unit cannot be Activated in any Phase and cannot perform actions. Additionally, its Current Supply Value is treated as 0, and it can never Control or Contest Mission Markers, ignoring the standard Zero Supply Exception. This Unit cannot be a target of an ability, unless stated otherwise."
+        }
+      ]
+    }
+  ],
+  "upgrade": [],
+  "subfaction": "RAYNOR'S RAIDERS"
+}

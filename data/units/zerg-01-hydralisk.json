@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "name": "HYDRALISK",
+  "faction": "ZERG",
+  "portrait": "hydralisk",
+  "stats": {
+    "speed": "4/8",
+    "armour": "5+",
+    "evade": "5+",
+    "hp": "4",
+    "size": "2"
+  },
+  "supply": [
+    {
+      "models": "1-1",
+      "supply": "1"
+    },
+    {
+      "models": "2-2",
+      "supply": "2"
+    },
+    {
+      "models": "3-4",
+      "supply": "3"
+    }
+  ],
+  "tags": [
+    "BIOLOGICAL",
+    "LIGHT",
+    "GROUND"
+  ],
+  "role": "DAMAGE DEALER",
+  "slot": "ELITE",
+  "base": "40×100MM",
+  "combat": 5,
+  "unit": [
+    {
+      "phase": "Any phase",
+      "abilities": [
+        {
+          "name": "SQUADRON",
+          "type": "PASSIVE",
+          "text": "This Unit’s Horizontal Coherency is 4\"."
+        }
+      ]
+    },
+    {
+      "phase": "Assault",
+      "weapons": [
+        {
+          "name": "NEEDLE SPINES",
+          "range": "12",
+          "target": "All",
+          "roa": "3",
+          "hit": "3+",
+          "surgeType": "Light, Armoured",
+          "surgeDice": "D3+1",
+          "damage": "2",
+          "keywords": []
+        }
+      ],
+      "abilities": [
+        {
+          "name": "LUNGE",
+          "type": "REACTION",
+          "cost": "1 BM",
+          "text": "When another Friendly Unit Within 10\" is the target of a Ranged Attack, after the attack is fully resolved, this Unit, if Unengaged, may perform a Move action Directly Towards the attacking Unit."
+        }
+      ]
+    },
+    {
+      "phase": "Combat",
+      "weapons": [
+        {
+          "name": "SCYTHE",
+          "range": "E",
+          "target": "Ground",
+          "roa": "2",
+          "hit": "4+",
+          "surgeType": "-",
+          "surgeDice": "-",
+          "damage": "1",
+          "keywords": []
+        }
+      ]
+    }
+  ],
+  "upgrade": [
+    {
+      "phase": "Any phase",
+      "abilities": [
+        {
+          "name": "ANCILLARY CARAPACE",
+          "type": "PASSIVE",
+          "text": "This Unit gains TOUGH (1) on the first Armour Roll of each Activation."
+        },
+        {
+          "name": "LURKING",
+          "type": "PASSIVE",
+          "text": "If this Unit has Stationary Status, it is eligible to make an Evade Roll against the first Ranged Attack targeting it this Round. If this Unit is ON CREEP, it gains +1 Modifier to this Evade Roll."
+        }
+      ]
+    },
+    {
+      "phase": "Movement",
+      "abilities": [
+        {
+          "name": "BURROW AMBUSH",
+          "type": "PASSIVE",
+          "text": "When this Unit is nominated to deploy from the Reserves, it may resolve the PLACE (18) effect from the controlling player's Entry Edge. No model may be set Within 10\" of any Enemy model. This Unit's Activation ends."
+        }
+      ]
+    },
+    {
+      "phase": "Assault",
+      "abilities": [
+        {
+          "name": "GROOVED SPINES",
+          "type": "PASSIVE",
+          "text": "This Unit's Needle Spines ranged weapon gains LONG RANGE (16\")."
+        }
+      ]
+    }
+  ]
+}

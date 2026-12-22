@@ -1,0 +1,133 @@
+{
+  "version": 1,
+  "name": "VILE (ROACH)",
+  "faction": "ZERG",
+  "portrait": "vile-roach",
+  "stats": {
+    "speed": "4/7",
+    "armour": "3+",
+    "evade": "5+",
+    "hp": "4",
+    "size": "2"
+  },
+  "supply": [
+    {
+      "models": "1-1",
+      "supply": "0"
+    },
+    {
+      "models": "2-3",
+      "supply": "1"
+    }
+  ],
+  "tags": [
+    "ARMOURED",
+    "BIOLOGICAL",
+    "GROUND"
+  ],
+  "role": "TANK",
+  "slot": "CORE",
+  "base": "50MM",
+  "combat": 3,
+  "unit": [
+    {
+      "phase": "Any phase",
+      "abilities": [
+        {
+          "name": "BURROW",
+          "type": "ACTIVE",
+          "cost": "2 BM",
+          "text": "If this Unit is not Engaged, it gains or loses the Burrowed Status."
+        },
+        {
+          "name": "DEBILITATING SALIVA",
+          "type": "REACTION",
+          "cost": "1 BM",
+          "text": "Use when an Enemy Unit Within 8\" of this Unit declares a Ranged Attack. Apply DEBUFF Hit (1) to each of that Unit's Ranged Weapons."
+        }
+      ]
+    },
+    {
+      "phase": "Assault",
+      "weapons": [
+        {
+          "name": "ACID SALIVA",
+          "range": "8",
+          "target": "Ground",
+          "roa": "4",
+          "hit": "3+",
+          "surgeType": "-",
+          "surgeDice": "-",
+          "damage": "1",
+          "keywords": []
+        }
+      ],
+      "abilities": [
+        {
+          "name": "DEVASTATING CHARGE",
+          "type": "PASSIVE",
+          "text": "Immediately after this Unit completes a successful Charge, resolve the IMPACT (1) 4+ effect."
+        },
+        {
+          "name": "REGENERATION",
+          "type": "PASSIVE",
+          "text": "When this Unit becomes Activated, if it has the Burrowed Status, resolve the HEAL (2) effect."
+        }
+      ]
+    },
+    {
+      "phase": "Combat",
+      "weapons": [
+        {
+          "name": "VILE CLAWS",
+          "range": "E",
+          "target": "Ground",
+          "roa": "2",
+          "hit": "4+",
+          "surgeType": "-",
+          "surgeDice": "-",
+          "damage": "1",
+          "keywords": []
+        }
+      ]
+    }
+  ],
+  "upgrade": [
+    {
+      "phase": "Movement",
+      "abilities": [
+        {
+          "name": "TUNNELING CLAWS",
+          "type": "PASSIVE",
+          "text": "While this Unit has the Burrowed Status, it may perform the Move and Run actions without losing that Status. It may also move through other Units’ bases."
+        }
+      ]
+    },
+    {
+      "phase": "Movement",
+      "abilities": [
+        {
+          "name": "GLIAL RECONSTITUTION",
+          "type": "ACTIVE",
+          "cost": "1 BM",
+          "text": "This Unit gains BUFF SPEED (1), or BUFF SPEED (2) if the Unit is ON CREEP."
+        },
+        {
+          "name": "BURROW AMBUSH",
+          "type": "PASSIVE",
+          "text": "When this Unit is nominated to deploy from the Reserves, it may resolve the PLACE (18) effect from the controlling player's Entry Edge. No model may be set Within 10\" of any Enemy model. This Unit's Activation ends."
+        }
+      ]
+    },
+    {
+      "phase": "Assault",
+      "abilities": [
+        {
+          "name": "HYDRIODIC BILE",
+          "type": "PASSIVE",
+          "text": "This Unit's Acid Saliva weapon gains Surge Type: Light, and S Dice: D3+1."
+        }
+      ]
+    }
+  ]
+}

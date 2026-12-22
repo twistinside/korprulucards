@@ -1,0 +1,127 @@
+{
+  "version": 1,
+  "name": "RAPTOR (ZERGLING)",
+  "faction": "ZERG",
+  "portrait": "raptor-zergling",
+  "stats": {
+    "speed": "5/9",
+    "armour": "6+",
+    "evade": "4+",
+    "hp": "1",
+    "size": "1"
+  },
+  "supply": [
+    {
+      "models": "1-6",
+      "supply": "0"
+    },
+    {
+      "models": "7-12",
+      "supply": "1"
+    },
+    {
+      "models": "13-18",
+      "supply": "2"
+    }
+  ],
+  "tags": [
+    "BIOLOGICAL",
+    "LIGHT",
+    "GROUND"
+  ],
+  "role": "DAMAGE DEALER",
+  "slot": "ELITE",
+  "base": "32MM",
+  "combat": 1,
+  "unit": [
+    {
+      "phase": "Any phase",
+      "abilities": [
+        {
+          "name": "SQUADRON",
+          "type": "PASSIVE",
+          "text": "This Unit’s Horizontal Coherency is 4\"."
+        },
+        {
+          "name": "RAPTOR STRAIN",
+          "type": "PASSIVE",
+          "text": "This Unit can move through IMPASSABLE TERRAIN of Size 4 or less and change elevation without using ACCESS POINTS."
+        }
+      ]
+    },
+    {
+      "phase": "Assault",
+      "abilities": [
+        {
+          "name": "ADRENAL OVERLOAD",
+          "type": "ACTIVE",
+          "cost": "1 BM",
+          "text": "This Unit gains a +1 Modifier to all IMPACT Hit Rolls."
+        },
+        {
+          "name": "DEVASTATING CHARGE",
+          "type": "PASSIVE",
+          "text": "Immediately after this Unit completes a successful Charge, resolve the IMPACT (1) 5+ effect."
+        },
+        {
+          "name": "METABOLIC BOOST",
+          "type": "ACTIVE",
+          "cost": "1 BM",
+          "text": "When determining Charge Distance for this Unit, roll 2D6 instead of D6 and use the higher result to add to the Unit’s Speed characteristic."
+        }
+      ]
+    },
+    {
+      "phase": "Combat",
+      "weapons": [
+        {
+          "name": "CLAWS",
+          "range": "E",
+          "target": "Ground",
+          "roa": "2",
+          "hit": "4+",
+          "surgeType": "Light",
+          "surgeDice": "D3",
+          "damage": "1",
+          "keywords": []
+        }
+      ]
+    }
+  ],
+  "upgrade": [
+    {
+      "phase": "Movement",
+      "abilities": [
+        {
+          "name": "BURROW AMBUSH",
+          "type": "PASSIVE",
+          "text": "When this Unit is nominated to deploy from the Reserves, it may resolve the PLACE (18) effect from the controlling player's Entry Edge. No model may be set Within 10\" of any Enemy model. This Unit's Activation ends."
+        }
+      ]
+    },
+    {
+      "phase": "Combat",
+      "weapons": [
+        {
+          "name": "SHREDDING CLAWS",
+          "replaces": "CLAWS",
+          "range": "E",
+          "target": "Ground",
+          "roa": "2",
+          "hit": "4+",
+          "surgeType": "Light, Armoured",
+          "surgeDice": "D3",
+          "damage": "1",
+          "keywords": []
+        }
+      ],
+      "abilities": [
+        {
+          "name": "ADRENAL GLANDS",
+          "type": "PASSIVE",
+          "text": "This Unit’s Claws and Shredding Claws weapons gain PRECISION (2)."
+        }
+      ]
+    }
+  ]
+}

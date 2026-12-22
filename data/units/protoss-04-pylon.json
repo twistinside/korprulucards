@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "name": "PYLON",
+  "faction": "PROTOSS",
+  "portrait": "pylon",
+  "subfaction": "KHALAI",
+  "stats": {
+    "shield": "2",
+    "speed": "-",
+    "armour": "5+",
+    "evade": "-",
+    "hp": "8",
+    "size": "3"
+  },
+  "supply": [
+    {
+      "models": "1-1",
+      "supply": "0"
+    }
+  ],
+  "tags": [
+    "ARMORED",
+    "GROUND"
+  ],
+  "role": "TACTICIAN",
+  "base": "80MM",
+  "combat": null,
+  "unit": [
+    {
+      "phase": "Any phase",
+      "abilities": [
+        {
+          "name": "KHALAI INGENUITY",
+          "type": "PASSIVE",
+          "text": "Once per Round, when a Friendly Unit Within 4\" of this Pylon uses a Special Ability that costs Psionic Energy, that ability’s PE cost is reduced by 1."
+        },
+        {
+          "name": "STRUCTURE",
+          "type": "PASSIVE",
+          "text": "This Unit cannot be Activated in any Phase and cannot perform actions. Additionally, its Current Supply Value is treated as 0, and it can never Control or Contest Mission Markers, ignoring the standard Zero Supply Exception. This Unit cannot be a target of an ability, unless stated otherwise."
+        }
+      ]
+    },
+    {
+      "phase": "Movement",
+      "abilities": [
+        {
+          "name": "WARP CONDUIT",
+          "type": "PASSIVE",
+          "text": "Once per Round, the controlling player may deploy a Ground Unit from Reserves using this Pylon base as the Entry Edge. This Unit's Activation ends."
+        }
+      ]
+    }
+  ],
+  "upgrade": []
+}

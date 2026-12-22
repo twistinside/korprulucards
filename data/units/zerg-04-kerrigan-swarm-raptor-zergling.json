@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "name": "KERRIGAN SWARM RAPTOR (ZERGLING)",
+  "faction": "ZERG",
+  "portrait": "kerrigan-swarm-raptor-zergling",
+  "subfaction": "KERRIGAN'S SWARM",
+  "trait": "UNIQUE",
+  "stats": {
+    "speed": "5/9",
+    "armour": "5+",
+    "evade": "4+",
+    "hp": "2",
+    "size": "1"
+  },
+  "supply": [
+    {
+      "models": "1-3",
+      "supply": "0"
+    },
+    {
+      "models": "4-6",
+      "supply": "1"
+    }
+  ],
+  "tags": [
+    "BIOLOGICAL",
+    "LIGHT",
+    "GROUND"
+  ],
+  "role": "DAMAGE DEALER",
+  "slot": "ELITE",
+  "base": "32MM",
+  "combat": 1,
+  "unit": [
+    {
+      "phase": "Any phase",
+      "abilities": [
+        {
+          "name": "SQUADRON",
+          "type": "PASSIVE",
+          "text": "This Unit’s Horizontal Coherency is 4\"."
+        },
+        {
+          "name": "RAPTOR STRAIN",
+          "type": "PASSIVE",
+          "text": "This Unit can move through IMPASSABLE TERRAIN of Size 4 or less and change elevation without using ACCESS POINTS."
+        }
+      ]
+    },
+    {
+      "phase": "Assault",
+      "abilities": [
+        {
+          "name": "LEAP",
+          "type": "ACTIVE",
+          "cost": "1 BM",
+          "text": "When determining Charge Distance for this Unit, add 2 to the Charge Distance."
+        },
+        {
+          "name": "DEVASTATING CHARGE",
+          "type": "PASSIVE",
+          "text": "Immediately after this Unit completes a successful Charge, resolve the IMPACT (2) 5+ effect."
+        },
+        {
+          "name": "ADRENAL OVERLOAD",
+          "type": "ACTIVE",
+          "cost": "1 BM",
+          "text": "This Unit gains a +1 Modifier to all IMPACT Hit Rolls."
+        }
+      ]
+    },
+    {
+      "phase": "Combat",
+      "weapons": [
+        {
+          "name": "CLAWS",
+          "range": "E",
+          "target": "Ground",
+          "roa": "2",
+          "hit": "3+",
+          "surgeType": "Light, Armoured",
+          "surgeDice": "D6",
+          "damage": "1",
+          "keywords": [
+            "INSTANT"
+          ]
+        }
+      ]
+    }
+  ],
+  "upgrade": []
+}

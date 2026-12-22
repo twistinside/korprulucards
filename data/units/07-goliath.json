@@ -1,0 +1,164 @@
+{
+  "version": 1,
+  "name": "GOLIATH",
+  "faction": "TERRAN",
+  "portrait": "goliath",
+  "stats": {
+    "speed": "7",
+    "armour": "4+",
+    "evade": "-",
+    "hp": "10",
+    "size": "3"
+  },
+  "supply": [
+    {
+      "models": "1-1",
+      "supply": "2"
+    }
+  ],
+  "tags": [
+    "ARMOURED",
+    "MECHANICAL",
+    "GROUND"
+  ],
+  "role": "DAMAGE DEALER",
+  "slot": "ELITE",
+  "base": "80MM",
+  "combat": 5,
+  "unit": [
+    {
+      "phase": "Movement",
+      "abilities": [
+        {
+          "name": "TARGET LOCK",
+          "type": "ACTIVE",
+          "cost": "1 CP",
+          "text": "Select one Enemy Unit Within 12\". Whenever a Friendly Goliath Unit targets that enemy with an Autocannon, that weapon gains Surge Type: Light, Armoured, and S Dice: D3+1."
+        }
+      ]
+    },
+    {
+      "phase": "Assault",
+      "weapons": [
+        {
+          "name": "AUTOCANNON",
+          "range": "12",
+          "target": "Ground",
+          "roa": "9",
+          "hit": "4+",
+          "surgeType": "-",
+          "surgeDice": "-",
+          "damage": "1",
+          "keywords": [
+            "LONG RANGE (18\")"
+          ]
+        },
+        {
+          "name": "UNDERBELLY MACHINE GUN",
+          "range": "8",
+          "target": "Ground",
+          "roa": "6",
+          "hit": "3+",
+          "surgeType": "Light",
+          "surgeDice": "D3",
+          "damage": "1",
+          "keywords": [
+            "PINPOINT",
+            "SIDEARM"
+          ]
+        },
+        {
+          "name": "HELLFIRE MISSILES",
+          "range": "16",
+          "target": "Flying",
+          "roa": "6",
+          "hit": "3+",
+          "surgeType": "Light",
+          "surgeDice": "D3",
+          "damage": "1",
+          "keywords": [
+            "ANTI-EVADE (1)",
+            "SIDEARM"
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "name": "INDOMITABLE",
+          "type": "PASSIVE",
+          "text": "While Engaged, this Unit may target and be targeted by Unengaged Enemy Units. In both cases, the defending Unit gains an Evade Roll against those attacks."
+        },
+        {
+          "name": "DEVASTATING CHARGE",
+          "type": "PASSIVE",
+          "text": "Immediately after this Unit completes a successful Charge, resolve the IMPACT (4) 3+ effect."
+        }
+      ]
+    },
+    {
+      "phase": "Combat",
+      "weapons": [
+        {
+          "name": "STOMP",
+          "range": "E",
+          "target": "Ground",
+          "roa": "4",
+          "hit": "5+",
+          "surgeType": "-",
+          "surgeDice": "-",
+          "damage": "1",
+          "keywords": []
+        }
+      ]
+    }
+  ],
+  "upgrade": [
+    {
+      "phase": "Any phase",
+      "abilities": [
+        {
+          "name": "ARES-CLASS TARGETING SYSTEM",
+          "type": "PASSIVE",
+          "text": "This Unit’s Autocannon and Underbelly Machine Gun weapons gain PRECISION (1)."
+        }
+      ]
+    },
+    {
+      "phase": "Assault",
+      "weapons": [
+        {
+          "name": "SCATTER MISSILES",
+          "replaces": "HELLFIRE MISSILES",
+          "range": "18",
+          "target": "Ground",
+          "roa": "6",
+          "hit": "5+",
+          "surgeType": "Light",
+          "surgeDice": "D3",
+          "damage": "1",
+          "keywords": [
+            "INDIRECT FIRE",
+            "LOCKED IN (6)",
+            "LONG RANGE (24\")",
+            "SIDEARM"
+          ]
+        },
+        {
+          "name": "HAYWIRE MISSILES",
+          "replaces": "HELLFIRE MISSILES",
+          "range": "12",
+          "target": "Ground",
+          "roa": "3",
+          "hit": "3+",
+          "surgeType": "Armoured",
+          "surgeDice": "D3",
+          "damage": "1",
+          "keywords": [
+            "PIERCE Armoured (3)",
+            "SIDEARM"
+          ]
+        }
+      ]
+    }
+  ]
+}

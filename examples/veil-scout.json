@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "name": "VEIL SCOUT",
+  "faction": "PROTOSS",
+  "stats": {"shield":2,"speed":"6/9","armour":"4+","evade":"5+","hp":4,"size":2},
+  "supply": [{"models":"1-2","supply":1},{"models":"3-4","supply":2}],
+  "tags": ["LIGHT","GROUND"],
+  "role": "SCOUT",
+  "slot": "SPECIALIST",
+  "combat": 3,
+  "base": "32MM",
+  "unit": [
+    {
+      "phase":"Movement",
+      "abilities":[
+        {"name":"Veil Step","type":"ACTIVE","cost":"1 PE","text":"Select a Friendly Unit Within 6\". That Unit gains BUFF Speed (2)."},
+        {"name":"Afterimage","text":"After using Veil Step, this Unit’s Prism Bow gains PRECISION (2)."}
+      ]
+    },
+    {"phase":"Assault","weapons":[
+      {"name":"Prism Bow","range":14,"target":"All","roa":2,"hit":"4+","damage":1,"keywords":["PIERCE (1)"]}
+    ]}
+  ],
+  "upgrade": [
+    {"phase":"Assault","weapons":[
+      {"name":"Echo Bow","replaces":"Prism Bow","range":18,"target":"Ground","roa":3,"hit":"3+","damage":2,"keywords":["LONG RANGE (24\")"]}
+    ]}
+  ]
+}

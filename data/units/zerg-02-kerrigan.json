@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "name": "KERRIGAN",
+  "faction": "ZERG",
+  "portrait": "kerrigan",
+  "trait": "UNIQUE",
+  "stats": {
+    "speed": "7",
+    "armour": "5+",
+    "evade": "6+",
+    "hp": "9",
+    "size": "2"
+  },
+  "supply": [
+    {
+      "models": "1-1",
+      "supply": "1"
+    }
+  ],
+  "tags": [
+    "BIOLOGICAL",
+    "PSIONIC",
+    "GROUND"
+  ],
+  "role": "DAMAGE DEALER",
+  "slot": "HERO",
+  "base": "40MM",
+  "combat": 2,
+  "unit": [
+    {
+      "phase": "Any phase",
+      "abilities": [
+        {
+          "name": "COMMANDER",
+          "type": "PASSIVE",
+          "text": "Treat this Unit’s Supply characteristic as increased by 1 for Controlling and Contesting Mission Markers, completing objectives, and resolving Disengage checks."
+        }
+      ]
+    },
+    {
+      "phase": "Movement",
+      "abilities": [
+        {
+          "name": "CRUSHING GRIP",
+          "type": "ACTIVE",
+          "cost": "1 BM",
+          "text": "Select one Enemy Unit Within 12\". That Unit counts as Activated in this Phase (set an Activation Marker next to it)."
+        },
+        {
+          "name": "MUTATING CARAPACE",
+          "type": "ACTIVE",
+          "cost": "1 BM",
+          "text": "Select one Enemy Unit Within 18\". This Unit is eligible to make an Evade Roll against all attacks made by the selected Enemy Unit, with a +2 Modifier applied to those Evade Rolls."
+        }
+      ]
+    },
+    {
+      "phase": "Assault",
+      "weapons": [
+        {
+          "name": "ENERGY BLAST",
+          "range": "8",
+          "target": "All",
+          "roa": "5",
+          "hit": "3+",
+          "surgeType": "Light, Armoured",
+          "surgeDice": "D3",
+          "damage": "1",
+          "keywords": []
+        }
+      ],
+      "abilities": [
+        {
+          "name": "LEAPING STRIKE",
+          "type": "ACTIVE",
+          "cost": "1 BM",
+          "text": "If Unengaged, resolve the PLACE (6) effect."
+        },
+        {
+          "name": "DEVASTATING CHARGE",
+          "type": "PASSIVE",
+          "text": "Immediately after this Unit completes a successful Charge, resolve the IMPACT (4) 4+ effect."
+        }
+      ]
+    },
+    {
+      "phase": "Combat",
+      "weapons": [
+        {
+          "name": "BLADES",
+          "range": "E",
+          "target": "Ground",
+          "roa": "6",
+          "hit": "4+",
+          "surgeType": "-",
+          "surgeDice": "-",
+          "damage": "2",
+          "keywords": [
+            "CRITICAL HIT (2)"
+          ]
+        }
+      ]
+    }
+  ],
+  "upgrade": []
+}

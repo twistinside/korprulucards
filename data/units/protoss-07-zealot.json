@@ -1,0 +1,111 @@
+{
+  "version": 1,
+  "name": "ZEALOT",
+  "faction": "PROTOSS",
+  "portrait": "zealot",
+  "stats": {
+    "shield": "3",
+    "speed": "4/7",
+    "armour": "5+",
+    "evade": "5+",
+    "hp": "4",
+    "size": "2"
+  },
+  "supply": [
+    {
+      "models": "1-1",
+      "supply": "1"
+    },
+    {
+      "models": "2-3",
+      "supply": "2"
+    }
+  ],
+  "tags": [
+    "BIOLOGICAL",
+    "LIGHT",
+    "GROUND"
+  ],
+  "role": "DAMAGE DEALER",
+  "slot": "CORE",
+  "base": "40MM",
+  "combat": 1,
+  "unit": [
+    {
+      "phase": "Assault",
+      "abilities": [
+        {
+          "name": "CHARGE",
+          "type": "ACTIVE",
+          "cost": "1 PE",
+          "text": "When determining Charge Distance for this Unit, roll 2D6 instead of D6 and use the higher result to add to the Unit’s Speed characteristic."
+        },
+        {
+          "name": "DEVASTATING CHARGE",
+          "type": "PASSIVE",
+          "text": "Immediately after this Unit completes a successful Charge, resolve the IMPACT (3) 4+ effect."
+        }
+      ]
+    },
+    {
+      "phase": "Combat",
+      "weapons": [
+        {
+          "name": "PSI BLADES",
+          "range": "E",
+          "target": "Ground",
+          "roa": "4",
+          "hit": "3+",
+          "surgeType": "Light",
+          "surgeDice": "D3",
+          "damage": "1",
+          "keywords": []
+        }
+      ]
+    }
+  ],
+  "upgrade": [
+    {
+      "phase": "Any phase",
+      "abilities": [
+        {
+          "name": "MY LIFE FOR AIUR",
+          "type": "PASSIVE",
+          "text": "When this Unit resolves IMPACT, each eligible model generates 1 additional IMPACT die."
+        }
+      ]
+    },
+    {
+      "phase": "Movement",
+      "abilities": [
+        {
+          "name": "LEG ENHANCEMENTS",
+          "type": "ACTIVE",
+          "cost": "1 PE",
+          "text": "This Unit performs a 2\" Move action. This does not count towards its action limit."
+        }
+      ]
+    },
+    {
+      "phase": "Assault",
+      "abilities": [
+        {
+          "name": "ZEALOUS ROUND",
+          "type": "REACTION",
+          "cost": "0 PE",
+          "text": "When this Unit is not Activated and receives Damage, the controlling player may count this Unit as Activated in this Phase (flip its Activation Marker) to reduce the Total Damage by 2."
+        }
+      ]
+    },
+    {
+      "phase": "Combat",
+      "abilities": [
+        {
+          "name": "WE STAND AS ONE",
+          "type": "PASSIVE",
+          "text": "When this Unit makes a Close Combat Attack, if the target is Engaged with at least 1 other Friendly Unit, this Unit's Close Combat Weapon gains PRECISION (2)."
+        }
+      ]
+    }
+  ]
+}
