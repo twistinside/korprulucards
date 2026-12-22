@@ -17,12 +17,9 @@ button:hover, summary:hover { background: #ffffff0d; color: white }
 button:disabled { opacity: .55; cursor: wait }
 button:focus-visible,summary:focus-visible { outline: 2px solid var(--accent) }
 button svg, summary svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; fill: none }
-header, .brand, .actions, .toolbar, .meta, .switch, #tabs, .art, .menu button { display: flex; align-items: center }
+header, .actions, .toolbar, .meta, .switch, #tabs, .art, .menu button { display: flex; align-items: center }
 header { height: 68px; justify-content: space-between; padding: 0 26px; border-bottom: 1px solid var(--line); background: #111822; position: relative; z-index: 2 }
-.brand { gap: 12px }
-.brand svg { color: var(--accent) }
 h1 { font-size: 21px; letter-spacing: -.6px }
-.brand span { margin-left: 6px; padding-left: 18px; border-left: 1px solid #384553; font-size: 14px; color: var(--muted) }
 .actions { gap: 16px }
 summary::-webkit-details-marker { display:none }
 summary { color: #c8d6e2 }
@@ -106,10 +103,7 @@ dialog img { display:block; width:min(96vw,142vh); height:auto }
 @media (max-width:800px), (max-height:530px) {
   main { display:block; height:auto }
   header { padding: 0 14px; height: 58px }
-  .brand { gap:7px }
-  .brand span { display:none }
   h1 { font-size:17px }
-  .brand svg { width:25px }
   .actions { gap:4px }
   .actions button, summary { font-size:12px; padding: 8px }
   .workspace { display:block; padding-top:1px }
@@ -139,9 +133,10 @@ dialog img { display:block; width:min(96vw,142vh); height:auto }
 body.dropping::after { content:"Drop unit JSON to import"; display:grid; place-content:center; position:fixed; inset:10px; border:2px dashed var(--accent); background:#091526eb; z-index:10; font-size:22px; pointer-events:none }
 @media(max-width:520px) {
  #jsonEdit { font-size:11px; padding:5px }
- .brand svg, .primary svg { display:none }
+ .primary svg { display:none }
  .actions { gap:1px }
- header { padding:0 7px }
+ header { flex-wrap:wrap; gap:4px 8px; height:auto; min-height:58px; padding:6px 7px }
+ header .actions { margin-left:auto }
 }
 [hidden] { display:none !important }
 .libraryTop { display:flex; align-items:center; justify-content:space-between; gap:16px }
