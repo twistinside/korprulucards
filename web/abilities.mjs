@@ -20,9 +20,9 @@ function tokens(block, mask, order) {
   }
   const kind = block.type?.toUpperCase();
   if (kind) add("type", [{ text: kind, font: "black" }], badgeColors.get(kind) || "#525c6a");
-  if (block.cost !== undefined && block.cost !== "")
-    add("cost", [{ text: String(block.cost), font: "black" }], "#3fa435");
-  if (order) add("text", [{ text: ":", font: "regular" }]);
+  const cost = String(block.cost ?? "");
+  if (cost) add("cost", [{ text: cost, font: "black" }], "#3fa435");
+  if (order && cost && block.text.trim()) add("text", [{ text: ":", font: "regular" }]);
   const flags = mask(block.text);
   for (const m of block.text.matchAll(/\S+/g)) {
     const pieces = [];
@@ -53,6 +53,8 @@ function wrap(group, x, right, first, size, scale = 1, keepArticle = true) {
     arrow,
     articleMoved = false;
   for (const [n, words] of group.blocks.entries()) {
+    if (!words.length) continue;
+    if (n) y += 12;
     const inset = x + (n ? 32 : 0);
     let cursor = n ? inset : first;
     for (const [i, word] of words.entries()) {
@@ -78,7 +80,6 @@ function wrap(group, x, right, first, size, scale = 1, keepArticle = true) {
       cursor += w + size * space * scale;
     }
     y += leading;
-    if (n + 1 < group.blocks.length) y += 12;
   }
   if (articleMoved) {
     const loose = wrap(group, x, right, first, size, scale, false);
@@ -88,7 +89,7 @@ function wrap(group, x, right, first, size, scale = 1, keepArticle = true) {
   // word. Keep the original point size and apply only if a line is saved.
   if (
     scale === 1 &&
-    group.blocks.length === 1 &&
+    !group.blocks.some((words, n) => n && words.length) &&
     y >= leading * 3 &&
     (y >= leading * 6 || items.at(-1).w < size || items.at(-1).w > size * 3) &&
     items.at(-1).y !== items.at(-2)?.y &&

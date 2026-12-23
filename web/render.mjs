@@ -44,7 +44,17 @@ export function renderer({ createCanvas, loadImage, Path2D, portraits }) {
     const url = project.image || portraits.get(project.portrait);
     const art = url ? await load(url) : null;
     const boxes = drawFrame(ctx, type, card, face, art, palette, emblems.get(faction), small);
-    const layout = body(ctx, type, card[face], mask, moved, face === "upgrade", card.faction, palette[0]);
+    const layout = body(
+      ctx,
+      type,
+      card[face],
+      mask,
+      moved,
+      face === "upgrade",
+      card.faction,
+      palette[0],
+      paths,
+    );
     if (layout.size < 23) small.push("body");
     Object.assign(boxes, panelBoxes(layout, card[face], paths));
     return { canvas, small, layout, boxes };

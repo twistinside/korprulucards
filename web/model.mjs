@@ -3,16 +3,35 @@ import schema from "../unit.schema.json" with { type: "json" };
 import legacy from "../data/legacy.json" with { type: "json" };
 
 const validate = new Ajv2020({ allowUnionTypes: true, ownProperties: true }).compile(schema);
+const visibleName = new RegExp(schema.$defs.name.pattern, "u");
+export const hasName = (text) => visibleName.test(text);
 export const faces = ["unit", "upgrade"];
 export const weaponStats = ["range", "target", "roa", "hit", "surgeType", "surgeDice", "damage"];
 export const stats = Object.keys(schema.properties.stats.properties);
+
+// Keep form limits in sync with imported projects. Lists are edited as
+// comma-separated text, with individual items checked by the schema.
+export function fieldLimit(path) {
+  const leaf = path.split(".").at(-1);
+  const defs = schema.$defs;
+  if (leaf === "text") return defs.text.maxLength;
+  if (["tags", "aliases", "keywords"].includes(leaf))
+    return defs.list.maxItems * (defs.label.maxLength + 2) - 2;
+  if (
+    path.startsWith("stats.") ||
+    path.startsWith("supply.") ||
+    ["base", "cost", ...weaponStats].includes(leaf)
+  )
+    return defs.value.maxLength;
+  return ["name", "phase", "faction"].includes(leaf) ? defs.name.maxLength : defs.label.maxLength;
+}
 
 // Both form-created entries and JSON imports start with these defaults.
 export function normalizeEntry(kind, item) {
   if (kind === "weapons") {
     for (const key of weaponStats) item[key] ??= "-";
     item.keywords ??= [];
-    item.replaces ??= "";
+    item.replaces = item.replaces?.trim() || "";
   } else {
     item.type ??= "PASSIVE";
     item.cost ??= "";
@@ -21,26 +40,72 @@ export function normalizeEntry(kind, item) {
   return item;
 }
 
-export function parse(input) {
+export function validateProject(input) {
   if (!validate(input)) {
     const error = validate.errors[0];
     const path = error.instancePath.slice(1).replaceAll("/", ".") || "Unit JSON";
+    const field = error.keyword === "maxLength" ? path.replace(/\.\d+$/, "") : path;
     const detail = error.params.additionalProperty || error.params.allowedValue || "";
-    throw Error([path, error.message, detail].filter(Boolean).join(" "));
+    let message = [path, error.message, detail].filter(Boolean).join(" ");
+    if (path === "combat") message = "Choose a combat indicator from 1 to 5 or leave it blank.";
+    if (error.keyword === "pattern" && /(^|\.)(name|faction|phase)$/.test(path)) {
+      const name =
+        path === "name"
+          ? "unit"
+          : path.includes(".abilities.")
+            ? "ability"
+            : path.includes(".weapons.")
+              ? "weapon"
+              : path.split(".").at(-1);
+      message = "Enter " + (name === "ability" ? "an " : "a ") + name + " name.";
+    }
+    if (error.keyword === "maxLength")
+      message =
+        "Use up to " +
+        error.params.limit +
+        " characters for " +
+        (field === path ? path : "each item in " + field) +
+        ".";
+    if (error.keyword === "maxItems")
+      message = "Use up to " + error.params.limit + " items for " + path + ".";
+    throw Object.assign(Error(message), { field });
   }
+}
+
+function trimFields(item, keys) {
+  for (const key of keys) if (typeof item[key] === "string") item[key] = item[key].trim();
+}
+
+export function parse(input) {
+  validateProject(input);
   const card = structuredClone(input);
+  for (const key of ["subfaction", "trait", "base", "role", "slot"]) card[key] ??= "";
+  trimFields(card, ["name", "faction", "subfaction", "trait", "base", "role", "slot"]);
   for (const key of stats) {
     if (key !== "shield" || card.faction.toUpperCase() === "PROTOSS") card.stats[key] ??= "-";
   }
-  for (const key of ["subfaction", "trait", "base", "role", "slot"]) card[key] ??= "";
+  trimFields(card.stats, stats);
   card.combat ??= null;
   for (const key of ["supply", "tags", "upgrade"]) card[key] ??= [];
+  const cleanList = (list) => list.map((entry) => entry.trim()).filter(hasName);
+  card.tags = cleanList(card.tags);
+  for (const tier of card.supply) trimFields(tier, ["supply", "models"]);
   for (const face of faces) {
     for (const phase of card[face]) {
+      phase.phase = phase.phase.trim();
       phase.weapons ??= [];
       phase.abilities ??= [];
-      for (const w of phase.weapons) normalizeEntry("weapons", w);
-      for (const a of phase.abilities) normalizeEntry("abilities", a);
+      for (const w of phase.weapons) {
+        normalizeEntry("weapons", w);
+        trimFields(w, ["name", ...weaponStats]);
+        w.keywords = cleanList(w.keywords);
+        if (w.aliases) w.aliases = cleanList(w.aliases);
+      }
+      for (const a of phase.abilities) {
+        normalizeEntry("abilities", a);
+        trimFields(a, ["name", "type", "cost"]);
+        for (const order of a.orders) trimFields(order, ["cost"]);
+      }
       if ([...phase.weapons, ...phase.abilities].some((entry) => "selected" in entry)) {
         if (face === "unit") throw Error("Use selected only on upgrade entries.");
         card.loadout ??= {};

@@ -1,4 +1,4 @@
-import { parse, normalizeEntry } from "./model.mjs";
+import { parse, normalizeEntry, hasName } from "./model.mjs";
 import { active, destination, insertPhase, setMode } from "./loadout.mjs";
 
 export function newUnit(faction = "TERRAN") {
@@ -10,6 +10,33 @@ export function newUnit(faction = "TERRAN") {
     supply: [{ models: "1", supply: "1" }],
     unit: [],
   });
+}
+
+// A draft can temporarily have blank required names while the user types.
+// Use placeholders only in the preview. Save and export validate the real draft.
+export function previewDraft(draft) {
+  const missing = new Map();
+  if (!hasName(draft.name)) missing.set("name", "unit");
+  for (const face of ["unit", "upgrade"]) {
+    for (const [i, phase] of draft[face].entries()) {
+      for (const kind of ["weapons", "abilities"]) {
+        for (const [j, entry] of phase[kind].entries()) {
+          if (!hasName(entry.name))
+            missing.set([face, i, kind, j, "name"].join("."), kind === "weapons" ? "weapon" : "ability");
+        }
+      }
+    }
+  }
+  if (!missing.size) return { card: draft, missing };
+  const card = structuredClone(draft);
+  for (const [path, label] of missing) {
+    const parent = path
+      .split(".")
+      .slice(0, -1)
+      .reduce((item, key) => item[key], card);
+    parent.name = "Untitled " + label;
+  }
+  return { card, missing };
 }
 
 export function setFaction(card, faction) {

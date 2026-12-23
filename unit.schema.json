@@ -57,7 +57,7 @@
   },
   "$defs": {
     "value": {"type": ["string","integer"], "maxLength": 50, "minimum": -999999, "maximum": 999999},
-    "name": {"type":"string","pattern":"\\S","maxLength":100},
+    "name": {"type":"string","pattern":"[^\\s\\p{Cf}\\p{Cc}]","maxLength":100},
     "label": {"type":"string","maxLength":100},
     "list": {"type":"array","maxItems":24,"items":{"$ref":"#/$defs/label"}},
     "text": {"type":"string","maxLength":1500},

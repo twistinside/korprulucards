@@ -269,7 +269,11 @@ const captionStyle = {
   tracking: -0.04,
   kern: { BA: -0.014, AT: -0.053, "T ": -0.014, " T": -0.014, TA: -0.053, AG: -0.013 },
 };
-const tagStyle = { tracking: -0.04, kern: { LO: -0.01, CA: -0.004, "T,": -0.051, "D,": -0.004, LY: -0.08 } };
+const tagStyle = {
+  field: "tags",
+  tracking: -0.04,
+  kern: { LO: -0.01, CA: -0.004, "T,": -0.051, "D,": -0.004, LY: -0.08 },
+};
 const factionStyle = { tracking: 0.01, kern: { OT: -0.015, TO: -0.014, AY: -0.029, WA: -0.015 } };
 
 function drawTags(ctx, type, box, tags, small) {
@@ -398,7 +402,7 @@ export function drawFrame(ctx, type, card, face, art, [accent, dark, light], emb
     italic = false,
     style,
   ) {
-    const ratio = type.label(ctx, text, x, y, w, pt, font, color, center, italic, style);
+    const ratio = type.label(ctx, text, x, y, w, pt, font, color, center, italic, { ...style, field: key });
     if (!key) return;
     if (ratio < 0.72 && !small.includes(key)) small.push(key);
     box(key, x, y - pt * 0.82, w, pt);
@@ -600,6 +604,9 @@ export function drawFrame(ctx, type, card, face, art, [accent, dark, light], emb
       Math.max(fontSize, 14),
       "display",
       "#fff",
+      false,
+      false,
+      { field: "name" },
     ),
   );
   ctx.restore();

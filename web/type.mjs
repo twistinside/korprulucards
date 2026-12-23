@@ -78,7 +78,10 @@ export function typography(Path) {
     const squeeze = Math.min(scaleX, Math.max(minScaleX, limit / ((advance || 1) * size)));
     const fit = Math.min(size, limit / ((advance || 1) * squeeze));
     if (fit < Math.min(14, size))
-      throw Error("Shorten “" + String(text).slice(0, 35) + "” to fit its label.");
+      throw Object.assign(
+        Error("Shorten “" + Array.from(String(text)).slice(0, 35).join("") + "” to fit its label."),
+        { field: style.field },
+      );
     if (center) x += (limit - advance * fit * squeeze) / 2;
     if (style.snapX) x = Math.round(x);
     ctx.save();

@@ -36,6 +36,8 @@ For a manual upload, place the **contents** of `dist/` at the root of the site w
 5. Click the preview for a larger view. **Export PNG** downloads the current face at 1914 × 1264 pixels, 300 dpi. Switch sides to export the other face. The add buttons on empty faces are editor controls and stay out of the PNG.
 6. **Project → Save unit JSON** stores both faces, the loadout and any uploaded portrait. Drafts stay in the current page only. Save each changed unit before closing or refreshing. **Edit JSON** also supports reordering whole panels or making a copy with **Add as new unit**.
 
+The draft strip keeps each name on one line. Hover over a draft to see its full name. While you edit, blank unit, weapon and ability names use temporary labels in the preview. Fill these names in before saving JSON or exporting a PNG. If the text cannot fit, the editor flags the problem and keeps the last valid preview for that draft and face when available.
+
 ## Choosing upgrades
 
 Open **Loadout** in the inspector on either face. The 17 units with printed upgrades have 52 choices between them.
@@ -93,6 +95,8 @@ The supplied English A4 sheets cover seven Terran, twelve Zerg and seven Protoss
 ## Tests and visual comparison
 
 Run `npm test` to exercise the browser renderer with an offline Canvas implementation. Run `npm run compare` to create [the local comparison report](output/ability-comparison/index.html), measurements and 300 dpi PNGs. Open the HTML file locally to browse the panels, compare overlays or inspect full faces. The report stays outside the static site.
+
+The tests include a repeatable sample of 80 generated drafts with blank, oversized and unusual values. Run `FUZZ_CASES=1000 node --test test/fuzz.test.mjs` for a longer run. It checks both faces, field validation, layout bounds and whether rendering leaves the draft unchanged.
 
 The [reference images](test/pdf.mjs) are assembled independently and verified against [RGB hashes of all 52 source PDF crops](test/print-hashes.json) at 1914 × 1264 pixels. Print layers live under [test/print](test/print/) and stay out of the static build. A separate test replaces each preset’s portrait ID with an embedded image and verifies that both faces remain pixel-identical to the preset. The editor tests rebuild all 26 sets of phase panels from empty drafts. The generated cards can differ from the PDF in typography, frame details, spacing and line wrapping.
 

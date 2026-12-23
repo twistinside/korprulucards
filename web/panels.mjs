@@ -5,6 +5,7 @@ import { abilityGroups, layoutAbilities, drawAbilities } from "./abilities.mjs";
 import { bannerFor, drawBanner } from "./banner.mjs";
 
 const columns = [271, 59, 118, 59, 59, 142, 83, 59, 473];
+const weaponKeys = ["name", ...weaponStats, "keywords"];
 const headings = ["NAME", "RNG", "Target", "RoA", "Hit", "Surge type", "S Dice", "Dmg", "Keyword"];
 const nominal = (7 * 300) / 72;
 
@@ -47,7 +48,7 @@ function table(phase, size, back) {
 
 // The printed 6 pt marker is a solid square arrow with a half-width stem.
 // Reserve its space independently so long weapon names never squash the icon.
-function drawReplacement(ctx, type, target, x, baseline, limit, size) {
+function drawReplacement(ctx, type, target, x, baseline, limit, size, field) {
   const em = (size * 6) / 7;
   const ink = "#000";
   const center = x + 0.445 * em;
@@ -73,13 +74,15 @@ function drawReplacement(ctx, type, target, x, baseline, limit, size) {
     minScaleX: 0.8,
   });
   type.label(ctx, target, start, baseline, x + limit - start, em, "bold", ink, false, false, {
+    field,
     tracking: tight ? -0.04 : 0,
     minScaleX: 0.6,
   });
 }
 
-function drawTable(ctx, type, rows, y, size, back) {
+function drawTable(ctx, type, rows, y, size, back, weapons, paths) {
   for (const [index, row] of rows.entries()) {
+    const path = paths.get(weapons[index - 1]);
     let x = 522;
     const color = row.heading ? "#706f6f" : back || index % 2 === 0 ? "#dadad9" : "#ececec";
     row.cells.forEach(({ lines, font }, i) => {
@@ -100,9 +103,21 @@ function drawTable(ctx, type, rows, y, size, back) {
           font,
           row.heading ? "#fff" : "#070707",
           i > 0 && i < 8,
+          false,
+          { field: path && path + "." + weaponKeys[i] },
         );
       });
-      if (note) drawReplacement(ctx, type, note.target, x + inset, y + note.baseline, limit, size);
+      if (note)
+        drawReplacement(
+          ctx,
+          type,
+          note.target,
+          x + inset,
+          y + note.baseline,
+          limit,
+          size,
+          path + ".replaces",
+        );
       x += w;
     });
     y += row.height;
@@ -155,7 +170,7 @@ function measure(panels, back, limit) {
   );
 }
 
-export function body(ctx, type, phases, mask, moved, back, faction, color) {
+export function body(ctx, type, phases, mask, moved, back, faction, color, paths) {
   const panels = phases.map((phase) => ({
     phase,
     banner: bannerFor(phase.phase, back, faction, color),
@@ -163,9 +178,9 @@ export function body(ctx, type, phases, mask, moved, back, faction, color) {
   }));
   const limit = back ? 1134 : 1166;
   const { size, plan } = measure(panels, back, limit);
-  for (const { top, height, banner, rows, bodyTop, entries } of plan) {
+  for (const [i, { top, height, banner, rows, bodyTop, entries }] of plan.entries()) {
     plate(ctx, banner.left + 2, top + 2, 1853, top + height - 2, "#fff", 36, banner.accent);
-    drawTable(ctx, type, rows, top + 65, size, back);
+    drawTable(ctx, type, rows, top + 65, size, back, phases[i].weapons, paths);
     drawAbilities(ctx, type, entries, top + bodyTop, size, banner.accent);
     drawBanner(ctx, type, banner, top);
   }
@@ -194,7 +209,7 @@ export function panelBoxes(layout, phases, paths) {
       if (j) {
         const path = paths.get(phases[i].weapons[j - 1]);
         let x = 522;
-        for (const [k, name] of ["name", ...weaponStats, "keywords"].entries()) {
+        for (const [k, name] of weaponKeys.entries()) {
           include(path + "." + name, x + 4, y + 4, columns[k] - 8, row.height - 8);
           x += columns[k];
         }

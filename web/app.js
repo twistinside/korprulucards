@@ -1,4 +1,5 @@
-import { addEntry, changePhase, entryPath, newUnit, removeEntry, setFaction } from "./editor.mjs";
+import { addEntry, changePhase, entryPath, newUnit, previewDraft, removeEntry, setFaction } from "./editor.mjs";
+import { fieldLimit, hasName, validateProject } from "./model.mjs";
 import {describe,library,render} from "./browser.mjs";
 import { active, applying, choices, choose, clearChoices, moveToFront, phases, previewFace, setFront, setMode } from "./loadout.mjs";
 const $ = selector => document.querySelector(selector);
@@ -30,7 +31,7 @@ function error(message) {
 }
 const units = [], drafts = [];
 let presets, index = 0, face = "unit", tab = "Details";
-let previewBoxes = {};
+let previewBoxes = {}, previewDraftRef, previewFaceRef, invalidFields = new Set();
 let generation = 0, timer, previewURL, modalURL, smallFields = [];
 const current = () => drafts[index];
 const fresh = i => structuredClone(units[i].card);
@@ -39,7 +40,20 @@ const changed = i => JSON.stringify(drafts[i])!==JSON.stringify(units[i].card);
 const lookup = (obj,key) => key.split(".").reduce((o,k)=>o?.[k],obj);
 const display = value => Array.isArray(value) ? value.join(", ") : String(value ?? "");
 const title = name => name===name.toUpperCase() ? name.toLowerCase().replace(/(^|[ (])\w/g,m=>m.toUpperCase()) : name;
-const initials = name => name.trim().split(/\s+/).slice(0,3).map(w=>Array.from(w)[0]).join("").toUpperCase();
+const draftName = name => hasName(name) ? name.trim() : "Untitled unit";
+const initials = name => draftName(name).split(/\s+/).slice(0,3).map(w=>Array.from(w)[0]).join("").toUpperCase();
+function labelDraft(control, name) {
+  const text = draftName(name);
+  control.title = text;
+  control.setAttribute("aria-label", text);
+  control.querySelector(".draftName").textContent = title(text);
+}
+function labelInspector(name) {
+  const text = draftName(name);
+  $("#title").textContent = title(text);
+  $("#title").title = text;
+  $("#preview").alt = title(text)+" · "+face;
+}
 function portrait(name,src) {
   if (!src) return make("span","initials",initials(name));
   const img=make("img");
@@ -51,6 +65,11 @@ function portrait(name,src) {
 function status(text, warn=false) {
   $("#status").classList.toggle("warn",warn);
   $("#status").textContent = text;
+  $("#status").title = text;
+}
+function markField(input) {
+  input.classList.toggle("small",smallFields.includes(input.dataset.key));
+  input.setAttribute("aria-invalid",String(invalidFields.has(input.dataset.key)));
 }
 function update(delay=0) {
   const id = ++generation;
@@ -59,33 +78,52 @@ function update(delay=0) {
   status("Rendering…");
   $("#roster").children[index].classList.toggle("edited",changed(index));
   timer = setTimeout(async () => {
+    let url;
     try {
-      const {blob,small,boxes,empty} = await render({card:current(),face});
+      const {card,missing} = previewDraft(current());
+      const {blob,small,boxes,empty} = await render({card,face});
       if (id!==generation) return;
-      const url = URL.createObjectURL(blob);
+      url = URL.createObjectURL(blob);
       const image = new Image();
       image.src = url;
       await image.decode();
       if (id!==generation) return URL.revokeObjectURL(url);
       $("#preview").src = url;
+      $("#preview").hidden = false;
+      $("#previewUnavailable").hidden = true;
+      previewDraftRef = current();
+      previewFaceRef = face;
       $("#emptyFace").hidden = !empty;
       if (previewURL) URL.revokeObjectURL(previewURL);
       previewURL = url;
+      url = undefined;
       previewBoxes = boxes;
       const focused = document.activeElement?.dataset.key;
       if (focused) showFocus({key:focused});
       smallFields = small;
-      for (const input of document.querySelectorAll("[data-key]")) {
-        input.classList.toggle("small",small.includes(input.dataset.key));
-      }
-      if (small.length) {
-        const labels = small.map(key=>key.split(".").pop());
+      invalidFields = new Set(missing.keys());
+      document.querySelectorAll("[data-key]").forEach(markField);
+      if (missing.size) {
+        const kind = missing.values().next().value;
+        status("Enter " + (kind==="ability" ? "an " : "a ") + kind + " name before saving or exporting.",true);
+      } else if (small.length) {
+        const labels = [...new Set(small.map(key=>key.split(".").pop()))];
         status("Text scaled down · "+labels.join(", "),true);
       } else status(changed(index) ? "Edited "+face : "Ready to export");
     } catch (e) {
+      if (url) URL.revokeObjectURL(url);
       if (id===generation) {
+        const sameView = previewDraftRef === current() && previewFaceRef === face;
+        $("#preview").hidden = !sameView;
+        $("#previewUnavailable").hidden = sameView;
+        $("#emptyFace").hidden = true;
+        previewBoxes = {};
+        showFocus(null);
+        smallFields = [];
+        invalidFields = new Set(e.field ? [e.field] : []);
+        document.querySelectorAll("[data-key]").forEach(markField);
         error(e.message);
-        status("Preview out of date",true);
+        status(sameView ? "Showing last valid preview" : "Preview unavailable",true);
       }
     }
   },delay);
@@ -111,13 +149,16 @@ function addField(group, field) {
       ? "third" : ["Hit points","Size","Models","Supply","Cost","Type","Army slot","Base diameter"].includes(label)
       ? "half" : "";
   const wrap = make("label",size,label);
-  const input = make(multiline?"textarea":"input");
+  const input = make(key==="combat" ? "select" : multiline?"textarea":"input");
+  if (key==="combat") {
+    input.add(new Option("None",""));
+    for(let i=1; i<=5; i++)input.add(new Option(String(i),String(i)));
+  } else input.maxLength=fieldLimit(key);
   if (multiline) input.rows = Math.max(2,Math.min(9,Math.ceil(value.length/37)));
   input.value = value;
   input.dataset.key = key;
-  input.classList.toggle("small",smallFields.includes(key));
+  markField(input);
   const list = Array.isArray(raw) || key.endsWith(".aliases");
-  input.maxLength = multiline ? 1500 : list ? 500 : 100;
   if (list) input.placeholder = "Separate with commas";
   if (label==="Replaces") input.placeholder = "Base weapon in this phase";
   if (label==="Cost") input.placeholder = ({TERRAN:"1 CP",PROTOSS:"1 PE",ZERG:"1 BM"})[current().faction.toUpperCase()] || "Optional";
@@ -130,22 +171,23 @@ function addField(group, field) {
     if(input.value==="-" || (key==="name" && input.value==="NEW UNIT"))input.select();
   };
   input.onblur = () => showFocus(null);
-  input.oninput = () => {
+  const edit = () => {
     const parts=key.split(".");
     const leaf=parts.pop();
     const obj=parts.reduce((o,k)=>o[k],current());
     obj[leaf] = list ? input.value.split(",").map(s=>s.trim()).filter(Boolean)
-      : key==="combat" ? (input.value.trim() ? Number(input.value) || input.value : null)
+      : key==="combat" ? (input.value ? Number(input.value) : null)
       : input.value;
     if (key==="name") {
-      $("#title").textContent=title(input.value);
-      $("#preview").alt=input.value+" · "+face;
-      $("#roster").children[index].lastChild.textContent=title(input.value);
+      labelInspector(input.value);
+      labelDraft($("#roster").children[index],input.value);
       for(const el of document.querySelectorAll('.art .initials,#roster [aria-pressed="true"] .initials'))el.textContent=initials(input.value);
     }
     style();
     update(220);
   };
+  if (key==="combat") input.onchange = edit;
+  else input.oninput = edit;
   wrap.append(input);
   group.append(wrap);
 }
@@ -269,7 +311,7 @@ function loadoutPanel(panel, card, rows) {
       change(i, previewFace(card, row));
     };
     const copy = make("span");
-    const name = make("strong", "", item.name);
+    const name = make("strong", "", hasName(item.name) ? item.name : weapon ? "Untitled weapon" : "Untitled ability");
     let detail;
     if (specialist) {
       detail = target ? "Specialist · Keeps "+target.name+" listed" : "Specialist · Adds a weapon";
@@ -288,13 +330,14 @@ function loadoutPanel(panel, card, rows) {
 function focusField(path) {
   const field = document.querySelector('[data-key="'+path+'"]');
   field?.focus();
-  field?.select();
+  field?.select?.();
 }
 function factionPicker(group) {
   const card=current();
   const wrap=make("label","","Faction");
   const picker=make("select");
   picker.dataset.key="faction";
+  markField(picker);
   const races=["TERRAN","ZERG","PROTOSS"];
   if(!races.includes(card.faction.toUpperCase()))races.push(card.faction);
   for(const race of races)picker.add(new Option(title(race),race));
@@ -304,9 +347,9 @@ function factionPicker(group) {
   picker.onblur=()=>showFocus(null);
   picker.onchange=()=>{
     const value=picker.value || prompt("Faction name")?.trim();
-    if(value && value.length<=100)setFaction(card,value);
+    if(value && hasName(value) && value.length<=fieldLimit("faction"))setFaction(card,value);
     refresh();
-    if(value?.length>100)error("Use up to 100 characters for the faction.");
+    if(value?.length>fieldLimit("faction"))error("Use up to 100 characters for the faction.");
   };
   wrap.append(picker);
   group.append(wrap);
@@ -340,8 +383,8 @@ function entryControls(group,entry) {
   picker.onchange=()=>{
     const target=picker.value==="new"?prompt("Phase name")?.trim():options[Number(picker.value)];
     picker.value=panels.indexOf(phase);
-    if(!target)return;
-    if(typeof target==="string" && target.length>100)return error("Use up to 100 characters for the phase.");
+    if(!target || (typeof target==="string" && !hasName(target)))return;
+    if(typeof target==="string" && target.length>fieldLimit("phase"))return error("Use up to 100 characters for the phase.");
     try {
       const moved=changePhase(card,entry,target);
       refresh();
@@ -375,7 +418,7 @@ function inspector(){
   const card=current();
   const rows=choices(card);
   const count=rows.filter(r=>r.item.selected).length;
-  $("#title").textContent=title(card.name);
+  labelInspector(card.name);
   $("#sideLabel").textContent=face+" face"+(active(card)?" · "+count+" selected":"");
   $("#originalArt").hidden=!units[index].thumb;
   const tabs=["Details","Abilities","Weapons"];
@@ -484,7 +527,8 @@ function roster(){
   list.replaceChildren();
   drafts.forEach((c,i)=>{
     const control=button("",()=>{index=i;tab="Details";face="unit";refresh()});
-    control.append(portrait(c.name,c.image || units[i].thumb),make("span","",title(c.name)));
+    control.append(portrait(c.name,c.image || units[i].thumb),make("span","draftName"));
+    labelDraft(control,c.name);
     control.classList.toggle("edited",changed(i));
     list.append(control);
   });
@@ -495,11 +539,11 @@ function roster(){
 function refresh() {
   previewBoxes = {};
   smallFields = [];
+  invalidFields.clear();
   roster();
   document.querySelectorAll("[data-side]").forEach(el=>el.setAttribute("aria-pressed",el.dataset.side===face));
   Array.from($("#roster").children).forEach((el,i)=>el.setAttribute("aria-pressed",index===i));
   $("#emptyFace").hidden = true;
-  $("#preview").alt = current().name+" · "+face;
   $("#frame").classList.remove("reveal");
   void $("#frame").offsetWidth;
   $("#frame").classList.add("reveal");
@@ -534,7 +578,7 @@ async function importFile(file, isArt) {
     const draft=current();
     const image=await dataURL(file);
     if (current() !== draft) return;
-    await render({card:{...draft,image,crop:[50,50,1]},face});
+    await render({card:{...previewDraft(draft).card,image,crop:[50,50,1]},face});
     if (current() !== draft) return;
     draft.image=image;
     draft.crop=[50,50,1];
@@ -584,7 +628,7 @@ function editJSON(){
   function apply(append){
     try{
       const data=JSON.parse($("#jsonSource").value);
-      if(image && !("image" in data))data.image=image;
+      if(image && data && typeof data==="object" && !("image" in data))data.image=image;
       importUnit(data,append);
       $("#jsonDialog").close();
     }catch(e){$("#jsonError").textContent=e.message}
@@ -598,8 +642,10 @@ async function fullSize(zoom) {
   const button = zoom ? $("#zoom") : $("#download");
   button.disabled = true;
   try {
-    const {blob} = await render({card:current(),face},"png");
+    const project = current(), side = face;
+    const {blob} = await render({card:project,face:side},"png");
     if (!zoom) return downloadBlob(blob,name);
+    if (project!==current() || side!==face) return;
     modalURL = URL.createObjectURL(blob);
     $("#large img").src = modalURL;
     $("#large").showModal();
@@ -654,6 +700,8 @@ async function start() {
   $("#large").onclose = ()=>URL.revokeObjectURL(modalURL);
   $("#load").onclick = ()=>$("#projectFile").click();
   $("#save").onclick = ()=>{
+    try { validateProject(current()); }
+    catch (e) { error(e.message); return; }
     const blob = new Blob([JSON.stringify(current(),null,2)],{type:"application/json"});
     downloadBlob(blob,slug()+".json");
   };
