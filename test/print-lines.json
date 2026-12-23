@@ -1,0 +1,189 @@
+{
+  "marine": {
+    "unit.0.abilities.0": [61,84],
+    "upgrade.0.abilities.0": [46,85,8],
+    "upgrade.1.abilities.0": [36,41,38],
+    "upgrade.1.abilities.1": [38,41,41]
+  },
+  "marauder": {
+    "unit.0.abilities.0": [66,77],
+    "unit.1.abilities.0": [86,25],
+    "upgrade.0.abilities.0": [9,49,45],
+    "upgrade.0.abilities.1": [46,18],
+    "upgrade.1.abilities.0": [72]
+  },
+  "medic": {
+    "unit.0.abilities.0": [30,48,45,45,5],
+    "unit.0.abilities.1": [43,47],
+    "unit.1.abilities.0": [14,44,45,42,24],
+    "unit.1.abilities.1": [40,43,42,27],
+    "upgrade.0.abilities.0": [13,45,32],
+    "upgrade.0.abilities.1": [43,39],
+    "upgrade.0.abilities.2": [46,44,45,17]
+  },
+  "jim-raynor": {
+    "unit.0.abilities.0": [32,51,49,25],
+    "unit.0.abilities.1": [42,46,46,11],
+    "unit.1.abilities.0": [68,43],
+    "unit.1.abilities.0.orders.0": [52],
+    "unit.1.abilities.0.orders.1": [64],
+    "unit.1.abilities.0.orders.2": [42]
+  },
+  "point-defense-drone": {
+    "unit.0.abilities.0": [29,46,42,47,12],
+    "unit.0.abilities.1": [40],
+    "unit.0.abilities.2": [42,47,42,47,45,40]
+  },
+  "raynors-raider-marine": {
+    "unit.0.abilities.0": [18,43,46,38],
+    "unit.0.abilities.1": [43,44,41,5],
+    "unit.0.abilities.2": [86,88,15],
+    "unit.1.abilities.0": [36,41,38],
+    "unit.1.abilities.1": [38,41,41]
+  },
+  "goliath": {
+    "unit.0.abilities.0": [56,84,23],
+    "unit.1.abilities.0": [40,38,46,24],
+    "unit.1.abilities.1": [41,45,18],
+    "upgrade.0.abilities.0": [56,44]
+  },
+  "hydralisk": {
+    "unit.0.abilities.0": [50],
+    "unit.1.abilities.0": [84,96],
+    "upgrade.0.abilities.0": [43,40],
+    "upgrade.0.abilities.1": [47,48,49,31],
+    "upgrade.1.abilities.0": [87,90,21],
+    "upgrade.2.abilities.0": [75]
+  },
+  "kerrigan": {
+    "unit.0.abilities.0": [83,74],
+    "unit.1.abilities.0": [19,39,44,16],
+    "unit.1.abilities.1": [35,43,45,44,6],
+    "unit.2.abilities.0": [35,25],
+    "unit.2.abilities.1": [41,45,18]
+  },
+  "omega-worm": {
+    "unit.0.abilities.0": [32,43],
+    "unit.0.abilities.1": [43,48],
+    "unit.0.abilities.2": [44,48,44,50,47,30],
+    "unit.0.abilities.3": [37,47,45,17,49,47,44,33]
+  },
+  "kerrigan-swarm-raptor-zergling": {
+    "unit.0.abilities.0": [26,24],
+    "unit.0.abilities.1": [42,39,34],
+    "unit.1.abilities.0": [18,43,18],
+    "unit.1.abilities.1": [41,45,18],
+    "unit.1.abilities.2": [69]
+  },
+  "queen": {
+    "unit.0.abilities.0": [25,44,9],
+    "unit.0.abilities.1": [37,50,41,14],
+    "unit.0.abilities.2": [43,47],
+    "unit.0.abilities.3": [42,46,48],
+    "unit.1.abilities.0": [92,12],
+    "upgrade.0.abilities.0": [82],
+    "upgrade.1.abilities.0": [89,88,21]
+  },
+  "roach": {
+    "unit.0.abilities.0": [70],
+    "unit.1.abilities.0": [39,45,14],
+    "unit.1.abilities.1": [41,45,18],
+    "upgrade.0.abilities.0": [61,88],
+    "upgrade.1.abilities.0": [37,43,8],
+    "upgrade.1.abilities.1": [34,45,44,39,36],
+    "upgrade.2.abilities.0": [82]
+  },
+  "corpser-roach": {
+    "unit.0.abilities.0": [70],
+    "unit.1.abilities.0": [58,18],
+    "unit.2.abilities.0": [39,45,14],
+    "unit.2.abilities.1": [41,45,18],
+    "upgrade.0.abilities.0": [61,88],
+    "upgrade.1.abilities.0": [37,43,8],
+    "upgrade.1.abilities.1": [34,45,44,39,36],
+    "upgrade.2.abilities.0": [82]
+  },
+  "roachling": {
+    "unit.0.abilities.0": [60]
+  },
+  "vile-roach": {
+    "unit.0.abilities.0": [31,40],
+    "unit.0.abilities.1": [39,49,49],
+    "unit.1.abilities.0": [41,45,18],
+    "unit.1.abilities.1": [39,45,14],
+    "upgrade.0.abilities.0": [49,88,12],
+    "upgrade.1.abilities.0": [37,43,8],
+    "upgrade.1.abilities.1": [34,45,44,39,36],
+    "upgrade.2.abilities.0": [82]
+  },
+  "zergling": {
+    "unit.0.abilities.0": [50],
+    "unit.1.abilities.0": [21,39,46,34],
+    "unit.1.abilities.1": [41,45,18],
+    "upgrade.0.abilities.0": [87,90,21],
+    "upgrade.1.abilities.0": [77]
+  },
+  "raptor-zergling": {
+    "unit.0.abilities.0": [26,24],
+    "unit.0.abilities.1": [42,39,34],
+    "unit.1.abilities.0": [16,38,15],
+    "unit.1.abilities.1": [41,45,18],
+    "unit.1.abilities.2": [39,44,42,15],
+    "upgrade.0.abilities.0": [45,95,58],
+    "upgrade.1.abilities.0": [77]
+  },
+  "swarmling-zergling": {
+    "unit.0.abilities.0": [50],
+    "unit.1.abilities.0": [61,29],
+    "unit.2.abilities.0": [18,40,46],
+    "unit.2.abilities.1": [39,44,42,15],
+    "upgrade.0.abilities.0": [45,95,58]
+  },
+  "adept": {
+    "unit.0.abilities.0": [82,33],
+    "unit.1.abilities.0": [59,92,68],
+    "upgrade.0.abilities.0": [42,22],
+    "upgrade.0.abilities.1": [38,31]
+  },
+  "artanis": {
+    "unit.0.abilities.0": [83,74],
+    "unit.1.abilities.0": [63,97,42],
+    "unit.2.abilities.0": [14,43,44,49,43,33],
+    "unit.2.abilities.1": [38,44,49,48,49,47],
+    "unit.2.abilities.2": [92,12]
+  },
+  "praetor-guard-zealot": {
+    "unit.0.abilities.0": [75],
+    "unit.1.abilities.0": [63,30],
+    "unit.2.abilities.0": [16,45,42,29],
+    "unit.2.abilities.1": [41,45,18],
+    "unit.3.abilities.0": [43,44,41],
+    "unit.3.abilities.1": [44,40]
+  },
+  "pylon": {
+    "unit.0.abilities.0": [30,46,51,19],
+    "unit.0.abilities.1": [42,47,42,47,44,41],
+    "unit.1.abilities.0": [61,81]
+  },
+  "sentry": {
+    "unit.0.abilities.0": [73,17],
+    "unit.1.abilities.0": [15,43,45,29],
+    "unit.1.abilities.1": [39,42,45,40],
+    "upgrade.0.abilities.0": [90,87],
+    "upgrade.1.abilities.0": [81,77]
+  },
+  "stalker": {
+    "unit.0.abilities.0": [50],
+    "unit.1.abilities.0": [67,46],
+    "upgrade.0.abilities.0": [77],
+    "upgrade.1.abilities.0": [87,56]
+  },
+  "zealot": {
+    "unit.0.abilities.0": [20,44,42,26],
+    "unit.0.abilities.1": [41,45,18],
+    "upgrade.0.abilities.0": [95],
+    "upgrade.1.abilities.0": [87,6],
+    "upgrade.2.abilities.0": [88,89],
+    "upgrade.3.abilities.0": [87,64]
+  }
+}

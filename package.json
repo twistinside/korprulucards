@@ -6,6 +6,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "compare": "node scripts/compare.mjs",
     "test": "node --test test/*.test.mjs",
     "check": "npm test && npm run build && node scripts/check-build.mjs"
   },

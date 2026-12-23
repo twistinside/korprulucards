@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ability comparison · Korprulu Cards</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background: #0d141e;
+      color: #edf4fa;
+      font: 15px/1.45 system-ui;
+      margin: 0;
+    }
+    main {
+      max-width: 1450px;
+      margin: auto;
+      padding: 32px 4%;
+    }
+    h1,
+    h2,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font-size: clamp(1.75rem, 4vw, 2.4rem);
+      letter-spacing: -0.04em;
+      margin-bottom: 14px;
+    }
+    h2 {
+      font-size: 18px;
+      letter-spacing: 0.01em;
+      margin: 0;
+    }
+    small,
+    figcaption,
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #9fb3c8;
+      margin: 0 0 6px;
+    }
+    small,
+    a {
+      color: #74cdfc;
+    }
+    a {
+      text-underline-offset: 3px;
+    }
+    button,
+    select,
+    input {
+      font: inherit;
+      color: inherit;
+      background: #1b2a3a;
+      border: 1px solid #3c5266;
+      padding: 8px 11px;
+      border-radius: 6px;
+      min-width: 0;
+      max-width: 100%;
+    }
+    button,
+    select,
+    summary {
+      cursor: pointer;
+    }
+    button:hover,
+    button:focus,
+    select:focus {
+      border-color: #74cdfc;
+    }
+    input[type="range"] {
+      accent-color: #74cdfc;
+      width: 100%;
+      padding: 0;
+      margin: 14px 0;
+    }
+    .bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .bar > * {
+      max-width: 100%;
+    }
+    #stage.overlay {
+      margin-top: 14px;
+    }
+    #stage.overlay figure {
+      margin: 0;
+    }
+    #stats {
+      gap: 12px 30px;
+      margin: 0 0 20px;
+    }
+    strong {
+      font-size: 22px;
+      display: block;
+      color: white;
+      font-variant-numeric: tabular-nums;
+    }
+    #stats div,
+    .muted,
+    details {
+      color: #acbfd1;
+      font-size: 14px;
+    }
+    #pick {
+      flex: 1 1 310px;
+    }
+    #panel {
+      margin-top: 18px;
+      padding-top: 20px;
+      border-top: 1px solid #344458;
+    }
+    #summary {
+      margin: 5px 0 12px;
+      color: #adc4d7;
+    }
+    figure {
+      margin: 14px 0 0;
+    }
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    #stage {
+      position: relative;
+      isolation: isolate;
+    }
+    #stage.overlay figure + figure {
+      position: absolute;
+      inset: 0;
+      margin: 0;
+    }
+    #stage.overlay figcaption {
+      display: none;
+    }
+    #stage.diff figure + figure {
+      mix-blend-mode: difference;
+    }
+    #notes {
+      margin: 10px 0;
+      color: #c3d4e4;
+    }
+    details {
+      margin-top: 20px;
+      max-width: 1000px;
+    }
+    details p {
+      margin: 10px 0;
+    }
+    #links {
+      margin-top: 24px;
+      gap: 12px 22px;
+    }
+    #index {
+      font-variant-numeric: tabular-nums;
+      min-width: 62px;
+      text-align: center;
+    }
+    #before,
+    #after {
+      min-width: 42px;
+    }
+    #tools {
+      margin: 10px 0;
+    }
+    @media (max-width: 620px) {
+      main {
+        padding-top: 18px;
+      }
+      #pick {
+        order: -1;
+        flex-basis: 100%;
+      }
+      #tools > * {
+        font-size: 14px;
+      }
+      #stats {
+        gap: 10px 18px;
+      }
+    }
+  </style>
+  <main>
+    <small>Korprulu Cards &nbsp; / &nbsp; Print comparison</small>
+    <h1>Ability panels</h1><a href="components.html">Compare stats, supply, tags and badges →</a>
+    <div id="stats" class="bar"></div>
+    <div id="tools" class="bar">
+      <select id="filter" aria-label="Filter comparisons">
+        <option value="all">All panels</option>
+        <option value="wrap">Different line breaks</option>
+        <option value="multi">Multiple abilities</option>
+        <option value="worst">Most changed pixels first</option>
+        <option value="TERRAN">Terran</option>
+        <option value="ZERG">Zerg</option>
+        <option value="PROTOSS">Protoss</option>
+      </select>
+      <select id="pick" aria-label="Choose panel"></select>
+      <button id="before" aria-label="Previous panel">←</button><span id="index"></span
+      ><button id="after" aria-label="Next panel">→</button>
+      <select id="mode" aria-label="Compare images">
+        <option value="stack">Both versions</option>
+        <option value="wipe">Swipe to compare</option>
+        <option value="diff">Pixel differences</option>
+      </select>
+    </div>
+    <section id="panel">
+      <h2 id="title"></h2>
+      <p id="summary"></p>
+      <div id="stage">
+        <figure>
+          <figcaption>Original PDF</figcaption>
+          <img id="old" alt="Original ability area" />
+        </figure>
+        <figure>
+          <figcaption>Rendered from JSON</figcaption>
+          <img id="new" alt="Dynamically drawn ability area" />
+        </figure>
+      </div>
+      <input
+        type="range"
+        id="slider"
+        min="0"
+        max="100"
+        value="50"
+        hidden
+        aria-label="Show more of the JSON rendering"
+      />
+      <div id="notes"></div>
+      <div id="links" class="bar">
+        <a id="pdfFace" target="_blank">Original full face</a
+        ><a id="jsonFace" target="_blank">Generated full face</a><a href="results.json">Raw measurements</a>
+      </div>
+    </section>
+    <details>
+      <summary>How the comparison works</summary>
+      <p>
+        The original images match stored RGB hashes from 52 PDF faces at 300 dpi. The second image uses the
+        same renderer as the editor. This report compares every area containing abilities, aligning the tops
+        and padding the shorter image in white. When a panel includes weapons, comparison starts just below
+        the weapon table. The full faces retain the original vertical positions of both versions.
+      </p>
+      <p>
+        Each ability and each order counts as one block. A line break matches when the same characters fit on
+        each line, ignoring whitespace. Pixel counts include backgrounds. A pixel is flagged as changed if any
+        RGB channel differs by more than 32 on a scale of 0 to 255. The difference view shows the absolute
+        channel differences. Black indicates a perfect match.
+      </p>
+    </details>
+    <details>
+      <summary>All original and generated card faces</summary>
+      <div id="faces"></div>
+    </details>
+  </main>
+  <script>
+    const { summary, rows, cards } = REPORT_DATA;
+    const el = (id) => document.getElementById(id);
+    const pct = (n) => (n * 100).toFixed(1) + "%";
+    const delta = (n) => (n > 0 ? "+" : "") + n + " px";
+    const metrics = [
+      [summary.matchingLayouts + "/" + summary.panels, "Column layouts"],
+      [summary.matchingLineCounts + "/" + summary.blocks, "Line counts"],
+      [summary.matchingBreaks + "/" + summary.blocks, "Exact line breaks"],
+      [summary.medianHeightError + " px", "Median height error"],
+      [pct(summary.exactRGB), "Identical pixels"],
+      [pct(summary.over32), "Pixels over threshold"],
+    ];
+    for (const [v, label] of metrics) {
+      const box = document.createElement("div"),
+        strong = document.createElement("strong");
+      strong.textContent = v;
+      box.append(strong, label);
+      el("stats").append(box);
+    }
+    for (const c of cards) {
+      const p = document.createElement("p");
+      p.append(c.name);
+      for (const type of ["pdf", "json"]) {
+        const a = document.createElement("a");
+        a.textContent = type === "pdf" ? "Original" : "Generated";
+        a.target = "_blank";
+        a.href = "faces/" + c.key + "-" + type + ".png";
+        p.append(" · ", a);
+      }
+      el("faces").append(p);
+    }
+    let list;
+    function view() {
+      const mode = el("mode").value;
+      el("stage").className = mode === "stack" ? "" : "overlay " + mode;
+      el("slider").hidden = mode !== "wipe";
+      el("new").style.clipPath = mode === "wipe" ? "inset(0 " + (100 - el("slider").value) + "% 0 0)" : "";
+    }
+    function show() {
+      const i = el("pick").selectedIndex,
+        row = list[i];
+      el("panel").hidden = !row;
+      el("index").textContent = i + 1 + " / " + list.length;
+      if (!row) return;
+      el("title").textContent =
+        row.name + " · " + row.phase + " · " + row.blocks.map((b) => b.name).join(" / ");
+      el("summary").textContent = [
+        row.columns === row.actual ? "Layout matched" : "Different layout",
+        "Top shift " + delta(row.shift),
+        "Height change " + delta(row.heightDelta),
+        pct(row.exact / row.pixels) + " identical pixels",
+        pct(row.changed / row.pixels) + " over threshold",
+      ].join("   ·   ");
+      el("old").src = "panels/" + row.id + "-pdf.png";
+      el("new").src = "panels/" + row.id + "-json.png";
+      el("pdfFace").href = "faces/" + row.key + "-pdf.png";
+      el("jsonFace").href = "faces/" + row.key + "-json.png";
+      const changes = row.blocks.filter((b) => !b.sameWrap).map((b) => b.name);
+      el("notes").textContent = changes.length
+        ? "Different line breaks in " + changes.join(", ") + "."
+        : "Every line ends at the same word.";
+      view();
+    }
+    function filter() {
+      const mode = el("filter").value,
+        previous = el("pick").value;
+      list = rows.filter(
+        (r) =>
+          mode === "all" ||
+          mode === "worst" ||
+          r.faction === mode ||
+          (mode === "wrap" && r.blocks.some((b) => !b.sameWrap)) ||
+          (mode === "multi" && r.actual.length > 1),
+      );
+      if (mode === "worst") list.sort((a, b) => b.changed / b.pixels - a.changed / a.pixels);
+      el("pick").replaceChildren(
+        ...list.map((r) => new Option(r.name + " · " + r.phase + " · " + r.blocks[0].name, r.id)),
+      );
+      if (mode !== "worst" && list.some((r) => r.id === previous)) el("pick").value = previous;
+      show();
+    }
+    function move(n) {
+      if (list.length) {
+        el("pick").selectedIndex = (el("pick").selectedIndex + n + list.length) % list.length;
+        show();
+      }
+    }
+    el("before").onclick = () => move(-1);
+    el("after").onclick = () => move(1);
+    el("mode").onchange = view;
+    el("slider").oninput = view;
+    el("pick").onchange = show;
+    el("filter").onchange = filter;
+    filter();
+    const initial = location.hash.slice(1) || "jim-raynor-unit-0";
+    if (list.some((r) => r.id === initial)) {
+      el("pick").value = initial;
+      show();
+    }
+  </script>
+</html>

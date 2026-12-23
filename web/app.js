@@ -1,5 +1,6 @@
+import { addEntry, changePhase, entryPath, newUnit, removeEntry, setFaction } from "./editor.mjs";
 import {describe,library,render} from "./browser.mjs";
-import { active, applying, choices, choose, clearChoices, moveToFront, previewFace, setFront, setMode } from "./loadout.mjs";
+import { active, applying, choices, choose, clearChoices, moveToFront, phases, previewFace, setFront, setMode } from "./loadout.mjs";
 const $ = selector => document.querySelector(selector);
 const make = (tag, cls, text) => {
   const el = document.createElement(tag);
@@ -27,7 +28,9 @@ function error(message) {
   $("#error").hidden = !message;
   $("#error").textContent = message || "";
 }
-let units, drafts, index = 0, face = "unit", tab = "Loadout";
+const units = [], drafts = [];
+let presets, index = 0, face = "unit", tab = "Details";
+let previewBoxes = {};
 let generation = 0, timer, previewURL, modalURL, smallFields = [];
 const current = () => drafts[index];
 const fresh = i => structuredClone(units[i].card);
@@ -36,8 +39,9 @@ const changed = i => JSON.stringify(drafts[i])!==JSON.stringify(units[i].card);
 const lookup = (obj,key) => key.split(".").reduce((o,k)=>o?.[k],obj);
 const display = value => Array.isArray(value) ? value.join(", ") : String(value ?? "");
 const title = name => name===name.toUpperCase() ? name.toLowerCase().replace(/(^|[ (])\w/g,m=>m.toUpperCase()) : name;
-function portrait(i,src) {
-  if (!src) return make("span","initials",drafts[i].name.trim().split(/ +/).map(w=>w[0]).join("").slice(0,3));
+const initials = name => name.trim().split(/\s+/).slice(0,3).map(w=>Array.from(w)[0]).join("").toUpperCase();
+function portrait(name,src) {
+  if (!src) return make("span","initials",initials(name));
   const img=make("img");
   img.alt="";
   img.src=src;
@@ -56,7 +60,7 @@ function update(delay=0) {
   $("#roster").children[index].classList.toggle("edited",changed(index));
   timer = setTimeout(async () => {
     try {
-      const {blob,small} = await render({card:current(),face});
+      const {blob,small,boxes,empty} = await render({card:current(),face});
       if (id!==generation) return;
       const url = URL.createObjectURL(blob);
       const image = new Image();
@@ -64,8 +68,12 @@ function update(delay=0) {
       await image.decode();
       if (id!==generation) return URL.revokeObjectURL(url);
       $("#preview").src = url;
+      $("#emptyFace").hidden = !empty;
       if (previewURL) URL.revokeObjectURL(previewURL);
       previewURL = url;
+      previewBoxes = boxes;
+      const focused = document.activeElement?.dataset.key;
+      if (focused) showFocus({key:focused});
       smallFields = small;
       for (const input of document.querySelectorAll("[data-key]")) {
         input.classList.toggle("small",small.includes(input.dataset.key));
@@ -84,8 +92,7 @@ function update(delay=0) {
 }
 function showFocus(field) {
   const box = $("#focusBox");
-  const coords = field && !(active(current()) && field.key.startsWith(face+"."))
-    && units[index].boxes[field.key]?.[face];
+  const coords = field && previewBoxes[field.key];
   box.hidden = !coords;
   if (!coords) return;
   const [l,t,r,b] = coords;
@@ -98,6 +105,7 @@ function addField(group, field) {
   const {key,label} = field;
   const raw = lookup(current(),key);
   const value = display(raw);
+  if (key==="faction") return factionPicker(group);
   const multiline = ["Rules","Order","Keywords","Combat tags"].includes(label);
   const size = ["Shield","Speed","Armour","Evade","Range","Target","RoA","Hit","S Dice","Damage"].includes(label)
       ? "third" : ["Hit points","Size","Models","Supply","Cost","Type","Army slot","Base diameter"].includes(label)
@@ -108,30 +116,32 @@ function addField(group, field) {
   input.value = value;
   input.dataset.key = key;
   input.classList.toggle("small",smallFields.includes(key));
-  input.maxLength = multiline ? 1500 : 100;
+  const list = Array.isArray(raw) || key.endsWith(".aliases");
+  input.maxLength = multiline ? 1500 : list ? 500 : 100;
+  if (list) input.placeholder = "Separate with commas";
+  if (label==="Replaces") input.placeholder = "Base weapon in this phase";
+  if (label==="Cost") input.placeholder = ({TERRAN:"1 CP",PROTOSS:"1 PE",ZERG:"1 BM"})[current().faction.toUpperCase()] || "Optional";
   input.autocomplete = "off";
   input.spellcheck = false;
   const style = () => input.classList.toggle("changed",input.value!==display(lookup(units[index].card,key)));
   style();
-  if(key==="faction") input.onchange=()=>{
-    if (input.value.toUpperCase()==="PROTOSS") current().stats.shield??="-";
-    refresh();
+  input.onfocus = () => {
+    showFocus(field);
+    if(input.value==="-" || (key==="name" && input.value==="NEW UNIT"))input.select();
   };
-  input.onfocus = () => showFocus(field);
   input.onblur = () => showFocus(null);
   input.oninput = () => {
     const parts=key.split(".");
     const leaf=parts.pop();
     const obj=parts.reduce((o,k)=>o[k],current());
-    obj[leaf] = Array.isArray(raw) ? input.value.split(",").map(s=>s.trim()).filter(Boolean)
+    obj[leaf] = list ? input.value.split(",").map(s=>s.trim()).filter(Boolean)
       : key==="combat" ? (input.value.trim() ? Number(input.value) || input.value : null)
       : input.value;
-    if (key==="faction" || key==="combat") {
-      units[index].boxes={};
-    }
     if (key==="name") {
       $("#title").textContent=title(input.value);
+      $("#preview").alt=input.value+" · "+face;
       $("#roster").children[index].lastChild.textContent=title(input.value);
+      for(const el of document.querySelectorAll('.art .initials,#roster [aria-pressed="true"] .initials'))el.textContent=initials(input.value);
     }
     style();
     update(220);
@@ -141,11 +151,12 @@ function addField(group, field) {
 }
 function addArt(group) {
   const row = make("div","art");
-  const thumb = portrait(index,current().image || units[index].thumb);
+  const src = current().image || units[index].thumb;
+  const thumb = portrait(current().name,src);
   const tools = make("div");
-  tools.append(button("Change portrait",()=>$("#portraitFile").click()));
+  tools.append(button(src?"Change portrait":"Add portrait",()=>$("#portraitFile").click()));
   if (current().image) {
-    tools.append(button("Restore",()=>{
+    tools.append(button(units[index].thumb?"Restore":"Remove",()=>{
       delete current().image;
       delete current().crop;
       refresh();
@@ -155,7 +166,7 @@ function addArt(group) {
   row.append(thumb,tools);
   group.append(row);
   if (!current().image) return;
-  current().crop ??= [50,50,1];
+  const crop = current().crop || [50,50,1];
   ["Horizontal","Vertical","Zoom"].forEach((name,i)=>{
     const label = make("label","third",name);
     const input = make("input");
@@ -163,9 +174,10 @@ function addArt(group) {
     input.min = i===2 ? 1 : 0;
     input.max = i===2 ? 4 : 100;
     input.step = i===2 ? .05 : 1;
-    input.value = current().crop[i];
+    input.value = crop[i];
     input.oninput = () => {
-      current().crop[i] = input.valueAsNumber;
+      current().crop = crop;
+      crop[i] = input.valueAsNumber;
       update(140);
     };
     label.append(input);
@@ -191,7 +203,7 @@ function loadoutPanel(panel, card, rows) {
   const mode = make("div", "switch");
   mode.setAttribute("role","group");
   mode.setAttribute("aria-label","Cards to preview and export");
-  for (const [label, useSelection] of [["Original",false],["Selected · "+count,true]]) {
+  for (const [label, useSelection] of [["All",false],["Selected · "+count,true]]) {
     const toggle = button(label, () => {
       setMode(card, useSelection);
       change(label.split(" ")[0], useSelection && front ? "unit" : face);
@@ -209,7 +221,7 @@ function loadoutPanel(panel, card, rows) {
   header.append(mode, clear);
   controls.append(header);
   const help = !enabled
-    ? "Showing the original cards. Pick an upgrade to start a loadout."
+    ? "Showing all upgrades. Pick an upgrade to start a loadout."
     : front ? "Checked weapons and abilities appear on the unit face, grouped by phase."
     : !count ? "No upgrades selected. The upgrade face is empty."
     : "Only checked items appear on the upgrade face.";
@@ -273,80 +285,192 @@ function loadoutPanel(panel, card, rows) {
     controls.append(label);
   });
 }
-function inspector() {
+function focusField(path) {
+  const field = document.querySelector('[data-key="'+path+'"]');
+  field?.focus();
+  field?.select();
+}
+function factionPicker(group) {
+  const card=current();
+  const wrap=make("label","","Faction");
+  const picker=make("select");
+  picker.dataset.key="faction";
+  const races=["TERRAN","ZERG","PROTOSS"];
+  if(!races.includes(card.faction.toUpperCase()))races.push(card.faction);
+  for(const race of races)picker.add(new Option(title(race),race));
+  picker.add(new Option("Custom…",""));
+  picker.value=races.find(race=>race.toUpperCase()===card.faction.toUpperCase());
+  picker.onfocus=()=>showFocus({key:"faction"});
+  picker.onblur=()=>showFocus(null);
+  picker.onchange=()=>{
+    const value=picker.value || prompt("Faction name")?.trim();
+    if(value && value.length<=100)setFaction(card,value);
+    refresh();
+    if(value?.length>100)error("Use up to 100 characters for the faction.");
+  };
+  wrap.append(picker);
+  group.append(wrap);
+}
+function insertEntry(kind) {
+  try {
+    const entry=addEntry(current(),face,kind);
+    tab=kind==="abilities"?"Abilities":"Weapons";
+    refresh();
+    focusField(entryPath(current(),entry)+".name");
+  } catch(e){error(e.message)}
+}
+function entryControls(group,entry) {
+  const card=current();
+  const {side,phase,kind,item}=entry;
+  const list=phase[kind], i=list.indexOf(item);
+  const controls=make("div","entryControls");
+  const picker=make("select");
+  picker.setAttribute("aria-label","Phase for "+item.name);
+  const panels=card[side];
+  const names=panels.map(p=>p.phase.toLowerCase());
+  const options=[...panels,...phases.filter(name=>!names.includes(name.toLowerCase()))];
+  for(const [n,option] of options.entries()){
+    const name=typeof option==="string"?option:option.phase;
+    const repeated=names.indexOf(name.toLowerCase())!==names.lastIndexOf(name.toLowerCase());
+    const label=/phase$/i.test(name)?name:name+" phase";
+    picker.add(new Option(label+(repeated?" · "+(n+1):""),n));
+  }
+  picker.value=panels.indexOf(phase);
+  picker.add(new Option("New phase…","new"));
+  picker.onchange=()=>{
+    const target=picker.value==="new"?prompt("Phase name")?.trim():options[Number(picker.value)];
+    picker.value=panels.indexOf(phase);
+    if(!target)return;
+    if(typeof target==="string" && target.length>100)return error("Use up to 100 characters for the phase.");
+    try {
+      const moved=changePhase(card,entry,target);
+      refresh();
+      focusField(entryPath(card,moved)+".name");
+    }catch(e){error(e.message)}
+  };
+  controls.append(picker);
+  if(list.length>1){
+    for(const [label,delta] of [["↑",-1],["↓",1]]){
+      const order=button(label,()=>{
+        list.splice(i,1);
+        list.splice(i+delta,0,item);
+        refresh();
+        focusField(entryPath(card,entry)+".name");
+      });
+      order.setAttribute("aria-label","Move "+item.name+(delta<0?" up":" down"));
+      order.disabled=!list[i+delta];
+      controls.append(order);
+    }
+  }
+  const remove=button("Remove",()=>{
+    if(!confirm("Remove "+item.name+" from this draft?")) return;
+    removeEntry(card,entry);
+    refresh();
+  });
+  controls.append(remove);
+  group.append(controls);
+}
+function inspector(){
   showFocus(null);
   const card=current();
-  $("#title").textContent=title(card.name);
   const rows=choices(card);
   const count=rows.filter(r=>r.item.selected).length;
+  $("#title").textContent=title(card.name);
   $("#sideLabel").textContent=face+" face"+(active(card)?" · "+count+" selected":"");
   $("#originalArt").hidden=!units[index].thumb;
-  const sections={Details:[],Abilities:[],Weapons:[],Loadout:rows};
-  const group=(category,heading,prefix,fields)=>{
-    sections[category].push({heading,fields:Object.entries(fields).map(([key,label])=>({key:prefix+key,label}))});
-  };
-  group("Details","","",{name:"Unit name"});
-  if(face==="unit"){
-    group("Details","Characteristics","stats.",{...("shield" in card.stats ? {shield:"Shield"} : {}),speed:"Speed",armour:"Armour",evade:"Evade",hp:"Hit points",size:"Size"});
-    card.supply.forEach((_,i)=>group("Details",i?"":"Models & supply","supply."+i+".",{models:"Models",supply:"Supply"}));
-    group("Details","Affiliation","",{faction:"Faction",tags:"Combat tags",subfaction:"Subfaction",trait:"Trait"});
-  } else {
-    group("Details","Classification","",{role:"Combat role",slot:"Army slot",base:"Base diameter",combat:"Combat indicator (1–5)"});
-  }
-  const combined = active(card) && moveToFront(card) && face==="unit";
-  function phaseFields(side, phase, i) {
-    const moved = side!==face;
-    const prefix=side+"."+i+".";
-    const heading=phase.phase+(moved?" · Upgrade · ":" · ");
-    phase.abilities.forEach((a,j)=>{
-      if (moved && !a.selected) return;
-      const path=prefix+"abilities."+j+".";
-      group("Abilities",heading+a.name,path,{name:"Ability",type:"Type",cost:"Cost",text:"Rules"});
-      a.orders.forEach((_,k)=>group("Abilities","Order "+(k+1),path+"orders."+k+".",{cost:"Cost",text:"Order"}));
-    });
-    phase.weapons.forEach((w,j)=>{
-      if (moved && !w.selected) return;
-      group("Weapons",heading+w.name,prefix+"weapons."+j+".",
-        {name:"Weapon",replaces:"Replaces",range:"Range",target:"Target",roa:"RoA",hit:"Hit",surgeType:"Surge type",surgeDice:"S Dice",damage:"Damage",keywords:"Keywords"});
-    });
-  }
-  card[face].forEach((phase,i)=>phaseFields(face,phase,i));
-  if (combined) card.upgrade.forEach((phase,i)=>phaseFields("upgrade",phase,i));
-  if (!sections[tab].length) tab="Details";
+  const tabs=["Details","Abilities","Weapons"];
+  if(rows.length)tabs.push("Loadout");
+  if(!tabs.includes(tab))tab="Details";
   $("#tabs").replaceChildren();
-  for(const name of Object.keys(sections)){
-    if(!sections[name].length)continue;
+  for(const name of tabs){
     const control=button(name,()=>{tab=name;inspector()});
     control.setAttribute("aria-pressed",name===tab);
     $("#tabs").append(control);
   }
   const panel=$("#fields");
   panel.replaceChildren();
-  if(tab==="Loadout") {
-    loadoutPanel(panel,card,rows);
-    panel.scrollTop=0;
+  panel.scrollTop=0;
+  const group=(heading="")=>{
+    const el=make("section","group");
+    if(heading)el.append(make("h3","",heading));
+    panel.append(el);
+    return el;
+  };
+  const fields=(section,prefix,labels)=>{
+    for(const [key,label] of Object.entries(labels))addField(section,{key:prefix+key,label});
+  };
+  if(tab==="Loadout")return loadoutPanel(panel,card,rows);
+  if(tab==="Details"){
+    const identity=group();
+    fields(identity,"",{name:"Unit name",faction:"Faction"});
+    addArt(identity);
+    if(face==="unit"){
+      fields(group("Characteristics"),"stats.",{...("shield" in card.stats ? {shield:"Shield"} : {}),speed:"Speed",armour:"Armour",evade:"Evade",hp:"Hit points",size:"Size"});
+      const supply=group("Models & supply");
+      card.supply.forEach((_,i)=>{
+        const tier=make("div","tier");
+        fields(tier,"supply."+i+".",{models:"Models",supply:"Supply"});
+        const drop=button("×",()=>{card.supply.splice(i,1);refresh()});
+        drop.setAttribute("aria-label","Remove supply tier "+(i+1));
+        tier.append(drop);
+        supply.append(tier);
+      });
+      if(card.supply.length<6)supply.append(button("+ Add tier",()=>{
+        card.supply.push({models:"1",supply:"1"});
+        refresh();
+        focusField("supply."+(card.supply.length-1)+".models");
+      }));
+      fields(group("Affiliation"),"",{tags:"Combat tags",subfaction:"Subfaction",trait:"Trait"});
+    }else{
+      fields(group("Classification"),"",{role:"Combat role",slot:"Army slot",base:"Base diameter",combat:"Combat indicator (1–5)"});
+    }
     return;
   }
-  if(active(card) && tab!=="Details") {
-    panel.append(make("p","hint",combined
-      ? "Selected upgrades follow the base entries. Edits are shared across both views."
-      : "Editing the full list. Loadout controls which entries appear on the cards."));
-  }
-  if (tab==="Abilities") panel.append(make("p","hint","Game terms and names are bolded automatically."));
-  for(const section of sections[tab]){
-    const el=make("section","group");
-    if(section.heading)el.append(make("h3","",section.heading));
-    for(const f of section.fields){
-      addField(el,f);
-      if(f.key==="name")addArt(el);
+
+  const abilities=tab==="Abilities";
+  const kind=abilities?"abilities":"weapons";
+  const add=button(abilities?"+ Add ability":"+ Add weapon",()=>insertEntry(kind));
+  add.className="addEntry";
+  panel.append(add);
+  const combined=active(card) && moveToFront(card) && face==="unit";
+  if(active(card))panel.append(make("p","hint",combined
+    ? "Selected upgrades follow the base entries. Edits are shared across both views."
+    : "Editing the full list. Loadout controls which entries appear on the cards."));
+  if(abilities)panel.append(make("p","hint","Game terms and names are bolded automatically."));
+  else if(face==="upgrade")panel.append(make("p","hint","Use a weapon name in Replaces to swap it out. The SPECIALIST keyword keeps both weapons."));
+  for(const side of combined?["unit","upgrade"]:[face]){
+    for(const phase of card[side]){
+      for(const item of phase[kind]){
+        if(side!==face && !item.selected) continue;
+        const entry={side,phase,kind,item};
+        const path=entryPath(card,entry)+".";
+        const section=group(side!==face?"Selected upgrade":"");
+        entryControls(section,entry);
+        if(!abilities){
+          fields(section,path,{name:"Weapon",...(side==="upgrade"?{replaces:"Replaces"}:{aliases:"Aliases"}),range:"Range",target:"Target",roa:"RoA",hit:"Hit",surgeType:"Surge type",surgeDice:"S Dice",damage:"Damage",keywords:"Keywords"});
+          continue;
+        }
+        fields(section,path,{name:"Ability",type:"Type",cost:"Cost",text:"Rules"});
+        item.orders.forEach((_,i)=>{
+          const tools=make("div","entryControls");
+          tools.append(make("h3","","Order "+(i+1)),button("Remove",()=>{
+            if(!confirm("Remove this order?"))return;
+            item.orders.splice(i,1);
+            refresh();
+          }));
+          section.append(tools);
+          fields(section,path+"orders."+i+".",{cost:"Cost",text:"Order"});
+        });
+        if(item.orders.length<12)section.append(button("+ Add order",()=>{
+          item.orders.push({cost:"",text:""});
+          refresh();
+          focusField(path+"orders."+(item.orders.length-1)+".cost");
+        }));
+      }
     }
-    panel.append(el);
   }
-  const hint=make("p","hint");
-  hint.append(button("Edit JSON",()=>editJSON())," to add or rearrange phases, weapons and abilities.");
-  panel.append(hint);
-  panel.scrollTop=0;
 }
+
 function updateRosterButtons(){
   const list=$("#roster");
   const end=list.scrollWidth-list.clientWidth;
@@ -354,19 +478,13 @@ function updateRosterButtons(){
   $("#nextUnits").disabled=list.scrollLeft>=end-1;
 }
 function roster(){
-  const filter=$("#factionFilter");
-  const currentFaction=current().faction.toUpperCase();
-  const choice=filter.value;
-  const races=[...new Set(drafts.map(d=>d.faction.toUpperCase()).filter(Boolean))];
-  filter.replaceChildren(new Option("All factions",""), ...races.map(r=>new Option(title(r),r)));
-  filter.value=choice && races.includes(choice) ? currentFaction : "";
-
+  $("#draftBar").hidden=drafts.length<2;
+  $("#closeDraft").hidden=drafts.length<2;
   const list=$("#roster");
   list.replaceChildren();
   drafts.forEach((c,i)=>{
-    const control=button("",()=>{index=i;refresh()});
-    control.hidden=!!filter.value && c.faction.toUpperCase()!==filter.value;
-    control.append(portrait(i,c.image || units[i].thumb),make("span","",title(c.name)));
+    const control=button("",()=>{index=i;tab="Details";face="unit";refresh()});
+    control.append(portrait(c.name,c.image || units[i].thumb),make("span","",title(c.name)));
     control.classList.toggle("edited",changed(i));
     list.append(control);
   });
@@ -375,10 +493,12 @@ function roster(){
   updateRosterButtons();
 }
 function refresh() {
+  previewBoxes = {};
   smallFields = [];
   roster();
   document.querySelectorAll("[data-side]").forEach(el=>el.setAttribute("aria-pressed",el.dataset.side===face));
   Array.from($("#roster").children).forEach((el,i)=>el.setAttribute("aria-pressed",index===i));
+  $("#emptyFace").hidden = true;
   $("#preview").alt = current().name+" · "+face;
   $("#frame").classList.remove("reveal");
   void $("#frame").offsetWidth;
@@ -392,7 +512,7 @@ const dataURL = file => new Promise((resolve,reject)=>{
   reader.onerror = ()=>reject(Error("Could not read the file."));
   reader.readAsDataURL(file);
 });
-async function importUnit(data,append=true){
+function importUnit(data,append=true){
   const spec=describe(data);
   if(append){
     index=units.length;
@@ -402,7 +522,6 @@ async function importUnit(data,append=true){
     tab=active(spec.card)?"Loadout":"Details";
   } else {
     drafts[index]=spec.card;
-    units[index].boxes=spec.boxes;
     units[index].thumb=spec.thumb;
   }
   refresh();
@@ -411,7 +530,7 @@ async function importFile(file, isArt) {
   if(!file)return;
   try {
     if(file.size>(isArt?16:23)*1024*1024)throw Error("Use a portrait under 16 MB or a project under 23 MB.");
-    if(!isArt)return await importUnit(JSON.parse(await file.text()));
+    if(!isArt)return importUnit(JSON.parse(await file.text()));
     const draft=current();
     const image=await dataURL(file);
     if (current() !== draft) return;
@@ -422,37 +541,56 @@ async function importFile(file, isArt) {
     refresh();
   } catch(e){error(e.message)}
 }
-function newUnit(faction){
-  const race=faction.toUpperCase();
-  const stats={speed:"4/7",armour:"5+",evade:"5+",hp:2,size:2};
-  if(race==="PROTOSS") stats.shield=2;
-  const cost=race==="PROTOSS"?"1 PE":race==="ZERG"?"1 BM":"1 CP";
-  return {
-    version:1, name:"NEW UNIT", faction, stats,
-    supply:[{models:"1-3",supply:1}], tags:[],
-    unit:[{phase:"Movement",abilities:[{name:"Ability",type:"ACTIVE",cost,text:""}]}],
-    upgrade:[]
+function initPresets(){
+  const dialog=$("#presetDialog"), search=$("#presetSearch"), filter=$("#factionFilter");
+  const list=$("#presetList");
+  const races=new Set(presets.map(p=>p.card.faction.toUpperCase()));
+  filter.add(new Option("All factions",""));
+  for(const race of races)filter.add(new Option(title(race),race));
+  function show(){
+    const query=search.value.trim().toLowerCase();
+    list.replaceChildren();
+    for(const {card,thumb} of presets){
+      if(filter.value && card.faction.toUpperCase()!==filter.value)continue;
+      if(![card.name,card.name+"s",card.faction,card.subfaction].some(value=>value.toLowerCase().includes(query)))continue;
+      const control=button("",()=>{
+        importUnit(card);
+        dialog.close();
+      });
+      control.append(portrait(card.name,thumb),make("strong","",title(card.name)),make("span","",title(card.faction)));
+      list.append(control);
+    }
+    list.scrollTop=0;
+    $("#noPresets").hidden=!!list.childElementCount;
+  }
+  search.oninput=filter.onchange=show;
+  search.onkeydown=e=>{if(e.key==="Enter" && list.childElementCount===1)list.firstChild.click()};
+  $("#presets").disabled=!presets.length;
+  $("#presets").onclick=()=>{
+    search.value=filter.value="";
+    show();
+    dialog.showModal();
+    search.focus();
   };
+  $("#cancelPreset").onclick=()=>dialog.close();
 }
-function editJSON(create=false){
-  const data=create?newUnit(current().faction):structuredClone(current());
+
+function editJSON(){
+  const data=structuredClone(current());
   const image=data.image;
   delete data.image;
   $("#jsonSource").value=JSON.stringify(data,null,2);
   $("#jsonError").textContent="";
-  $("#jsonDialog h2").textContent=create?"New unit":"Edit unit JSON";
-  $("#copyJSON").hidden=create;
-  $("#applyJSON").textContent=create?"Add unit":"Apply changes";
-  async function apply(append){
+  function apply(append){
     try{
       const data=JSON.parse($("#jsonSource").value);
       if(image && !("image" in data))data.image=image;
-      await importUnit(data,append);
+      importUnit(data,append);
       $("#jsonDialog").close();
     }catch(e){$("#jsonError").textContent=e.message}
   }
   $("#copyJSON").onclick=()=>apply(true);
-  $("#applyJSON").onclick=()=>apply(create);
+  $("#applyJSON").onclick=()=>apply(false);
   $("#jsonDialog").showModal();
 }
 async function fullSize(zoom) {
@@ -469,22 +607,26 @@ async function fullSize(zoom) {
   finally { button.disabled = false; }
 }
 async function start() {
-  const result = library();
-  units=result.cards;
-  if(!units.length) units.push(await describe(newUnit("TERRAN")));
-  drafts=units.map((_,i)=>fresh(i));
+
   const scrollUnits=dir=>$("#roster").scrollBy({left:dir*$("#roster").clientWidth*.85,behavior:"smooth"});
   $("#previousUnits").onclick=()=>scrollUnits(-1);
   $("#nextUnits").onclick=()=>scrollUnits(1);
   $("#roster").onscroll=updateRosterButtons;
   window.addEventListener("resize",updateRosterButtons);
-  $("#factionFilter").onchange=e=>{
-    const next=drafts.findIndex(c=>c.faction.toUpperCase()===e.target.value);
-    if(e.target.value && next>=0) index=next;
-    refresh();
+  $("#jsonEdit").onclick=editJSON;
+  $("#new").onclick=$("#blank").onclick=()=>{
+    importUnit(newUnit(current().faction.trim() || "TERRAN"));
+    focusField("name");
   };
-  $("#jsonEdit").onclick=()=>editJSON();
-  $("#new").onclick=()=>editJSON(true);
+  $("#firstAbility").onclick=()=>insertEntry("abilities");
+  $("#firstWeapon").onclick=()=>insertEntry("weapons");
+  $("#closeDraft").onclick=()=>{
+    if(drafts.length<2 || (changed(index) && !confirm("Close this draft and discard its edits?")))return;
+    units.splice(index,1);
+    drafts.splice(index,1);
+    index=Math.min(index,drafts.length-1);
+    face="unit";tab="Details";refresh();
+  };
   $("#cancelJSON").onclick=()=>$("#jsonDialog").close();
   document.addEventListener("dragover",event=>{
     if(event.dataTransfer.types.includes("Files")){
@@ -516,7 +658,7 @@ async function start() {
     downloadBlob(blob,slug()+".json");
   };
   $("#originalArt").onclick = ()=>download(units[index].thumb,slug()+"-portrait."+units[index].thumb.split(".").pop());
-  $("#reset").onclick = async ()=>{
+  $("#reset").onclick = ()=>{
     if (changed(index) && !confirm("Reset both sides and the portrait for this unit?")) return;
     units[index]=describe(units[index].card);
     drafts[index] = fresh(index);
@@ -527,7 +669,10 @@ async function start() {
   });
   document.addEventListener("keydown",e=>{ if(e.key==="Escape") $("#files").open=false; });
   $("#error").onclick = ()=>error();
-  refresh();
+  importUnit(newUnit());
+  const result=library();
+  presets=result.cards;
+  initPresets();
   if(result.errors.length)error(result.errors.join(" · "));
 }
 start().catch(e=>error(e.message));

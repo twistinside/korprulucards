@@ -1,4 +1,4 @@
-# Unit Studio
+# Korprulu Cards
 
 A static Astro site for the StarCraft TMG unit card editor. The browser validates JSON, applies loadouts, renders both faces and exports individual PNGs. Imported projects and portraits stay in the browser. The hosted site needs only a static file server.
 
@@ -25,15 +25,16 @@ From a terminal in this directory, run `npm ci` once, then `npm run dev`. Use th
 
 3. Choose [Actions → Deploy Site → Run workflow](https://github.com/twistinside/korprulucards/actions/workflows/deploy.yml) on `main`. If any secret is missing, the checks still run and the summary explains why the upload was skipped. Adding secrets alone does not start a deployment.
 
-For a manual upload, place the **contents** of `dist/` at the root of the site with `index.html` at the top level. The site assumes a root deployment. Keep the original PDF sheets, local drafts and working directories out of the hosting folder. Anyone visiting the public site can retrieve the bundled unit text, portraits, print layers and glyph outlines. Check that you have permission to publish them before going live.
+For a manual upload, place the **contents** of `dist/` at the root of the site with `index.html` at the top level. The site assumes a root deployment. Keep the original PDF sheets, local drafts and working directories out of the hosting folder. Anyone visiting the public site can retrieve the bundled unit text, portraits, faction symbols and glyph outlines. Check that you have permission to publish them before going live.
 
 ## Making a card
 
-1. Choose Terran, Zerg, Protoss or All factions above the unit library. Pick a unit and select **Unit** or **Upgrade**.
-2. Change the fields in Details, Abilities or Weapons. For structural changes, choose **Edit JSON**. You can add, remove or reorder entire phases and rows. Use **Add as new unit** to keep your original draft.
-3. **Change portrait** accepts JPEG, PNG or WebP images up to 16 MB and 32 megapixels. The image fills the portrait frame on both sides. Adjust position and zoom. Transparent pixels are backed by dark navy.
-4. Click the card for a larger preview. **Export PNG** downloads the current face at 1914 × 1264 pixels, 300 dpi. Switch sides to export the other one.
-5. **Project → Save unit JSON** stores the current unit, including both faces and any uploaded portrait. Drafts stay in the current page only. Save each changed unit before closing or refreshing.
+1. Start with the blank unit or choose **Use preset** to search by name or filter by faction. Every selection opens an independent copy. **My drafts** lets you return to open cards. **Project → Close this draft** closes the current copy.
+2. Name the unit, choose a faction and fill in **Details**. Protoss includes a shield. Add or remove supply tiers on the unit face. Switch to **Upgrade** to set the combat role, army slot, base and combat indicator.
+3. **Add portrait** accepts JPEG, PNG or WebP files up to 16 MB and 32 megapixels. The image fills the portrait frame on both sides. Adjust position and zoom. Transparent pixels are backed by dark navy.
+4. Use **Abilities** and **Weapons** on either face to add entries. Each entry has a phase selector. Pick an existing phase to group entries, or choose **New phase** to create a separate panel. Use the arrows to reorder entries within a panel. Add orders under their ability. The **Loadout** tab appears once there is an upgrade.
+5. Click the preview for a larger view. **Export PNG** downloads the current face at 1914 × 1264 pixels, 300 dpi. Switch sides to export the other face. The add buttons on empty faces are editor controls and stay out of the PNG.
+6. **Project → Save unit JSON** stores both faces, the loadout and any uploaded portrait. Drafts stay in the current page only. Save each changed unit before closing or refreshing. **Edit JSON** also supports reordering whole panels or making a copy with **Add as new unit**.
 
 ## Choosing upgrades
 
@@ -44,13 +45,13 @@ Open **Loadout** in the inspector on either face. The 17 units with printed upgr
 - **Apply selected weapons to unit face** starts on. A replacement takes the base weapon's place in the same phase. A weapon without a replacement target gets its own row. Selecting Haywire Missiles on a Goliath deselects Scatter Missiles because both replace Hellfire Missiles.
 - **SPECIALIST** applies to one model. The squad keeps its base weapon row alongside each selected specialist weapon. Marines can show the C-14 Rifle, AGG-12 and Rocket Launcher together. The upgrade face keeps the printed replacement note.
 - Turn off **Apply selected weapons to unit face** to keep the original weapons on the unit face and filter only the upgrade face. The editor leaves conditional effects, stat bonuses, points and army legality to the player.
-- Switch to **Original** to see the entire card again. Switch back to **Selected** to restore your choices. Moved entries can be edited on the unit face under **Abilities** and **Weapons**. The upgrade face still lets you edit the complete list. Export each face separately. **Save unit JSON** preserves the editable unit and all choices.
+- Switch to **All** to see the entire card again. Switch back to **Selected** to restore your choices. Moved entries can be edited on the unit face under **Abilities** and **Weapons**. The upgrade face still lets you edit the complete list. Export each face separately. **Save unit JSON** preserves the editable unit and all choices.
 
 For a custom project, add `"selected": true` to any weapon or ability in an upgrade phase. Set `"loadout": {"enabled": true, "moveToFront": true}` to put every selection on the front. With `moveToFront` off (the default), `applyWeapons` controls whether selected weapons appear on the front. An enabled loadout with no checks means no upgrades. A project without either field opens in its original view. Weapon targets use `replaces` and match the name or an entry in the base weapon's optional `aliases` list. Matching ignores case and repeated spaces. The Marine has an alias for the printed “C-14 RIFFLE” spelling.
 
 ## Adding data
 
-Drag one unit JSON file into the editor, choose **Project → Import unit JSON**, or paste it in **Edit JSON**. Old numbered Terran projects import through the same menu. **Project → New unit** starts with the selected unit's faction. It sets an editable example cost in CP for Terran, BM for Zerg or PE for Protoss. Protoss starters include a Shield stat. To include a unit every time the editor loads, add its file to [data/units](data/units/) and rebuild the site. Use a new filename and a unique portrait ID so the supplied reference units stay intact.
+Drag one unit JSON file into the editor, choose **Project → Import unit JSON**, or paste it in **Edit JSON**. Old numbered Terran projects import through the same menu. **Project → New unit** starts with the selected unit's faction. The new unit has no abilities, weapons, portrait or upgrades. The cost field suggests a faction currency. To include a unit every time the editor loads, add its file to [data/units](data/units/) and rebuild the site. Use a new filename and a unique portrait ID so the supplied reference units stay intact.
 
 [Marine](data/units/01-marine.json), [Hydralisk](data/units/zerg-01-hydralisk.json) and [Adept](data/units/protoss-01-adept.json) show full records. [Ash Brood](examples/ash-brood.json) and [Veil Scout](examples/veil-scout.json) are invented examples with no associated PDF page. The complete contract is in [unit.schema.json](unit.schema.json).
 
@@ -84,12 +85,21 @@ Drag one unit JSON file into the editor, choose **Project → Import unit JSON**
 The supplied English A4 sheets cover seven Terran, twelve Zerg and seven Protoss units. All 26 JSON records use the same [schema](unit.schema.json) and [renderer](web/render.mjs). The source PDFs are unnecessary for development, testing and hosting.
 
 - [Loadout](web/loadout.mjs) computes the printable faces from the complete draft. Filtering, replacement and front placement leave the original choices intact.
-- [Print layout](web/print.mjs) assembles the supplied designs from clean frames, labels, panel artwork and weapon rows in [public/print](public/print/). [Print metadata](data/print.json) records the original text, dimensions and portrait digests. A field's original wording and emphasis determine whether its printed artwork can be reused. At default crop, an unchanged original portrait also reproduces the original pixels when imported as an embedded image.
-- [Panels](web/panels.mjs) wraps edited text and lays out equipped profiles using measured glyphs. It tries narrower spacing before reducing type, warns on small text and rejects overflow. New layouts use a [custom frame](web/frame.mjs) when the printed header cannot represent their fields. Glyphs missing from the supplied subsets use a nearby weight or the browser's fallback font.
+- [Frame](web/frame.mjs) draws the portrait window, name, stats, supply tiers, tags and classification directly from the draft. Each faction shares a palette and [vector symbol](data/factions.json). A portrait ID resolves only the artwork. The renderer has no lookup table of unit layouts.
+- [Abilities](web/abilities.mjs) measures text from the JSON with inferred emphasis, costs and badges. Each ability stays with its orders. The renderer tries two columns in reading order and, for odd counts, a final full-width row. It scores the height and column balance. A short last line can be pulled up with up to 5% horizontal compression. The same logic handles edited, stock and custom units.
+- [Panels](web/panels.mjs) draws the borders, [phase banners](web/banner.mjs), tables and measured abilities. Highlight boxes follow the rendered fields. Crowded faces try tighter spacing and full-width wrapping before smaller type. Small text produces a warning and overflow stops export.
 - [Browser integration](web/browser.mjs) loads card assets as needed. The [PNG exporter](web/png.mjs) writes a 300 dpi physical size without changing the pixels.
 
-## Tests
+## Tests and visual comparison
 
-Run `npm test` to use the same JavaScript renderer with an offline Canvas implementation. [Reference hashes](test/print-hashes.json) were recorded from the 52 direct PDF crops at 1914 × 1264. Each hash covers the decoded RGB bytes in row order. The tests make two passes, first with the catalog portrait IDs and then with embedded original images and no portrait IDs. These are pixel comparisons in the test runtime. Browser rasterization of edited text and resampled portraits can vary.
+Run `npm test` to exercise the browser renderer with an offline Canvas implementation. Run `npm run compare` to create [the local comparison report](output/ability-comparison/index.html), measurements and 300 dpi PNGs. Open the HTML file locally to browse the panels, compare overlays or inspect full faces. The report stays outside the static site.
 
-The suite also checks all loadout subsets, every individual upgrade, the 17 fully equipped fronts, full-width Marine table strips, an isolated damage edit, custom units, portrait crops, PNG resolution, validation and legacy projects. It compares the automatic emphasis of 135 descriptions against [printed glyph weights](test/print-weights.json). Four inconsistent descriptions on Vile and Zealot keep the printed styling when unchanged.
+The [reference images](test/pdf.mjs) are assembled independently and verified against [RGB hashes of all 52 source PDF crops](test/print-hashes.json) at 1914 × 1264 pixels. Print layers live under [test/print](test/print/) and stay out of the static build. A separate test replaces each preset’s portrait ID with an embedded image and verifies that both faces remain pixel-identical to the preset. The editor tests rebuild all 26 sets of phase panels from empty drafts. The generated cards can differ from the PDF in typography, frame details, spacing and line wrapping.
+
+The [component comparison](output/ability-comparison/components.html) shows the original crop, the shared renderer’s output and an RGB difference image. The [tests](test/components.test.mjs) use new drafts without preset IDs to check 117 stat, supply, tag, trait, faction, subfaction and emblem examples. For each field and value, the most frequent identical source crop wins. Tied stats favor the most common column position for that faction. Remaining ties follow PDF sheet order. Only the tests and report read these reference crops.
+
+The tests compare the outer bounds of the text or emblem at the original coordinates. They check all four straight edges and the smaller caption or tab number separately for 95 stat and supply boxes. A one-pixel shift fails these measurements. The report also measures exact RGB matches and color differences across each crop. Matching bounds still allows variations in antialiasing, shading and letter shapes.
+
+The panel comparison covers 87 panels containing 132 abilities and three orders. [Line lengths](test/print-lines.json) count non-space characters on each original PDF line from word coordinates. Tests check text order, column choices, line counts and wrap agreement. For pixel comparison, each ability area starts at the panel top or just below the weapon table. The shorter area is padded in white without rescaling. The report includes absolute position and height differences. Browser rasterization may vary.
+
+The suite also covers loadout combinations, individual upgrades, equipped fronts, full-width Marine table strips, isolated stat edits, custom units, portrait crops, PNG resolution, validation and legacy projects. Automatic emphasis is compared with [135 printed descriptions](test/print-weights.json). Four descriptions where Vile and Zealot use inconsistent printed styling follow the shared emphasis rules.

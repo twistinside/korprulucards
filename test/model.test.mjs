@@ -2,18 +2,16 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { catalog, read, unit } from "./support.mjs";
 import { parse, flatten, readProject } from "../web/model.mjs";
-import { templateFor } from "../web/templates.mjs";
 import { emphasis } from "../web/emphasis.mjs";
 import { arrange, choices, choose, setFront } from "../web/loadout.mjs";
 
 test("the supplied print layouts match their JSON and the seven legacy projects import", () => {
   const legacy = read("data/legacy.json");
   assert.equal(legacy.length, 7);
+  const references = read("test/print.json");
   for (const entry of catalog) {
-    const found = templateFor(entry);
-    if (!found) continue; // additional user-defined units may have no print layout
-    const [id, source] = found;
-    assert.equal(entry.portrait, id);
+    const id = entry.portrait;
+    const source = references[id];
     assert.deepEqual(flatten(entry), source.values);
     assert.equal("shield" in entry.stats, entry.faction === "PROTOSS");
     if (entry.faction !== "TERRAN") continue;

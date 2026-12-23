@@ -7,6 +7,20 @@ export const faces = ["unit", "upgrade"];
 export const weaponStats = ["range", "target", "roa", "hit", "surgeType", "surgeDice", "damage"];
 export const stats = Object.keys(schema.properties.stats.properties);
 
+// Both form-created entries and JSON imports start with these defaults.
+export function normalizeEntry(kind, item) {
+  if (kind === "weapons") {
+    for (const key of weaponStats) item[key] ??= "-";
+    item.keywords ??= [];
+    item.replaces ??= "";
+  } else {
+    item.type ??= "PASSIVE";
+    item.cost ??= "";
+    item.orders ??= [];
+  }
+  return item;
+}
+
 export function parse(input) {
   if (!validate(input)) {
     const error = validate.errors[0];
@@ -25,16 +39,8 @@ export function parse(input) {
     for (const phase of card[face]) {
       phase.weapons ??= [];
       phase.abilities ??= [];
-      for (const w of phase.weapons) {
-        for (const key of weaponStats) w[key] ??= "-";
-        w.keywords ??= [];
-        w.replaces ??= "";
-      }
-      for (const a of phase.abilities) {
-        a.type ??= "PASSIVE";
-        a.cost ??= "";
-        a.orders ??= [];
-      }
+      for (const w of phase.weapons) normalizeEntry("weapons", w);
+      for (const a of phase.abilities) normalizeEntry("abilities", a);
       if ([...phase.weapons, ...phase.abilities].some((entry) => "selected" in entry)) {
         if (face === "unit") throw Error("Use selected only on upgrade entries.");
         card.loadout ??= {};
@@ -54,10 +60,7 @@ export function flatten(card) {
     } else if (value && typeof value === "object") {
       for (const [k, v] of Object.entries(value)) walk(path ? path + "." + k : k, v);
     } else {
-      if (
-        value === "" &&
-        (/\.(replaces|cost)$/.test(path) || ["subfaction", "trait", "slot"].includes(path))
-      )
+      if (value === "" && (/\.(replaces|cost)$/.test(path) || ["subfaction", "trait", "slot"].includes(path)))
         return;
       let text = String(value);
       if (path.includes(".abilities.") && path.endsWith(".name")) text = text.replace(/:+$/, "") + ":";

@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Printed component comparison · Korprulu Cards</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font:
+        14px/1.5 system-ui,
+        sans-serif;
+      color: #f0f6fc;
+      background: #101721;
+      font-variant-numeric: tabular-nums;
+    }
+    body {
+      max-width: 1220px;
+      margin: auto;
+      padding: 28px 20px 72px;
+    }
+    a {
+      color: #72caff;
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    h1,
+    h2,
+    p {
+      margin: 0 0 12px;
+    }
+    h1 {
+      font-size: 30px;
+      letter-spacing: -0.8px;
+      margin-top: 12px;
+    }
+    p {
+      max-width: 85ch;
+      color: #b6c7d5;
+    }
+    nav,
+    label,
+    .summary,
+    .row,
+    .images {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+    nav,
+    .summary {
+      flex-wrap: wrap;
+    }
+    nav {
+      position: sticky;
+      top: 0;
+      background: #101721;
+      padding: 12px 0;
+      border-block: 1px solid #344150;
+    }
+    label {
+      gap: 6px;
+    }
+    select {
+      border-radius: 5px;
+      border: 1px solid #3d5067;
+      background: #1d2a39;
+      padding: 8px;
+      font: inherit;
+    }
+    .summary {
+      color: #9caebe;
+      margin: 22px 0;
+      gap: 36px;
+    }
+    strong {
+      font-size: 21px;
+      display: block;
+      color: white;
+    }
+    .row {
+      padding: 22px 0;
+      border-bottom: 1px solid #2c3745;
+    }
+    .details {
+      width: 275px;
+      flex: none;
+    }
+    .details b,
+    .details a {
+      display: block;
+    }
+    .details b {
+      margin-bottom: 6px;
+      font-size: 15px;
+    }
+    .details span {
+      color: #a9bfd2;
+      display: block;
+      margin-top: 5px;
+      font-size: 13px;
+    }
+    .images {
+      flex: 1;
+      justify-content: space-around;
+      align-items: flex-start;
+    }
+    figure {
+      margin: 0;
+      width: 33%;
+      text-align: center;
+    }
+    img {
+      max-width: 100%;
+      vertical-align: top;
+    }
+    figcaption {
+      color: #b6c7d5;
+      font-size: 12px;
+      margin-bottom: 6px;
+    }
+    #empty {
+      margin-top: 24px;
+    }
+    @media (max-width: 920px) {
+      .row {
+        display: block;
+      }
+      .details {
+        width: 100%;
+        margin-bottom: 10px;
+      }
+      .images {
+        justify-content: start;
+      }
+      .summary {
+        gap: 16px;
+      }
+      nav {
+        position: static;
+      }
+    }
+  </style>
+  <a href="index.html">← Ability panels</a>
+  <h1>Printed components</h1>
+  <p>
+    Each comparison uses the most common printed crop for that field and value. For tied stats the most common
+    column position across the faction wins. Remaining ties use sheet order. Each crop stays at its original
+    coordinates. The difference image shows absolute RGB differences. Black pixels match exactly.
+  </p>
+  <p>
+    Ink bounds measure the outermost text or emblem pixels in the sampled region. For stat and supply boxes,
+    the test measures the large number, caption or tab numeral and the four straight edges. The comparison
+    includes color differences across the whole crop, including the small caption or supply tab. Badge crops
+    exclude the portrait around the angled edges. For Protoss stats, the shadow measurements show the mean
+    absolute brightness difference in the gold background around the number and the caption.
+  </p>
+  <div class="summary" id="metrics"></div>
+  <nav>
+    <label
+      >Show
+      <select id="group">
+        <option value="">All components</option>
+      </select></label
+    >
+    <label
+      >Sort by
+      <select id="order">
+        <option value="group">Component</option>
+        <option value="mae">Largest color difference</option>
+        <option value="error">Largest position difference</option>
+      </select></label
+    >
+    <label><input type="checkbox" id="errors" /> Position differences only</label>
+    <span id="count"></span>
+  </nav>
+  <main></main>
+  <p id="empty" hidden>No position differences for this selection.</p>
+  <script>
+    const data = FIELD_DATA;
+    const el = (id) => document.getElementById(id);
+    const make = (tag, text) => {
+      const node = document.createElement(tag);
+      node.textContent = text || "";
+      return node;
+    };
+    const largest = (v) => Math.max(0, ...v.map(Math.abs));
+    const percent = (v) => (v * 100).toFixed(1) + "%";
+    for (const entry of data) entry.error = largest([...entry.bounds, ...entry.edges, ...entry.caption]);
+    const groups = [...new Set(data.map((d) => d.group))].sort();
+    for (const g of groups) el("group").add(new Option(g, g));
+    function refresh() {
+      const selected = data.filter((d) => !el("group").value || d.group === el("group").value);
+      const boxes = selected.filter((d) => d.edges.length);
+      const sum = (key) => selected.reduce((n, d) => n + d[key], 0);
+      el("metrics").replaceChildren();
+      function metric(number, label) {
+        const block = make("div");
+        block.append(make("strong", number), label);
+        el("metrics").append(block);
+      }
+      metric(
+        selected.filter((d) => !largest(d.bounds)).length + " / " + selected.length,
+        "Ink bounds matched",
+      );
+      if (boxes.length)
+        metric(boxes.filter((d) => !largest(d.edges)).length + " / " + boxes.length, "Box edges matched");
+      if (boxes.length)
+        metric(
+          boxes.filter((d) => !largest(d.caption)).length + " / " + boxes.length,
+          "Captions and tab numbers matched",
+        );
+      metric(percent(sum("exact") / sum("area")), "Identical RGB pixels");
+      metric(percent(sum("changed") / sum("area")), "Pixels differing by over 32 in any channel");
+      const list = selected.filter((d) => !el("errors").checked || d.error);
+      const order = el("order").value;
+      list.sort((a, b) =>
+        order === "group"
+          ? a.group.localeCompare(b.group) || a.key.localeCompare(b.key)
+          : b[order] - a[order],
+      );
+      const main = document.querySelector("main");
+      main.replaceChildren();
+      el("count").textContent = list.length + " shown";
+      el("empty").hidden = !!list.length;
+      for (const d of list) {
+        const row = make("section");
+        row.className = "row";
+        const meta = make("div");
+        meta.className = "details";
+        const link = make("a", d.source + " · PDF");
+        link.href = "faces/" + d.source + "-unit-pdf.png";
+        const generated = make("a", "Generated card");
+        generated.href = "faces/" + d.source + "-unit-json.png";
+        const name =
+          d.group === "Supply"
+            ? d.key
+                .split(" ")
+                .map((v, i) =>
+                  i === 1
+                    ? v + " tiers"
+                    : i === 2
+                      ? "tier " + (Number(v) + 1)
+                      : i === 3
+                        ? "models " + v
+                        : i === 4
+                          ? "supply " + v
+                          : v,
+                )
+                .join(" · ")
+            : d.key;
+        meta.append(
+          make("b", d.group + " · " + name),
+          link,
+          generated,
+          make("span", d.count + " of " + d.samples + " printed examples match this reference"),
+          make("span", "Maximum position difference " + d.error + " px"),
+          make("span", "Mean RGB difference " + d.mae.toFixed(2) + " / 255"),
+        );
+        if (d.shadowError) {
+          meta.append(
+            make("span", "Number shadow difference " + d.shadowError.number.toFixed(1) + " / 255"),
+            make("span", "Caption shadow difference " + d.shadowError.caption.toFixed(1) + " / 255"),
+          );
+        }
+        const images = make("div");
+        images.className = "images";
+        for (const [i, name] of ["PDF", "Redrawn", "Difference"].entries()) {
+          const fig = make("figure"),
+            img = make("img");
+          img.src = d.images[i];
+          img.alt = name + " " + d.key;
+          img.loading = "lazy";
+          fig.append(make("figcaption", name), img);
+          images.append(fig);
+        }
+        row.append(meta, images);
+        main.append(row);
+      }
+    }
+    document.querySelector("nav").onchange = refresh;
+    refresh();
+  </script>
+</html>

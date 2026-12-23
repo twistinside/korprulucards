@@ -1,5 +1,4 @@
 import { readProject } from "./model.mjs";
-import { templateFor } from "./templates.mjs";
 import { printPNG } from "./png.mjs";
 
 const sources = import.meta.glob("../data/units/*.json", { eager: true, import: "default" });
@@ -23,8 +22,7 @@ const portraits = new Map(
 
 export function describe(input) {
   const card = readProject(input, catalog);
-  const source = templateFor(card);
-  return { card, boxes: source?.[1].boxes || {}, thumb: portraits.get(card.portrait) };
+  return { card, thumb: portraits.get(card.portrait) };
 }
 
 export function library() {
@@ -63,9 +61,9 @@ const painter = import("./render.mjs").then(({ renderer }) =>
 
 export async function render({ card, face }, mode = "preview") {
   const paint = await painter;
-  const { canvas, small } = await paint(card, face);
+  const { canvas, small, boxes, layout } = await paint(card, face);
   const blob = await new Promise((resolve, reject) => {
     canvas.toBlob((b) => (b ? resolve(b) : reject(Error("PNG encoding failed."))), "image/png");
   });
-  return { blob: mode === "png" ? await printPNG(blob) : blob, small };
+  return { blob: mode === "png" ? await printPNG(blob) : blob, small, boxes, empty: !layout.plan.length };
 }

@@ -20,11 +20,12 @@ const siteName = "Korprulu Cards";
       <details id="files">
         <summary>Project <svg viewBox="0 0 20 20"><path d="m5 8 5 5 5-5"/></svg></summary>
         <div class="menu">
-          <button id="new">New unit…</button>
+          <button id="new">New unit</button>
           <button id="save">Save unit JSON…</button>
           <button id="load">Import unit JSON…</button>
           <button id="originalArt">Save original portrait</button>
           <button id="reset">Reset this unit</button>
+          <button id="closeDraft">Close this draft</button>
         </div>
       </details>
       <button class="primary" id="download"><svg viewBox="0 0 20 20"><path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>Export PNG</button>
@@ -33,6 +34,10 @@ const siteName = "Korprulu Cards";
   <main>
     <section class="workspace">
       <nav class="toolbar" aria-label="Card preview">
+        <div class="createActions">
+          <button id="blank"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg>New unit</button>
+          <button id="presets" aria-haspopup="dialog">Use preset</button>
+        </div>
         <div class="switch">
           <button data-side="unit" aria-pressed="true">Unit</button>
           <button data-side="upgrade" aria-pressed="false">Upgrade</button>
@@ -42,12 +47,16 @@ const siteName = "Korprulu Cards";
       <div class="stage">
         <div id="frame">
           <img id="preview" alt="Unit card preview" draggable="false">
+          <div id="emptyFace" hidden>
+            <button id="firstAbility">+ Add ability</button>
+            <button id="firstWeapon">+ Add weapon</button>
+          </div>
           <div id="focusBox" hidden></div>
         </div>
       </div>
-      <div class="meta"><span id="status" role="status">Loading templates…</span><span>1914 × 1264 px &nbsp;·&nbsp; 300 dpi</span></div>
-      <section class="library" aria-label="Unit library">
-        <div class="libraryTop"><div class="eyebrow">Unit library</div><div class="libraryActions"><select id="factionFilter" aria-label="Filter by faction"><option value="TERRAN">Terran</option></select><button id="previousUnits" aria-label="Previous units">‹</button><button id="nextUnits" aria-label="More units">›</button></div></div>
+      <div class="meta"><span id="status" role="status">Loading editor…</span><span>1914 × 1264 px &nbsp;·&nbsp; 300 dpi</span></div>
+      <section class="library" id="draftBar" aria-label="My drafts" hidden>
+        <div class="libraryTop"><div class="eyebrow">My drafts</div><div class="libraryActions"><button id="previousUnits" aria-label="Previous units">‹</button><button id="nextUnits" aria-label="More units">›</button></div></div>
         <div id="roster"></div>
       </section>
     </section>
@@ -62,6 +71,18 @@ const siteName = "Korprulu Cards";
   </main>
   <input type="file" id="portraitFile" hidden accept="image/jpeg,image/png,image/webp">
   <input type="file" id="projectFile" hidden accept=".json,application/json">
+  <dialog id="presetDialog" aria-labelledby="presetTitle">
+    <div class="presetHeader">
+      <div><h2 id="presetTitle">Choose a preset</h2><p>Opens a new, editable copy. Your current draft stays open.</p></div>
+      <button id="cancelPreset" aria-label="Close presets">×</button>
+    </div>
+    <div class="filters">
+      <input id="presetSearch" type="search" aria-label="Search presets" placeholder="Search units…" autofocus />
+      <select id="factionFilter" aria-label="Filter by faction"></select>
+    </div>
+    <div id="presetList"></div>
+    <p id="noPresets" role="status" hidden>No matching units. Try another name or faction.</p>
+  </dialog>
   <dialog id="jsonDialog">
     <h2>Edit unit JSON</h2>
     <p>Edit either face or add phases, abilities and weapons. Rules use plain text. The renderer emphasizes game terms and names automatically.</p>

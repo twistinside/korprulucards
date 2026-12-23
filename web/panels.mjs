@@ -1,147 +1,153 @@
 import { weaponStats } from "./model.mjs";
 import { plate, polygon, width } from "./type.mjs";
-import { stamp } from "./print.mjs";
 
-const badgeColors = new Map([
-  ["PASSIVE", "#ca291e"],
-  ["ACTIVE", "#288dc4"],
-  ["REACTION", "#db7e0e"],
-]);
+import { abilityGroups, layoutAbilities, drawAbilities } from "./abilities.mjs";
+import { bannerFor, drawBanner } from "./banner.mjs";
+
 const columns = [271, 59, 118, 59, 59, 142, 83, 59, 473];
 const headings = ["NAME", "RNG", "Target", "RoA", "Hit", "Surge type", "S Dice", "Dmg", "Keyword"];
 const nominal = (7 * 300) / 72;
 
-function tokens(block, mask) {
-  const result = [];
-  function add(text, font, color) {
-    result.push({ pieces: [{ text, font }], em: width(text, font), color });
-  }
-  if (block.name) {
-    for (const part of (block.name.trim().replace(/:+$/, "").toUpperCase() + ":").split(/\s+/))
-      add(part, "heavy");
-  }
-  const kind = block.type?.toUpperCase();
-  if (kind) add(kind, "black", badgeColors.get(kind) || "#525c6a");
-  if (block.cost !== undefined && block.cost !== "") add(String(block.cost), "black", "#319736");
-  const flags = mask(block.text);
-  for (const m of block.text.matchAll(/\S+/g)) {
-    const pieces = [];
-    let i = m.index;
-    for (const ch of m[0]) {
-      const font = flags[i] ? "bold" : "regular";
-      if (pieces.at(-1)?.font === font) pieces.at(-1).text += ch;
-      else pieces.push({ text: ch, font });
-      i += ch.length;
-    }
-    const em = pieces.reduce((total, p) => total + width(p.text, p.font), 0);
-    result.push({ pieces, em });
-  }
-  return result;
-}
+const insetFor = (i, back) => (!i && back ? 12 : 6);
+const lineBaseline = (n, size) => 9 + size * 0.85 + n * (size + 5);
 
 function tableLine(weapon, size, back) {
-  const data = [
-    weapon.name,
-    ...weaponStats.map((k) => String(weapon[k])),
-    weapon.keywords.join(", ") || "-",
-  ];
+  const data = [weapon.name, ...weaponStats.map((k) => String(weapon[k])), weapon.keywords.join(", ") || "-"];
   const cells = [];
+  const replaces = back && weapon.replaces;
   for (const [i, text] of data.entries()) {
     const font = i === 0 ? "heavy" : i === 8 ? "bold" : "regular";
-    const limit = (columns[i] - 12) / size;
+    const limit = (columns[i] - 2 * insetFor(i, back)) / size;
     const lines = [];
     for (const word of text.split(/\s+/)) {
-      if (width(word, font) > limit) return;
+      // Single tokens such as a range or dice value fit locally in their cell.
       if (lines.length && width(lines.at(-1) + " " + word, font) <= limit)
         lines[lines.length - 1] += " " + word;
       else lines.push(word);
     }
-    if (!i && back && weapon.replaces) lines.push("↑ FOR " + weapon.replaces);
     cells.push({ lines, font });
   }
-  return { cells, height: Math.max(...cells.map((c) => c.lines.length)) * (size + 5) + 13 };
+  const nameLines = cells[0].lines.length;
+  const count = Math.max(nameLines + (replaces ? 1 : 0), ...cells.slice(1).map((cell) => cell.lines.length));
+  const note = replaces ? { target: replaces, baseline: Math.round(lineBaseline(nameLines, size)) } : null;
+  return { cells, note, height: Math.round(count * (size + 5) + 13) };
 }
 
-function table(phase, part, size, back) {
+function table(phase, size, back) {
   if (!phase.weapons.length) return [];
-  const head = part.head || {
+  const head = {
     heading: true,
     height: 47,
     cells: headings.map((h) => ({ lines: [h], font: "bold" })),
   };
   const rows = [head];
-  for (const [i, w] of phase.weapons.entries()) {
-    const native = part.rows?.[i];
-    const fits = !native?.patch || width(native.patch.text) * size <= columns[native.patch.index] - 10;
-    const row = native && fits ? native : tableLine(w, size, back);
-    if (!row) return;
-    rows.push(row);
-  }
+  for (const w of phase.weapons) rows.push(tableLine(w, size, back));
   return rows;
 }
 
-function planPanel(panel, size, keep, back) {
-  const { region, banner, blocks, phase } = panel;
-  if (keep && region) return { height: region.bottom - region.top, retained: true };
-  const left = banner?.left ?? (phase.phase.toLowerCase() === "any phase" ? 418 : 493);
-  let title = phase.phase.toUpperCase();
-  if (!title.endsWith("PHASE")) title += " PHASE";
-  const end =
-    banner?.end ?? Math.min(1380, left + Math.ceil(width(title, "black") * 32) + 74 + (back ? 182 : 0));
-  const rows = table(phase, panel, size, back);
-  if (!rows) return;
-  const leading = Math.round(size * 1.18);
-  let y = rows.length ? rows.reduce((sum, row) => sum + row.height, 68) : 10;
-  const paragraphs = [];
-  for (const [i, block] of blocks.entries()) {
-    const { words, order, upgraded } = block;
-    const start = y;
-    const inset = left + 27 + (order ? 34 : 0);
-    const first = !i && !rows.length ? end + 13 : inset;
-    let x = first + (upgraded && !order ? size : 0);
-    const line = [];
-    for (const [n, word] of words.entries()) {
-      const pt = word.color ? (size * 6) / 7 : size;
-      const w = word.em * pt + (word.color ? 10 : 0);
-      let required = w;
-      if (n === words.length - 4 && !words.slice(n).some((t) => t.color)) {
-        const tail = words.slice(n).reduce((sum, t) => sum + t.em, 3 * 0.215) * size;
-        if (tail < 400) required = tail;
-      }
-      if (x + required > 1826) {
-        x = inset;
-        y = Math.max(y + leading, 47);
-      }
-      if (x + w > 1826) return;
-      line.push({ x, y, pt, w, word });
-      x += w + size * (word.color ? 0.31 : 0.215);
-    }
-    y = Math.max(y + leading, 47);
-    paragraphs.push({ start, end: y, first, upgraded, order, line });
-    y += upgraded || back ? 11 : 7;
-  }
-  const height = Math.max(60, Math.ceil(y + (blocks.length ? 6 : 16)));
-  return { height, left, end, title, rows, paragraphs };
+// The printed 6 pt marker is a solid square arrow with a half-width stem.
+// Reserve its space independently so long weapon names never squash the icon.
+function drawReplacement(ctx, type, target, x, baseline, limit, size) {
+  const em = (size * 6) / 7;
+  const ink = "#000";
+  const center = x + 0.445 * em;
+  const half = 0.36 * em;
+  const mid = baseline - half;
+  polygon(
+    ctx,
+    [
+      [center, mid - half],
+      [center + half, mid],
+      [center + half / 2, mid],
+      [center + half / 2, baseline],
+      [center - half / 2, baseline],
+      [center - half / 2, mid],
+      [center - half, mid],
+    ],
+    ink,
+  );
+  const prefix = x + 1.09 * em;
+  const tight = prefix + (1.61 + width(target, "bold")) * em > x + limit;
+  const start = prefix + (tight ? 1.45 : 1.61) * em;
+  type.label(ctx, "FOR", prefix, baseline, (tight ? 1.33 : 1.41) * em, em, "regular", ink, false, true, {
+    minScaleX: 0.8,
+  });
+  type.label(ctx, target, start, baseline, x + limit - start, em, "bold", ink, false, false, {
+    tracking: tight ? -0.04 : 0,
+    minScaleX: 0.6,
+  });
 }
 
-// Prefer untouched panels and full-size type. Try tighter gaps and rewrapping
-// before shrinking text. An overflow must never silently discard the last phase.
-function measure(panels, back) {
+function drawTable(ctx, type, rows, y, size, back) {
+  for (const [index, row] of rows.entries()) {
+    let x = 522;
+    const color = row.heading ? "#706f6f" : back || index % 2 === 0 ? "#dadad9" : "#ececec";
+    row.cells.forEach(({ lines, font }, i) => {
+      const w = columns[i];
+      ctx.fillStyle = color;
+      ctx.fillRect(x, y, w - 2, row.height - 1);
+      const note = !i && row.note;
+      const inset = insetFor(i, back);
+      const limit = w - 2 * inset - 1;
+      lines.forEach((line, n) => {
+        type.label(
+          ctx,
+          line,
+          x + inset,
+          y + lineBaseline(n, size),
+          limit,
+          size,
+          font,
+          row.heading ? "#fff" : "#070707",
+          i > 0 && i < 8,
+        );
+      });
+      if (note) drawReplacement(ctx, type, note.target, x + inset, y + note.baseline, limit, size);
+      x += w;
+    });
+    y += row.height;
+  }
+}
+
+function planPanel(panel, size, back, singleColumn) {
+  const { phase, banner, groups } = panel;
+  const rows = table(phase, size, back);
+  const tableEnd = rows.length ? rows.reduce((y, row) => y + row.height, 65) : 0;
+  const flow = layoutAbilities(groups, banner, !!tableEnd, size, back, singleColumn);
+  if (!flow) return;
+  // Printed tables have their own bottom whitespace. Give a single shaded
+  // row a little more clearance, especially after a replacement note.
+  const single = flow.height <= size * 1.2;
+  const spacing = back ? (single ? 7 : 2) : rows.at(-1)?.height > 50 ? -4 : 6;
+  const bodyTop = tableEnd ? tableEnd + spacing : 0;
+  const height = groups.length
+    ? bodyTop + flow.height + (back ? (single ? 48 : 43) : 41)
+    : tableEnd + (back ? 36 : 34);
+  return { height: Math.max(60, Math.round(height)), banner, rows, bodyTop, entries: flow.entries };
+}
+
+// Try full-size columns first. Tighten the gaps and allow full-width wrapping
+// for unusually long words or unbalanced columns before shrinking the type.
+function measure(panels, back, limit) {
   for (const size of [nominal, 28, 27, 26, 25, 24, 23, 22, 21, 20, 19, 18]) {
-    for (const [keep, gap] of [
-      [true, 24],
-      [true, 12],
-      [false, 12],
-    ]) {
-      let top = 184;
-      const plan = [];
-      for (const panel of panels) {
-        const entry = planPanel(panel, size, keep, back);
-        if (!entry || top + entry.height > 1134) break;
-        plan.push({ ...entry, top, panel });
-        top += entry.height + gap;
+    const plan = panels.map((p) => planPanel(p, size, back, false));
+    for (const compact of [false, true]) {
+      if (compact) {
+        for (const [i, panel] of panels.entries()) {
+          if (panel.groups.length < 2) continue;
+          const full = planPanel(panel, size, back, true);
+          if (full && (!plan[i] || full.height < plan[i].height)) plan[i] = full;
+        }
       }
-      if (plan.length === panels.length) return { size, plan };
+      if (plan.some((p) => !p)) break;
+      for (const gap of [24, 12]) {
+        let top = 183;
+        for (const entry of plan) {
+          entry.top = top;
+          top += entry.height + gap;
+        }
+        if (top - gap <= limit) return { size, plan };
+      }
     }
   }
   throw Error(
@@ -149,153 +155,61 @@ function measure(panels, back) {
   );
 }
 
-function drawTable(ctx, type, rows, y, size, back) {
-  for (const [index, row] of rows.entries()) {
-    let x = 522;
-    if (row.image) {
-      stamp(ctx, row.image, row.rect, x, y);
-      ctx.save();
-      ctx.imageSmoothingEnabled = false;
-      if (row.erase) {
-        // Cover just the second line in the name cell. Other columns can wrap.
-        const [l, t] = row.rect;
-        ctx.drawImage(row.image, l + 4, t + 4, 1, 1, x + 2, y + 47, 268, row.height - 48);
+export function body(ctx, type, phases, mask, moved, back, faction, color) {
+  const panels = phases.map((phase) => ({
+    phase,
+    banner: bannerFor(phase.phase, back, faction, color),
+    groups: abilityGroups(phase.abilities, mask, moved),
+  }));
+  const limit = back ? 1134 : 1166;
+  const { size, plan } = measure(panels, back, limit);
+  for (const { top, height, banner, rows, bodyTop, entries } of plan) {
+    plate(ctx, banner.left + 2, top + 2, 1853, top + height - 2, "#fff", 36, banner.accent);
+    drawTable(ctx, type, rows, top + 65, size, back);
+    drawAbilities(ctx, type, entries, top + bodyTop, size, banner.accent);
+    drawBanner(ctx, type, banner, top);
+  }
+  return { size, plan };
+}
+
+// Preview hit boxes follow the measured text even when a loadout changes its
+// face, column or row. Convert pixels to the editor's PDF point coordinates.
+export function panelBoxes(layout, phases, paths) {
+  const boxes = {};
+  function include(key, x, y, w, h) {
+    const [l, t, r, b] = boxes[key] || [Infinity, Infinity, -Infinity, -Infinity];
+    boxes[key] = [Math.min(l, x), Math.min(t, y), Math.max(r, x + w), Math.max(b, y + h)];
+  }
+  for (const [i, panel] of layout.plan.entries()) {
+    const { top, bodyTop, entries, rows } = panel;
+    for (const run of entries) {
+      const path = paths.get(phases[i].abilities[run.index]);
+      for (const { x, y, w, block, word } of run.items) {
+        const prefix = block ? path + ".orders." + (block - 1) : path;
+        include(prefix + "." + word.key, x, top + bodyTop + run.y + y + 21, w, layout.size * 1.1);
       }
-      if (row.patch) {
-        const { index, text } = row.patch;
-        const offset = columns.slice(0, index).reduce((a, b) => a + b);
-        const w = columns[index];
-        const [l, t] = row.rect;
-        ctx.drawImage(row.image, l + offset + 5, t + 4, 1, 1, x + offset + 2, y + 2, w - 4, row.height - 4);
-        type.label(ctx, text, x + offset + 3, y + 33, w - 6, nominal, "regular", "#000", true);
-      }
-      ctx.restore();
-    } else {
-      const color = row.heading ? "#706f6f" : back || index % 2 === 0 ? "#dadad9" : "#ececec";
-      row.cells.forEach(({ lines, font }, i) => {
-        const w = columns[i];
-        ctx.fillStyle = color;
-        ctx.fillRect(x, y, w - 2, row.height - 1);
-        lines.forEach((line, n) => {
-          const pt = n && !i && line.startsWith("↑") ? size * 0.8 : size;
-          type.label(
-            ctx,
-            line,
-            x + 6,
-            y + 9 + size * 0.85 + n * (size + 5),
-            w - 13,
-            pt,
-            font,
-            row.heading ? "#fff" : "#070707",
-            i > 0 && i < 8,
+    }
+    let y = top + 65;
+    for (const [j, row] of rows.entries()) {
+      if (j) {
+        const path = paths.get(phases[i].weapons[j - 1]);
+        let x = 522;
+        for (const [k, name] of ["name", ...weaponStats, "keywords"].entries()) {
+          include(path + "." + name, x + 4, y + 4, columns[k] - 8, row.height - 8);
+          x += columns[k];
+        }
+        if (row.note)
+          include(
+            path + ".replaces",
+            526,
+            y + row.note.baseline - layout.size,
+            columns[0] - 8,
+            layout.size + 5,
           );
-        });
-        x += w;
-      });
-    }
-    y += row.height;
-  }
-}
-
-function drawParagraph(ctx, type, paragraph, top, left, size, accent, back) {
-  const { upgraded, order, start, end, first, line } = paragraph;
-  if (upgraded || back) {
-    plate(ctx, left + 11, top + start - 3, 1839, top + end + 3, back ? "#dadad9" : "#e4e5e5", 12);
-    if (upgraded && !order) {
-      const arrow = [
-        [0, 0.34],
-        [0.36, 0],
-        [0.72, 0.34],
-        [0.55, 0.34],
-        [0.55, 0.8],
-        [0.17, 0.8],
-        [0.17, 0.34],
-      ];
-      polygon(
-        ctx,
-        arrow.map(([u, v]) => [first + u * size, top + start + size * (v + 0.15)]),
-        accent,
-      );
+      }
+      y += row.height;
     }
   }
-  for (const item of line) {
-    const { word, pt, w } = item;
-    let x = item.x,
-      y = top + item.y + size * 0.86;
-    if (word.color) {
-      plate(ctx, x, top + item.y + 1, x + w, y + 5, word.color, 5);
-      x += 5;
-      y--;
-    }
-    for (const { text, font } of word.pieces) {
-      type.draw(ctx, text, x, y, pt, font, word.color ? "#fff" : "#060606");
-      x += width(text, font) * pt;
-    }
-  }
-}
-
-function drawPanel(ctx, type, entry, size, color, back) {
-  const { top, height, panel, left, end, title, rows, paragraphs } = entry;
-  const { region, banner, ink } = panel;
-  if (entry.retained) {
-    const [x, y, w] = region.rect;
-    const from = Math.max(y, region.top - 1);
-    stamp(ctx, ink, [x, from, w, region.bottom - from + 1], x, top + from - region.top);
-    return;
-  }
-  const accent = banner?.accent || color;
-  plate(ctx, left + 2, top + 2, 1853, top + height - 2, "#fff", 33, accent);
-  drawTable(ctx, type, rows, top + 58, size, back);
-  for (const p of paragraphs) drawParagraph(ctx, type, p, top, left, size, accent, back);
-  if (banner) {
-    ctx.save();
-    const w = end - left;
-    ctx.beginPath();
-    ctx.moveTo(left, top + 12);
-    ctx.lineTo(left + 12, top);
-    ctx.lineTo(end, top);
-    ctx.lineTo(end, top + 35);
-    ctx.lineTo(end - 12, top + 47);
-    ctx.lineTo(left, top + 47);
-    ctx.closePath();
-    ctx.clip();
-    stamp(ctx, panel.bannerInk || ink, [left, banner.top, w, 47], left, top);
-    ctx.restore();
-  } else {
-    const r = back ? end - 182 : end;
-    plate(ctx, left, top, r, top + 47, accent, 12);
-    polygon(
-      ctx,
-      [
-        [left + 16, top + 24],
-        [left + 30, top + 10],
-        [left + 44, top + 24],
-        [left + 30, top + 38],
-      ],
-      "#fff",
-    );
-    type.label(ctx, title, left + 54, top + 35, r - left - 64, 32, "black", "#fff");
-    if (back) {
-      plate(ctx, r, top, end, top + 47, "#34373b", 12);
-      type.label(ctx, "↑ UPGRADE", r + 6, top + 35, 166, 31, "black", "#fff", true);
-    }
-  }
-}
-
-export function body(ctx, type, phases, stock, mask, moved, back, accent) {
-  if (stock?.exact) {
-    for (const { ink, region } of stock.parts) stamp(ctx, ink, region.rect);
-    return nominal;
-  }
-  const panels = phases.map((phase, i) => {
-    const blocks = [];
-    for (const ability of phase.abilities) {
-      for (const block of [ability, ...ability.orders])
-        blocks.push({ words: tokens(block, mask), order: block !== ability, upgraded: moved.has(ability) });
-    }
-    return { phase, blocks, ...stock?.parts[i] };
-  });
-  const { size, plan } = measure(panels, back);
-  for (const entry of plan) drawPanel(ctx, type, entry, size, accent, back);
-  return size;
+  for (const key in boxes) boxes[key] = boxes[key].map((x) => (x * 72) / 300);
+  return boxes;
 }

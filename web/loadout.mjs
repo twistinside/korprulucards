@@ -63,15 +63,20 @@ export function clearChoices(card) {
   setMode(card, true);
 }
 
-const phaseOrder = ["any phase", "movement", "assault", "combat"];
+export const phases = ["Any phase", "Movement", "Assault", "Combat"];
+const phaseOrder = phases.map(key);
 function rank(name) {
   const i = phaseOrder.indexOf(key(name));
   return i < 0 ? phaseOrder.length : i;
 }
 
-function destination(phases, name, kind) {
+export function destination(phases, name, kind) {
   const matches = phases.filter((p) => key(p.phase) === key(name));
   if (matches.length) return matches.find((p) => p[kind].length) || matches[0];
+  return insertPhase(phases, name);
+}
+
+export function insertPhase(phases, name) {
   const panel = { phase: name, weapons: [], abilities: [] };
   const index = phases.findIndex((p) => rank(p.phase) > rank(name));
   phases.splice(index < 0 ? phases.length : index, 0, panel);
@@ -82,14 +87,24 @@ function destination(phases, name, kind) {
 // prevents a replacement from accidentally targeting another equipped weapon.
 export function arrange(project) {
   const moved = new Set();
-  if (!active(project)) return { card: project, moved };
-  const card = structuredClone(project);
+  const card = active(project) ? structuredClone(project) : project;
+  // Preserve editor field paths when filtering, moving or replacing entries.
+  const paths = new Map();
+  for (const face of ["unit", "upgrade"]) {
+    for (const [i, phase] of card[face].entries()) {
+      for (const kind of ["weapons", "abilities"]) {
+        phase[kind].forEach((entry, j) => paths.set(entry, [face, i, kind, j].join(".")));
+      }
+    }
+  }
+  if (!active(project)) return { card, moved, paths };
   const front = moveToFront(card);
   const occupied = new Map();
   const additions = [];
   for (const { phase, item, weapon, specialist, target, ambiguous } of choices(card)) {
     if (!weapon || !item.selected || !applying(card)) continue;
     const equipped = { ...item, replaces: "" };
+    paths.set(equipped, paths.get(item));
     delete equipped.selected;
     if (!item.replaces || specialist) {
       additions.push([phase.phase, equipped]);
@@ -130,5 +145,5 @@ export function arrange(project) {
     }
   }
   card.upgrade = front ? [] : card.upgrade.filter((p) => p.weapons.length || p.abilities.length);
-  return { card, moved };
+  return { card, moved, paths };
 }
