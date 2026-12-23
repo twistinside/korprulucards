@@ -228,3 +228,76 @@ body.dropping::after { content:"Drop unit JSON to import"; display:grid; place-c
   #blank { display:none }
   #emptyFace { flex-direction:column }
 }
+
+/* Print sheets */
+#printDialog { width:min(940px,95vw); height:min(750px,94dvh); color:var(--ink); background:var(--surface); border:1px solid #344150; border-radius:12px }
+#printDialog[open] { display:flex; flex-direction:column; animation:enter .17s ease-out }
+.printTop, .printBottom, .printFilters, .printRow, .copies, .printNav, .printPages { display:flex; align-items:center; gap:12px }
+.printTop, .printBottom { padding:16px 22px }
+.printTop { border-bottom:1px solid var(--line) }
+.printTop h2 { margin:0 auto 0 0; font-size:21px }
+#printPaper { width:115px; padding:7px 10px; font-size:13px; cursor:pointer }
+#closePrint { font-size:24px; padding:0 7px; color:var(--muted) }
+.printBody { display:grid; grid-template-columns:46% 54%; flex:1; min-height:0 }
+.printPicker, .printProof { display:flex; flex-direction:column; min-height:0; min-width:0; padding:18px 22px 0; gap:14px }
+#printDialog .switch button { min-width:0; padding:6px 11px; flex:1; white-space:nowrap }
+#printSources button { gap:5px }
+#printSelectedCount { font-variant-numeric:tabular-nums; color:var(--accent) }
+.printFilters input { font-size:13px; min-width:0 }
+#printBulk { font-size:13px; padding:6px 0; color:var(--accent); white-space:nowrap }
+#printList { overflow:auto; scrollbar-width:thin; scrollbar-color:#485664 transparent; padding:0 8px; margin:0 -8px; font-size:13px; color:var(--muted) }
+.printRow { border-bottom:1px solid var(--line); gap:6px }
+.printRow:last-child { border:0 }
+.printRow label { flex:1; flex-direction:row; align-items:center; gap:12px; padding:10px 0; cursor:pointer }
+.printRow input { margin:0 0 0 2px; flex:none; width:16px; height:16px; accent-color:var(--accent); cursor:pointer }
+.printRow input:focus-visible { outline:2px solid var(--accent); outline-offset:2px }
+.printRow img, .printRow .initials { flex:none; width:50px; height:43px; border-radius:5px; object-fit:cover }
+.printRow .initials { display:grid; place-content:center; color:#bde7ff; background:#174160; overflow:hidden }
+.printIdentity { min-width:0 }
+.printIdentity strong, .printIdentity small { display:block; overflow:hidden; white-space:nowrap; text-overflow:ellipsis }
+.printIdentity strong { color:var(--ink); font-size:14px }
+.printIdentity small { margin-top:2px; color:var(--muted); font-size:12px }
+.printRow input:checked ~ .printIdentity strong { color:var(--accent) }
+.copies { gap:3px; font-variant-numeric:tabular-nums; color:var(--ink); text-align:center }
+.copies span { min-width:21px }
+.copies button, .printPages button { width:30px; height:30px; padding:0; font-size:18px; line-height:1; color:#d8e8f4; border:1px solid #364657 }
+#printDialog button:disabled { cursor:default; opacity:.42 }
+.printProof { padding-bottom:15px; background:#0d141e; border-left:1px solid var(--line) }
+.printNav, .printBottom { justify-content:space-between }
+.printPages { font-size:12px; font-variant-numeric:tabular-nums }
+.printPages button { font-size:21px; padding-bottom:2px }
+.paperStage { display:grid; place-items:center; flex:1; min-height:0; grid-template: minmax(0,1fr) / minmax(0,1fr) }
+#sheetPreview { max-width:100%; max-height:100%; box-shadow:0 5px 14px #0005; animation:enter .18s ease-out }
+#sheetMessage { color:var(--muted); max-width:32ch; text-align:center; overflow-wrap:anywhere; max-height:100%; overflow:auto }
+.printSpec, .printHint { font-size:12px; color:var(--muted) }
+.printSpec { text-align:center }
+.printBottom { border-top:1px solid var(--line) }
+.printHint { margin-top:3px }
+#saveSheets { min-width:145px }
+#sheetError { font-size:13px; color:#ffb3a7; padding:0 22px 16px; overflow-wrap:anywhere }
+@media(max-width:800px) {
+  .printBody { grid-template-columns:50% 50% }
+  .printTop, .printBottom, .printPicker, .printProof { padding-inline:13px }
+  .printRow label, .printPages, .printNav { gap:7px }
+  #printDialog .switch button { padding-inline:7px; font-size:12px }
+}
+@media(max-width:660px) {
+  #printSheets svg { display:none }
+  header { flex-wrap:wrap; height:auto; padding:8px 12px; gap:6px }
+  header .actions { margin-left:auto; flex-wrap:wrap; gap:2px }
+  .printBody { display:flex; flex-direction:column }
+  .printPicker { flex:1; padding-block:10px 4px; gap:8px }
+  .printProof { height:40%; border-left:0; border-top:1px solid var(--line); padding-block:8px; gap:6px }
+  .printTop, .printBottom { padding-block:10px }
+  .printTop h2 { font-size:18px }
+  .printSpec, .printHint { font-size:11px }
+  .printBottom { gap:7px; font-size:13px }
+  #saveSheets { flex:none; padding-inline:10px; min-width:0; white-space:nowrap }
+  .printRow img, .printRow .initials { width:36px; height:36px }
+  .printRow label { padding-block:7px }
+}
+@media(max-height:540px) {
+  #printDialog[open] { overflow:auto }
+  .printBody { flex:none; height:365px }
+  .printPicker { min-height:195px }
+}

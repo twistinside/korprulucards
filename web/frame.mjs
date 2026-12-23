@@ -394,7 +394,7 @@ function drawAffiliation(ctx, label, card, accent, dark, panels) {
   }
 }
 
-export function drawFrame(ctx, type, card, face, art, [accent, dark, light], emblem, small, panels) {
+export function drawFrame(ctx, type, card, face, art, [accent, dark, light], emblem, small, panels, radius = 44) {
   const boxes = {};
   const back = face === "upgrade";
   const faction = card.faction.toUpperCase();
@@ -424,7 +424,7 @@ export function drawFrame(ctx, type, card, face, art, [accent, dark, light], emb
   }
   ctx.save();
   ctx.beginPath();
-  ctx.roundRect(0, 0, 1914, 1264, 44);
+  ctx.roundRect(0, 0, 1914, 1264, radius);
   ctx.clip();
   ctx.fillStyle = "#e5e5e5";
   ctx.fillRect(0, 0, 1914, 1264);

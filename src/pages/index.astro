@@ -28,6 +28,7 @@ const siteName = "Korprulu Cards";
           <button id="closeDraft">Close this draft</button>
         </div>
       </details>
+      <button id="printSheets" aria-haspopup="dialog"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7V2h10v5M5 15H2V7h16v8h-3M5 12h10v6H5zM15 9.5h.25"/></svg>Print sheets</button>
       <button class="primary" id="download" title="Export both sides as separate PNGs"><svg viewBox="0 0 20 20"><path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>Export PNGs</button>
     </div>
   </header>
@@ -84,6 +85,67 @@ const siteName = "Korprulu Cards";
     </div>
     <div id="presetList"></div>
     <p id="noPresets" role="status" hidden>No matching units. Try a different search, faction or wave.</p>
+  </dialog>
+  <dialog id="printDialog" aria-labelledby="printTitle">
+    <div class="printTop">
+      <h2 id="printTitle">Print sheets</h2>
+      <select id="printPaper" aria-label="Paper size">
+        <option value="letter">US Letter</option>
+        <option value="a4">A4</option>
+      </select>
+      <button id="closePrint" aria-label="Close print sheets">×</button>
+    </div>
+    <div class="printBody">
+      <section class="printPicker" aria-label="Choose cards and copies">
+        <div id="printSources" class="switch" role="group" aria-label="Card source">
+          <button data-source="drafts">My drafts</button>
+          <button data-source="presets">Presets</button>
+          <button data-source="selected">Selected <span id="printSelectedCount"></span></button>
+        </div>
+        <div class="printFilters">
+          <input id="printSearch" type="search" placeholder="Search by unit or faction…" aria-label="Find cards to print" />
+          <button id="printBulk">Select all</button>
+        </div>
+        <div id="printList"></div>
+        <template id="printRow">
+          <div class="printRow">
+            <label>
+              <input type="checkbox" />
+              <span class="printIdentity"><strong></strong><small></small></span>
+            </label>
+            <div class="copies">
+              <button class="less">−</button><span></span><button class="more">+</button>
+            </div>
+          </div>
+        </template>
+      </section>
+      <section class="printProof" aria-label="Sheet preview">
+        <div class="printNav">
+          <div class="switch" role="group" aria-label="Preview side">
+            <button data-proof="unit" aria-pressed="true">Front</button>
+            <button data-proof="upgrade" aria-pressed="false">Back</button>
+          </div>
+          <div class="printPages">
+            <button id="prevSheet" aria-label="Previous sheet">‹</button>
+            <span id="sheetIndex"></span>
+            <button id="nextSheet" aria-label="Next sheet">›</button>
+          </div>
+        </div>
+        <div class="paperStage">
+          <canvas id="sheetPreview" role="img" hidden></canvas>
+          <p id="sheetMessage">Select a card to preview your sheet.</p>
+        </div>
+        <div class="printSpec">162 × 107 mm cards · 3 mm bleed · 300 dpi</div>
+      </section>
+    </div>
+    <div class="printBottom">
+      <div>
+        <strong id="printCount" role="status"></strong>
+        <div class="printHint">Print at 100% · Double-sided · Flip on long edge</div>
+      </div>
+      <button id="saveSheets" class="primary">Download PDF</button>
+    </div>
+    <div role="alert" id="sheetError" hidden></div>
   </dialog>
   <dialog id="jsonDialog">
     <h2>Edit unit JSON</h2>

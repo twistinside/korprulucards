@@ -7,7 +7,7 @@ const files = readdirSync("dist", { recursive: true }).filter((f) => statSync("d
 const page = readFileSync("dist/index.html", "utf8");
 assert.match(page, /<script type="module" src="\/_astro\//);
 const ids = new Set([...page.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]));
-const editor = readFileSync("web/app.js", "utf8");
+const editor = ["web/app.js", "web/print-dialog.mjs"].map((path) => readFileSync(path, "utf8")).join("\n");
 for (const [, id] of editor.matchAll(/\$\("#([\w-]+)/g))
   assert.ok(ids.has(id), "Missing editor element #" + id);
 for (const [, path] of page.matchAll(/(?:href|src)="\/([^"]+)"/g)) assert.ok(files.includes(path), path);

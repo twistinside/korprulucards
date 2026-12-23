@@ -60,9 +60,12 @@ const painter = import("./render.mjs").then(({ renderer }) =>
   }),
 );
 
+export async function paintCard(card, face, options) {
+  return (await painter)(card, face, options);
+}
+
 export async function render({ card, face }, mode = "preview") {
-  const paint = await painter;
-  const { canvas, small, boxes, layout } = await paint(card, face);
+  const { canvas, small, boxes, layout } = await paintCard(card, face);
   const blob = await new Promise((resolve, reject) => {
     canvas.toBlob((b) => (b ? resolve(b) : reject(Error("PNG encoding failed."))), "image/png");
   });

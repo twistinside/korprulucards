@@ -1,6 +1,7 @@
 import { addEntry, cardPNGs, changePhase, entryPath, newUnit, previewDraft, removeEntry, setFaction } from "./editor.mjs";
 import { fieldLimit, hasName, validateProject } from "./model.mjs";
 import {describe,library,render} from "./browser.mjs";
+import { initPrintSheets } from "./print-dialog.mjs";
 import { active, applying, choices, choose, clearChoices, moveToFront, phases, previewFace, setFront, setMode } from "./loadout.mjs";
 const $ = selector => document.querySelector(selector);
 const make = (tag, cls, text) => {
@@ -569,6 +570,10 @@ const dataURL = file => new Promise((resolve,reject)=>{
   reader.onerror = ()=>reject(Error("Could not read the file."));
   reader.readAsDataURL(file);
 });
+function addBlankUnit(faction) {
+  importUnit(newUnit(faction));
+  units[index].blank = true;
+}
 function importUnit(data,append=true){
   const spec=describe(data);
   if(append){
@@ -700,7 +705,7 @@ async function start() {
   window.addEventListener("resize",updateRosterButtons);
   $("#jsonEdit").onclick=editJSON;
   $("#new").onclick=$("#blank").onclick=()=>{
-    importUnit(newUnit(current().faction.trim() || "TERRAN"));
+    addBlankUnit(current().faction.trim() || "TERRAN");
     focusField("name");
   };
   $("#firstAbility").onclick=()=>insertEntry("abilities");
@@ -747,7 +752,7 @@ async function start() {
   $("#originalArt").onclick = ()=>download(units[index].thumb,slug()+"-portrait."+units[index].thumb.split(".").pop());
   $("#reset").onclick = ()=>{
     if (changed(index) && !confirm("Reset both sides and the portrait for this unit?")) return;
-    units[index]=describe(units[index].card);
+    units[index].thumb=describe(units[index].card).thumb;
     drafts[index] = fresh(index);
     refresh();
   };
@@ -756,10 +761,29 @@ async function start() {
   });
   document.addEventListener("keydown",e=>{ if(e.key==="Escape") $("#files").open=false; });
   $("#error").onclick = ()=>error();
-  importUnit(newUnit());
+  addBlankUnit();
   const result=library();
   presets=result.cards;
   initPresets();
+  initPrintSheets({
+    portrait, downloadBlob,
+    sources() {
+      const entries = drafts.map((card, i) => {
+        const loadout = active(card) ? " · " + choices(card).filter(row => row.item.selected).length + " selected" : "";
+        return { key: units[i], card, name: title(draftName(card.name)), thumb: card.image || units[i].thumb,
+          detail: "Draft " + (i + 1) + " · " + title(card.faction) + loadout };
+      });
+      const filled = entries.filter(({key}, i) => !key.blank || changed(i));
+      return {
+        current: filled.includes(entries[index]) ? units[index] : null,
+        drafts: filled.length ? filled : entries,
+        presets: presets.map(({card, thumb, label}) => ({
+          key: card, card, thumb, name: title(card.name) + (label ? " · " + label : ""),
+          detail: title(card.faction) + " · Wave " + (card.sheet?.wave ?? 1),
+        })),
+      };
+    },
+  });
   if(result.errors.length)error(result.errors.join(" · "));
 }
 start().catch(e=>error(e.message));
