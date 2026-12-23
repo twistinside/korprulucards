@@ -28,7 +28,6 @@ summary { color: #c8d6e2 }
 details { position:relative }
 .menu { position: absolute; right: 0; top: 45px; border: 1px solid #364355; padding: 5px; background: #192330; border-radius: 9px; box-shadow: 0 12px 32px #0007; width: 208px }
 .menu button { width: 100%; justify-content: start; font-size: 13px }
-#reset { color: #ffb3a7; border-top: 1px solid var(--line); margin-top: 4px }
 main { display: grid; grid-template-columns: minmax(0,1fr) clamp(340px,28vw,408px); height: calc(100dvh - 68px) }
 .workspace { min-height: 0; min-width: 0; display: grid; grid-template-rows: auto minmax(0,1fr) auto auto; background: radial-gradient(#61779230 .8px,transparent .9px) center/18px 18px, radial-gradient(ellipse at 50% 42%, #1c2c3d, #0b111b 75%) }
 .toolbar { display:grid; grid-template-columns:1fr auto 1fr; gap:8px; margin: 20px 26px 12px }
@@ -300,4 +299,42 @@ body.dropping::after { content:"Drop unit JSON to import"; display:grid; place-c
   #printDialog[open] { overflow:auto }
   .printBody { flex:none; height:365px }
   .printPicker { min-height:195px }
+}
+
+/* The local save state is independent of preview and export validation. */
+.brand { display:flex; gap:16px; align-items:center; white-space:nowrap }
+#localState { display:flex; align-items:center; gap:6px; font-size:12px; color:var(--muted); transition:color .16s }
+#localState::before { content:""; width:6px; height:6px; background:currentColor; border-radius:50% }
+#localState[data-state=saving] { color:var(--accent) }
+#localState[data-state=saved]::before { background:#6bd4b0 }
+#localState[data-state=failed] { color:#ffb3a7 }
+#storageWarning { position:fixed; bottom:16px; left:50%; transform:translateX(-50%); z-index:3; width:max-content; max-width:92vw; padding:10px 14px; background:#49282c; color:#ffe0dd; border-radius:6px; box-shadow:0 8px 25px #0005; font-size:13px }
+#files .menu { max-height:calc(100dvh - 100px); overflow:auto }
+#exportLibrary, #reset { border-top:1px solid var(--line); margin-top:4px; padding-top:11px }
+#reset { color:var(--ink) }
+#closeDraft { color:#ffb3a7 }
+#closeDraft:disabled { cursor:default }
+#libraryDialog { width:min(450px,94vw); padding:22px; color:var(--ink); background:var(--surface); border:1px solid #344150 }
+#libraryDialog[open] { animation:enter .17s ease-out }
+#libraryDialog h2 { margin:0; font-size:21px }
+#libraryDialog p { color:var(--muted); margin:12px 0; font-size:14px }
+#libraryDialog .actions { justify-content:flex-end; gap:8px; margin-top:20px }
+#replaceOption { flex-direction:row; gap:9px; align-items:center; font-size:13px; color:var(--ink); cursor:pointer }
+#replaceOption input { margin:0; width:16px; height:16px; accent-color:var(--accent); flex:none }
+#libraryDialog #importNotice { color:#ffb3a7; overflow-wrap:anywhere }
+#applyLibrary.danger { background:#ffb3a7 }
+@media(max-width:940px) and (min-width:661px) {
+  .brand { flex-direction:column; align-items:flex-start; gap:0 }
+  #localState { font-size:11px }
+}
+@media(max-width:660px) {
+  .brand { width:100%; justify-content:space-between; padding-inline:3px }
+  #files { position:static }
+  #files .menu { position:absolute; top:calc(100% - 2px); right:auto; left:12px }
+}
+@media(max-width:360px) {
+  header { padding-inline:6px }
+  header .actions { justify-content:space-between; width:100% }
+  header .actions > button, header .actions summary { font-size:11px; padding-inline:5px }
+  header .actions summary { gap:3px }
 }

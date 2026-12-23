@@ -36,13 +36,10 @@ async function preview(canvas, layout, face, stale) {
   canvas.hidden = false;
 }
 
-export function initPrintSheets({ sources, portrait, downloadBlob }) {
+export function initPrintSheets({ sources, portrait, downloadBlob, selected, savePreferences }) {
   const dialog = $("#printDialog"), list = $("#printList"), paper = $("#printPaper");
   const search = $("#printSearch"), bulk = $("#printBulk"), save = $("#saveSheets");
   const canvas = $("#sheetPreview"), message = $("#sheetMessage"), error = $("#sheetError");
-  // Key by object identity. Two drafts of the same unit can have different
-  // loadouts, different portraits and even the same name.
-  const selected = new Map();
   let groups, entries, source, cards, job, revision = 0, sheet = 0, face = "unit";
 
   const summary = () => plural(cards.length, "card") + " · " + plural(Math.ceil(cards.length / 2), "sheet");
@@ -82,6 +79,7 @@ export function initPrintSheets({ sources, portrait, downloadBlob }) {
     $("#printCount").textContent = summary();
     save.disabled = !cards.length;
     error.hidden = true;
+    savePreferences();
     showSheet();
   }
 
@@ -120,6 +118,7 @@ export function initPrintSheets({ sources, portrait, downloadBlob }) {
         box.checked = !!n;
         copies.hidden = !n;
         less.disabled = n <= 1;
+        more.disabled = n >= 999;
         copies.querySelector("span").textContent = n;
       }
       function change(n) {
@@ -163,7 +162,7 @@ export function initPrintSheets({ sources, portrait, downloadBlob }) {
   for (const button of dialog.querySelectorAll("[data-proof]"))
     button.onclick = () => { face = button.dataset.proof; showSheet(); };
   search.oninput = () => { showList(); list.scrollTop = 0; };
-  paper.onchange = showSheet;
+  paper.onchange = () => { savePreferences(); showSheet(); };
   $("#prevSheet").onclick = () => { sheet--; showSheet(); };
   $("#nextSheet").onclick = () => { sheet++; showSheet(); };
   $("#closePrint").onclick = () => dialog.close();

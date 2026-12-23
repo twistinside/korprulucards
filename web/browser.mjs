@@ -21,9 +21,11 @@ const portraits = new Map(
   ]),
 );
 
+export const thumbnail = card => portraits.get(card.portrait);
+
 export function describe(input) {
   const card = readProject(input, catalog);
-  return { card, thumb: portraits.get(card.portrait) };
+  return { card, thumb: thumbnail(card) };
 }
 
 export function library() {

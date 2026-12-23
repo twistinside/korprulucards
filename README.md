@@ -29,19 +29,27 @@ For a manual upload, place the **contents** of `dist/` at the root of the site w
 
 ## Making a card
 
-1. Start with the blank unit or choose **Use preset** to search by name or filter by faction and wave. Every selection opens an independent copy. **My drafts** lets you return to open cards. **Project → Close this draft** closes the current copy.
+1. Start with the blank unit or choose **Use preset** to search by name or filter by faction and wave. Every selection opens an independent copy. **My drafts** lets you switch between cards. **Project → Delete draft…** asks for confirmation before removing the current copy.
 2. Name the unit, choose a faction and fill in **Details**. Protoss includes a shield. Add or remove supply tiers on the unit face. Switch to **Upgrade** to set the combat role, army slot, base and combat indicator.
 3. **Add portrait** accepts JPEG, PNG or WebP files up to 16 MB and 32 megapixels. The image fills the portrait frame on both sides. Adjust position and zoom. Transparent pixels are backed by dark navy.
 4. Use **Abilities** and **Weapons** on either face to add entries. Each entry has a phase selector. Pick an existing phase to group entries, or choose **New phase** to create a separate panel. Use the arrows to reorder entries within a panel. Add orders under their ability. The **Loadout** tab appears once there is an upgrade.
 5. Click the preview for a larger view. **Export PNGs** downloads both faces as separate 1914 × 1264 pixel files at 300 dpi. If your browser blocks a download, use **Unit PNG** or **Upgrade PNG** below the preview to save that file again. The add buttons on empty faces are editor controls and stay out of the PNG.
-6. **Project → Save unit JSON** stores both faces, the loadout and any uploaded portrait. Drafts stay in the current page only. Save each changed unit before closing or refreshing. **Edit JSON** also supports reordering whole panels or making a copy with **Add as new unit**.
+6. **Project → Save unit JSON** downloads one editable card with both faces, the loadout and any uploaded portrait. **Edit JSON** also supports reordering whole panels or making a copy with **Add as new unit**.
 
 The draft strip keeps each name on one line. Hover over a draft to see its full name. While you edit, blank unit, weapon and ability names use temporary labels in the preview. Fill these names in before saving JSON or exporting PNGs or a print sheet. If the text cannot fit, the editor flags the problem and keeps the last valid preview for that draft and face when available.
+
+## Local drafts and library backups
+
+The editor saves your changes automatically in IndexedDB. Wait for **Saved locally** before closing the tab. Reopen the same site in the same browser profile to resume your last draft and card face. Drafts stay on this device. Clearing site data or ending a private browsing session can erase them.
+
+- **Project → Export library…** downloads a single JSON backup of all drafts, including unfinished edits, originals for Reset, uploaded portraits, loadouts and print settings. Built-in portraits are referenced by ID.
+- **Project → Import library…** checks the file and portraits before making changes. An empty editor restores the backup. **Add copies** keeps existing drafts and paper size, adds the incoming drafts and merges the print selections. To restore the backup in place of your current library, check **Replace all drafts and print selections** and confirm.
+- If the header says **Not saved**, export the library before reloading. If another tab saved changes first, the editor blocks the older tab from overwriting them. Export that tab's library, reload, then import the backup as copies to keep both versions.
 
 ## Printing cards
 
 1. Open **Print sheets**. Start with the current draft or choose from **Presets**. **My drafts** uses your edits, loadouts and uploaded artwork. Search by unit, faction or wave. **Select all** adds the matching rows.
-2. Check the cards you want and use **+** or **−** to change the number of copies. **Selected** shows the print order and lets you remove cards. Each card's copies stay together. Selections last until you reload the editor.
+2. Check the cards you want and use **+** or **−** to change the number of copies (up to 999 per entry). **Selected** shows the print order and lets you remove cards. Each card's copies stay together. Paper size, selections and quantities are saved with the library.
 3. Choose **US Letter** or **A4**. Preview **Front** and **Back** with the sheet arrows. **Download PDF** creates one file in your browser. Large decks can take a few seconds and use several megabytes per unique card. Close the dialog to cancel.
 4. Test the first two pages on one sheet. Print in portrait at **100% / Actual size**, **double-sided, flip on the long edge**. Turn off Fit to page and print one PDF page per side. Each sheet fits two 162 × 107 mm cards. A single remaining card occupies the top row on both sides.
 5. Measure the 50 mm line and check alignment by holding the paper up to a light. Cut along the front crop marks, trimming off the 3 mm of extra artwork around each card. Round the corners after cutting if desired.

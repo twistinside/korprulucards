@@ -14,7 +14,10 @@ const siteName = "Korprulu Cards";
 </head>
 <body>
   <header>
-    <h1>{siteName}</h1>
+    <div class="brand">
+      <h1>{siteName}</h1>
+      <span id="localState" role="status" aria-live="polite">Opening library…</span>
+    </div>
     <div class="actions">
       <button id="jsonEdit">Edit JSON</button>
       <details id="files">
@@ -24,8 +27,10 @@ const siteName = "Korprulu Cards";
           <button id="save">Save unit JSON…</button>
           <button id="load">Import unit JSON…</button>
           <button id="originalArt">Save original portrait</button>
+          <button id="exportLibrary">Export library…</button>
+          <button id="importLibrary">Import library…</button>
           <button id="reset">Reset this unit</button>
-          <button id="closeDraft">Close this draft</button>
+          <button id="closeDraft">Delete draft…</button>
         </div>
       </details>
       <button id="printSheets" aria-haspopup="dialog"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7V2h10v5M5 15H2V7h16v8h-3M5 12h10v6H5zM15 9.5h.25"/></svg>Print sheets</button>
@@ -73,6 +78,17 @@ const siteName = "Korprulu Cards";
   </main>
   <input type="file" id="portraitFile" hidden accept="image/jpeg,image/png,image/webp">
   <input type="file" id="projectFile" hidden accept=".json,application/json">
+  <input type="file" id="libraryFile" hidden accept=".json,application/json">
+  <dialog id="libraryDialog" aria-labelledby="libraryTitle" aria-describedby="librarySummary">
+    <h2 id="libraryTitle">Import library</h2>
+    <p id="librarySummary"></p>
+    <label id="replaceOption"><input type="checkbox" id="replaceLibrary" />Replace all drafts and print selections in this browser</label>
+    <p id="importNotice" role="alert" hidden></p>
+    <div class="actions">
+      <button id="cancelLibrary" autofocus>Cancel</button>
+      <button id="applyLibrary" class="primary">Add copies</button>
+    </div>
+  </dialog>
   <dialog id="presetDialog" aria-labelledby="presetTitle">
     <div class="presetHeader">
       <div><h2 id="presetTitle">Choose a preset</h2><p>Opens a new, editable copy. Your current draft stays open.</p></div>
@@ -155,6 +171,7 @@ const siteName = "Korprulu Cards";
     <div class="actions"><button id="cancelJSON">Cancel</button><button id="copyJSON">Add as new unit</button><button id="applyJSON" class="primary">Apply changes</button></div>
   </dialog>
   <dialog id="large"><button id="closeZoom" aria-label="Close preview">×</button><img alt="Full resolution card"></dialog>
+  <div id="storageWarning" role="alert" hidden></div>
   <div id="error" role="alert" hidden></div>
 </body>
 </html>

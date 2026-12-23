@@ -1,6 +1,9 @@
 import { addEntry, cardPNGs, changePhase, entryPath, newUnit, previewDraft, removeEntry, setFaction } from "./editor.mjs";
 import { fieldLimit, hasName, validateProject } from "./model.mjs";
-import {describe,library,render} from "./browser.mjs";
+import {describe,library,render,thumbnail} from "./browser.mjs";
+import { dataURL, draftInfo, format, packLibrary, presetKey } from "./library.mjs";
+import { initLibraryTools } from "./library-dialog.mjs";
+import { autosave, openStorage } from "./storage.mjs";
 import { initPrintSheets } from "./print-dialog.mjs";
 import { active, applying, choices, choose, clearChoices, moveToFront, phases, previewFace, setFront, setMode } from "./loadout.mjs";
 const $ = selector => document.querySelector(selector);
@@ -30,14 +33,18 @@ function error(message) {
   $("#error").hidden = !message;
   $("#error").textContent = message || "";
 }
-const units = [], drafts = [];
+const units = [], drafts = [], selected = new Map();
+let saves, inspectLibrary;
 let presets, index = 0, face = "unit", tab = "Details";
 let previewBoxes = {}, previewDraftRef, previewFaceRef, invalidFields = new Set();
 let generation = 0, timer, previewURL, modalURL, smallFields = [];
 const current = () => drafts[index];
 const fresh = i => structuredClone(units[i].card);
 const slug = () => current().name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"") || "unit";
-const changed = i => JSON.stringify(drafts[i])!==JSON.stringify(units[i].card);
+const changed = i => {
+  const a = drafts[i], b = units[i].card;
+  return a.image !== b.image || JSON.stringify({...a, image:undefined}) !== JSON.stringify({...b, image:undefined});
+};
 const lookup = (obj,key) => key.split(".").reduce((o,k)=>o?.[k],obj);
 const display = value => Array.isArray(value) ? value.join(", ") : String(value ?? "");
 const title = name => name===name.toUpperCase() ? name.toLowerCase().replace(/(^|[ (])\w/g,m=>m.toUpperCase()) : name;
@@ -72,13 +79,17 @@ function markField(input) {
   input.classList.toggle("small",smallFields.includes(input.dataset.key));
   input.setAttribute("aria-invalid",String(invalidFields.has(input.dataset.key)));
 }
-function update(delay=0) {
+function update(delay=0, { edited=true, persist=true }={}) {
+  if (edited) units[index].updatedAt = Date.now();
+  if (persist) saves?.schedule();
   const id = ++generation;
   clearTimeout(timer);
   error();
   $("#pngFiles").replaceChildren();
   status("Rendering…");
-  $("#roster").children[index].classList.toggle("edited",changed(index));
+  const modified = changed(index);
+  $("#roster").children[index].classList.toggle("edited",modified);
+  $("#closeDraft").disabled = drafts.length === 1 && units[0].blank && !modified;
   timer = setTimeout(async () => {
     let url;
     try {
@@ -107,7 +118,7 @@ function update(delay=0) {
       document.querySelectorAll("[data-key]").forEach(markField);
       if (missing.size) {
         const kind = missing.values().next().value;
-        status("Enter " + (kind==="ability" ? "an " : "a ") + kind + " name before saving or exporting.",true);
+        status("Enter " + (kind==="ability" ? "an " : "a ") + kind + " name before exporting.",true);
       } else if (small.length) {
         const labels = [...new Set(small.map(key=>key.split(".").pop()))];
         status("Text scaled down · "+labels.join(", "),true);
@@ -536,11 +547,10 @@ function updateRosterButtons(){
 }
 function roster(){
   $("#draftBar").hidden=drafts.length<2;
-  $("#closeDraft").hidden=drafts.length<2;
   const list=$("#roster");
   list.replaceChildren();
   drafts.forEach((c,i)=>{
-    const control=button("",()=>{index=i;tab="Details";face="unit";refresh()});
+    const control=button("",()=>{index=i;tab="Details";face="unit";refresh({edited:false})});
     control.append(portrait(c.name,c.image || units[i].thumb),make("span","draftName"));
     labelDraft(control,c.name);
     control.classList.toggle("edited",changed(i));
@@ -550,7 +560,7 @@ function roster(){
   if (item) list.scrollLeft=item.offsetLeft-list.offsetLeft-(list.clientWidth-item.offsetWidth)/2;
   updateRosterButtons();
 }
-function refresh() {
+function refresh(options) {
   previewBoxes = {};
   smallFields = [];
   invalidFields.clear();
@@ -562,23 +572,16 @@ function refresh() {
   void $("#frame").offsetWidth;
   $("#frame").classList.add("reveal");
   inspector();
-  update();
+  update(0, options);
 }
-const dataURL = file => new Promise((resolve,reject)=>{
-  const reader = new FileReader();
-  reader.onload = ()=>resolve(reader.result);
-  reader.onerror = ()=>reject(Error("Could not read the file."));
-  reader.readAsDataURL(file);
-});
 function addBlankUnit(faction) {
-  importUnit(newUnit(faction));
-  units[index].blank = true;
+  importUnit(newUnit(faction), true, true);
 }
-function importUnit(data,append=true){
+function importUnit(data, append=true, blank=false) {
   const spec=describe(data);
   if(append){
     index=units.length;
-    units.push(spec);
+    units.push({...spec, ...draftInfo(), blank});
     drafts.push(fresh(index));
     face=data.face==="upgrade"?"upgrade":"unit";
     tab=active(spec.card)?"Loadout":"Details";
@@ -591,8 +594,15 @@ function importUnit(data,append=true){
 async function importFile(file, isArt) {
   if(!file)return;
   try {
-    if(file.size>(isArt?16:23)*1024*1024)throw Error("Use a portrait under 16 MB or a project under 23 MB.");
-    if(!isArt)return importUnit(JSON.parse(await file.text()));
+    if (!isArt) {
+      if (file.size > 23*1024*1024 && !(await file.slice(0,128).text()).includes(format))
+        throw Error("Use a unit project under 23 MB. For backups choose Project → Import library.");
+      const data = JSON.parse(await file.text());
+      if (data?.format === format) return await inspectLibrary(data);
+      if (file.size > 23*1024*1024) throw Error("Use a unit project under 23 MB.");
+      return importUnit(data);
+    }
+    if (file.size > 16*1024*1024) throw Error("Use a portrait under 16 MB.");
     const draft=current();
     const image=await dataURL(file);
     if (current() !== draft) return;
@@ -696,7 +706,58 @@ async function zoomCard() {
   } catch(e) { error(e.message); }
   finally { button.disabled = false; }
 }
+function workspace() {
+  const entries = units.map(({id, createdAt, updatedAt, blank, card}, i) => ({
+    id, createdAt, updatedAt, blank, original: card, card: drafts[i],
+  }));
+  const preferences = {active: units[index].id, face, paper: $("#printPaper").value, selected: [...selected]};
+  return { entries, preferences };
+}
+function snapshot() {
+  const { entries, preferences } = workspace();
+  return packLibrary(entries, preferences);
+}
+function restoreWorkspace({entries, preferences}) {
+  units.length = drafts.length = 0;
+  for (const {original, card, ...info} of entries) {
+    units.push({...info, card: original, thumb: thumbnail(card)});
+    drafts.push(card);
+  }
+  index = units.findIndex(unit => unit.id === preferences.active);
+  face = preferences.face;
+  tab = "Details";
+  $("#printPaper").value = preferences.paper;
+  selected.clear();
+  for (const [id, n] of preferences.selected) selected.set(id, n);
+  refresh({edited:false, persist:false});
+}
+let savedTimer;
+function saveState(state, reason) {
+  const label = $("#localState"), warning = $("#storageWarning");
+  clearTimeout(savedTimer);
+  // Keep one steady indicator throughout a burst of keystrokes.
+  if (state === "saved" && label.dataset.state === "saving") {
+    savedTimer = setTimeout(() => {
+      label.dataset.state = "saved";
+      label.textContent = "Saved locally";
+    }, 300);
+    return;
+  }
+  if (state === "saving" && label.dataset.state === "saving") return;
+  label.dataset.state = state;
+  label.textContent = {ready:"Local only", saving:"Saving…", saved:"Saved locally", failed:"Not saved"}[state];
+  label.title = "Drafts are stored in this browser. Use Project → Export library for a backup.";
+  warning.hidden = state !== "failed";
+  if (reason) {
+    const message = reason.name === "QuotaExceededError" ? "Browser storage is full." :
+      reason.name === "Error" ? reason.message : "Browser storage is unavailable.";
+    warning.textContent = message + " Use Project → Export library to keep a backup.";
+    label.title = warning.textContent;
+  }
+}
+
 async function start() {
+  document.querySelector("header").inert = $("main").inert = true;
 
   const scrollUnits=dir=>$("#roster").scrollBy({left:dir*$("#roster").clientWidth*.85,behavior:"smooth"});
   $("#previousUnits").onclick=()=>scrollUnits(-1);
@@ -711,11 +772,13 @@ async function start() {
   $("#firstAbility").onclick=()=>insertEntry("abilities");
   $("#firstWeapon").onclick=()=>insertEntry("weapons");
   $("#closeDraft").onclick=()=>{
-    if(drafts.length<2 || (changed(index) && !confirm("Close this draft and discard its edits?")))return;
+    if (!confirm("Delete “" + draftName(current().name) + "” from this browser’s library? This cannot be undone.")) return;
+    selected.delete(units[index].id);
     units.splice(index,1);
     drafts.splice(index,1);
+    if (!drafts.length) return addBlankUnit();
     index=Math.min(index,drafts.length-1);
-    face="unit";tab="Details";refresh();
+    face="unit";tab="Details";refresh({edited:false});
   };
   $("#cancelJSON").onclick=()=>$("#jsonDialog").close();
   document.addEventListener("dragover",event=>{
@@ -728,9 +791,9 @@ async function start() {
   document.addEventListener("drop",event=>{
     event.preventDefault();
     document.body.classList.remove("dropping");
-    importFile(event.dataTransfer.files[0],false);
+    if (inspectLibrary && !document.querySelector("dialog[open]")) importFile(event.dataTransfer.files[0],false);
   });
-  document.querySelectorAll("[data-side]").forEach(el=>el.onclick=()=>{ face=el.dataset.side; refresh(); });
+  document.querySelectorAll("[data-side]").forEach(el=>el.onclick=()=>{ face=el.dataset.side; refresh({edited:false}); });
   for(const id of ["#portraitFile","#projectFile"]){
     $(id).onchange=e=>{
       const file=e.target.files[0];
@@ -752,7 +815,7 @@ async function start() {
   $("#originalArt").onclick = ()=>download(units[index].thumb,slug()+"-portrait."+units[index].thumb.split(".").pop());
   $("#reset").onclick = ()=>{
     if (changed(index) && !confirm("Reset both sides and the portrait for this unit?")) return;
-    units[index].thumb=describe(units[index].card).thumb;
+    units[index].thumb=thumbnail(units[index].card);
     drafts[index] = fresh(index);
     refresh();
   };
@@ -761,29 +824,51 @@ async function start() {
   });
   document.addEventListener("keydown",e=>{ if(e.key==="Escape") $("#files").open=false; });
   $("#error").onclick = ()=>error();
-  addBlankUnit();
   const result=library();
   presets=result.cards;
   initPresets();
+  let store;
+  try {
+    const {library: restored, save} = await openStorage();
+    if (restored) restoreWorkspace(restored);
+    store = {save};
+    saveState(restored ? "saved" : "ready");
+  } catch (e) {
+    saveState("failed", e);
+  }
+  if (!drafts.length) addBlankUnit();
+  saves = autosave(store, snapshot, saveState);
+  inspectLibrary = initLibraryTools({
+    workspace, downloadBlob, error,
+    async apply(data) {
+      await saves.flush();
+      if (store) {
+        await store.save(packLibrary(data.entries, data.preferences));
+        saveState("saved");
+      }
+      restoreWorkspace(data);
+    },
+  });
   initPrintSheets({
-    portrait, downloadBlob,
+    portrait, downloadBlob, selected, savePreferences: () => saves.schedule(),
     sources() {
       const entries = drafts.map((card, i) => {
         const loadout = active(card) ? " · " + choices(card).filter(row => row.item.selected).length + " selected" : "";
-        return { key: units[i], card, name: title(draftName(card.name)), thumb: card.image || units[i].thumb,
+        return { key: units[i].id, card, name: title(draftName(card.name)), thumb: card.image || units[i].thumb,
           detail: "Draft " + (i + 1) + " · " + title(card.faction) + loadout };
       });
-      const filled = entries.filter(({key}, i) => !key.blank || changed(i));
+      const filled = entries.filter((_, i) => !units[i].blank || changed(i));
       return {
-        current: filled.includes(entries[index]) ? units[index] : null,
+        current: filled.includes(entries[index]) ? units[index].id : null,
         drafts: filled.length ? filled : entries,
         presets: presets.map(({card, thumb, label}) => ({
-          key: card, card, thumb, name: title(card.name) + (label ? " · " + label : ""),
+          key: presetKey(card), card, thumb, name: title(card.name) + (label ? " · " + label : ""),
           detail: title(card.faction) + " · Wave " + (card.sheet?.wave ?? 1),
         })),
       };
     },
   });
+  document.querySelector("header").inert = $("main").inert = false;
   if(result.errors.length)error(result.errors.join(" · "));
 }
 start().catch(e=>error(e.message));

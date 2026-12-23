@@ -3,6 +3,20 @@ import schema from "../unit.schema.json" with { type: "json" };
 import legacy from "../data/legacy.json" with { type: "json" };
 
 const validate = new Ajv2020({ allowUnionTypes: true, ownProperties: true }).compile(schema);
+// A draft can be mid-keystroke. Allow empty names and partially entered
+// comma-separated lists here only. Imports and rendering keep the unit schema.
+let draftValidator;
+function validateEdit(input) {
+  if (!draftValidator) {
+    const draft = structuredClone(schema);
+    delete draft.$defs.name.pattern;
+    draft.$defs.list.maxItems = fieldLimit("tags");
+    draft.$defs.list.items = { type: "string", maxLength: fieldLimit("tags") };
+    draftValidator = new Ajv2020({ allowUnionTypes: true, ownProperties: true }).compile(draft);
+  }
+  return draftValidator(input);
+}
+
 const visibleName = new RegExp(schema.$defs.name.pattern, "u");
 export const hasName = (text) => visibleName.test(text);
 export const faces = ["unit", "upgrade"];
@@ -27,11 +41,12 @@ export function fieldLimit(path) {
 }
 
 // Both form-created entries and JSON imports start with these defaults.
-export function normalizeEntry(kind, item) {
+export function normalizeEntry(kind, item, editing = false) {
   if (kind === "weapons") {
     for (const key of weaponStats) item[key] ??= "-";
     item.keywords ??= [];
-    item.replaces = item.replaces?.trim() || "";
+    item.replaces ??= "";
+    if (!editing) item.replaces = item.replaces.trim();
   } else {
     item.type ??= "PASSIVE";
     item.cost ??= "";
@@ -78,33 +93,42 @@ function trimFields(item, keys) {
 
 export function parse(input) {
   validateProject(input);
+  return normalize(input, false);
+}
+
+export function restoreDraft(input) {
+  if (!validateEdit(input)) throw Error("Invalid saved draft.");
+  return normalize(input, true);
+}
+
+function normalize(input, editing) {
   const card = structuredClone(input);
   for (const key of ["subfaction", "trait", "base", "role", "slot"]) card[key] ??= "";
-  trimFields(card, ["name", "faction", "subfaction", "trait", "base", "role", "slot"]);
+  if (!editing) trimFields(card, ["name", "faction", "subfaction", "trait", "base", "role", "slot"]);
   for (const key of stats) {
     if (key !== "shield" || card.faction.toUpperCase() === "PROTOSS") card.stats[key] ??= "-";
   }
-  trimFields(card.stats, stats);
+  if (!editing) trimFields(card.stats, stats);
   card.combat ??= null;
   for (const key of ["supply", "tags", "upgrade"]) card[key] ??= [];
-  const cleanList = (list) => list.map((entry) => entry.trim()).filter(hasName);
+  const cleanList = (list) => editing ? list : list.map((entry) => entry.trim()).filter(hasName);
   card.tags = cleanList(card.tags);
-  for (const tier of card.supply) trimFields(tier, ["supply", "models"]);
+  if (!editing) for (const tier of card.supply) trimFields(tier, ["supply", "models"]);
   for (const face of faces) {
     for (const phase of card[face]) {
-      phase.phase = phase.phase.trim();
+      if (!editing) phase.phase = phase.phase.trim();
       phase.weapons ??= [];
       phase.abilities ??= [];
       for (const w of phase.weapons) {
-        normalizeEntry("weapons", w);
-        trimFields(w, ["name", ...weaponStats]);
+        normalizeEntry("weapons", w, editing);
+        if (!editing) trimFields(w, ["name", ...weaponStats]);
         w.keywords = cleanList(w.keywords);
         if (w.aliases) w.aliases = cleanList(w.aliases);
       }
       for (const a of phase.abilities) {
         normalizeEntry("abilities", a);
-        trimFields(a, ["name", "type", "cost"]);
-        for (const order of a.orders) trimFields(order, ["cost"]);
+        if (!editing) trimFields(a, ["name", "type", "cost"]);
+        if (!editing) for (const order of a.orders) trimFields(order, ["cost"]);
       }
       if ([...phase.weapons, ...phase.abilities].some((entry) => "selected" in entry)) {
         if (face === "unit") throw Error("Use selected only on upgrade entries.");
