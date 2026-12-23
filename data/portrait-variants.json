@@ -1,0 +1,42 @@
+{
+  "reaver": {
+    "label": "Gold",
+    "alternates": [
+      {
+        "label": "Red",
+        "portrait": "reaver-red",
+        "page": 4
+      }
+    ]
+  },
+  "scarab": {
+    "label": "Blue",
+    "alternates": [
+      {
+        "label": "Red",
+        "portrait": "scarab-red",
+        "page": 5
+      }
+    ]
+  },
+  "solarite-scarab": {
+    "label": "Blue",
+    "alternates": [
+      {
+        "label": "Red",
+        "portrait": "solarite-scarab-red",
+        "page": 6
+      }
+    ]
+  },
+  "phasing-scarab": {
+    "label": "Blue",
+    "alternates": [
+      {
+        "label": "Red",
+        "portrait": "phasing-scarab-red",
+        "page": 7
+      }
+    ]
+  }
+}

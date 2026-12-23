@@ -49,19 +49,19 @@
           "name": "FORCE WALL",
           "type": "ACTIVE",
           "cost": "1 PE",
-          "text": "Place two Force Wall tokens Wholly Within 8\" in unoccupied space. Units of Size 2 or less cannot cross a Force Wall. A Size 3 or larger model may cross it, removing the wall afterward."
+          "text": "Set two Force Wall tokens Wholly Within 8\" in an unoccupied space. Units of Size 2 or lower cannot move across the Force Wall. Models of Size 3 or more can move over it, and it's then removed."
         },
         {
           "name": "KHALA'S GIFT",
           "type": "ACTIVE",
           "cost": "0 PE",
-          "text": "Choose another Friendly Biological Unit Within 12\". Until this Round ends, reduce the cost of its first Special Ability by 1, to a minimum of 0."
+          "text": "Target another Friendly Biological Unit Within 12\". Until the End of the Round, that Unit resolves its first Special Ability with the cost reduced by 1 (to a minimum of 0)."
         },
         {
           "name": "EXECUTOR'S WILL",
           "type": "ACTIVE",
           "cost": "1 PE",
-          "text": "Mark two Enemy Units on the battlefield with one Faction Indicator each. Ignore Line of Sight. In the next Assault Phase, if either marked Unit ends its Activation with its indicator still in play, you may Activate two Friendly Units in succession. Remove both markers after any Enemy Unit finishes its Activation in that Assault Phase."
+          "text": "Target two Enemy Units on the battlefield (Line of Sight is not required) and place a Faction Indicator next to each of them. During the next Assault Phase, if either of these Units ends its Activation while its Faction Indicator remains on the battlefield, you may Activate two Friendly Units consecutively. Remove both Faction Indicators after any Enemy Unit completes its Activation in the following Assault Phase."
         }
       ]
     },
@@ -87,13 +87,13 @@
           "name": "PSI LIGHTNING",
           "type": "ACTIVE",
           "cost": "0 PE",
-          "text": "Deal 1 Damage to every Unit Within 2\" of at least one Friendly Force Wall token."
+          "text": "Each Unit Within 2\" of one or more Friendly Force Wall tokens suffers 1 Damage."
         },
         {
           "name": "TELEKINETIC PUSH",
           "type": "ACTIVE",
           "cost": "1 PE",
-          "text": "Reposition every Friendly Force Wall token Wholly Within 6\" of its current location."
+          "text": "Set each Friendly Force Wall token Wholly Within 6\" of its current position."
         }
       ]
     },

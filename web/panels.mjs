@@ -55,7 +55,7 @@ function table(phase, size, back) {
   if (!phase.weapons.length) return [];
   const head = {
     heading: true,
-    height: 47,
+    height: Math.round(size + 18),
     cells: headings.map((h) => ({ lines: [h], font: "bold" })),
   };
   const rows = [head];
@@ -144,11 +144,14 @@ function planPanel(panel, size, back, singleColumn) {
   // Printed tables have their own bottom whitespace. Give a single shaded
   // row a little more clearance, especially after a replacement note.
   const single = flow.height <= size * 1.2;
-  const spacing = back ? (single ? 7 : 2) : rows.at(-1)?.height > 50 ? -4 : 6;
+  // As type shrinks on crowded fronts, reclaim the extra table and panel
+  // padding too. Keep shaded upgrades and table rows clear of the cut corner.
+  const trim = Math.round(nominal - size);
+  const spacing = back ? (single ? 7 : 2) : rows.at(-1)?.height > 50 ? -4 : 6 - trim;
   const bodyTop = tableEnd ? tableEnd + spacing : 0;
   const height = groups.length
-    ? bodyTop + flow.height + (back ? (single ? 48 : 43) : 41)
-    : tableEnd + (back ? 36 : 34);
+    ? bodyTop + flow.height + (back ? (single ? 48 : 43) : 41 - Math.min(trim, 6))
+    : tableEnd + (back ? 36 : 34 - Math.min(trim, 4));
   // A line ending close to the right edge needs room for the 36 px corner cut.
   let bottom = Math.max(60, Math.round(height));
   for (const run of flow.entries) {

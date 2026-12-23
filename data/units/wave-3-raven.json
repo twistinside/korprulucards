@@ -37,7 +37,7 @@
         {
           "name": "DETECTION",
           "type": "PASSIVE",
-          "text": "While Enemy Units are Within 6\" of this Unit, they lose HIDDEN Status."
+          "text": "While Enemy Units are Within 6\" of this Unit, they lose the HIDDEN Status."
         }
       ]
     },
@@ -48,13 +48,13 @@
           "name": "DEPLOY AUTO-TURRET",
           "type": "ACTIVE",
           "cost": "1 CP",
-          "text": "Place a Friendly Auto-Turret Within 6\" and outside every Enemy Unit’s Engagement Range."
+          "text": "Set a Friendly Auto-Turret Unit Within 6\", and not Within the Engagement Range of any Enemy Unit."
         },
         {
           "name": "ANTI-ARMOUR MISSILE",
           "type": "ACTIVE",
           "cost": "1 CP",
-          "text": "Apply DEBUFF Armour (1) to one Enemy Unit Within 12\"."
+          "text": "Select one Enemy Unit Within 12\". Apply DEBUFF Armour (1)."
         }
       ]
     },
@@ -82,7 +82,7 @@
         {
           "name": "CORVID REACTOR",
           "type": "PASSIVE",
-          "text": "This Unit may reduce the CP cost of its first Special Ability by 1 when targeting the nearest Enemy Unit."
+          "text": "This Unit may resolve its first Special Ability with the CP cost reduced by 1 if it targets the closest Enemy Unit."
         }
       ]
     },
@@ -92,13 +92,13 @@
         {
           "name": "INTERNAL TECH MODULE",
           "type": "PASSIVE",
-          "text": "When deploying from Reserves, this Unit can enter from any table edge other than a player’s Entry Edge. Keep it more than 8\" from every Enemy model."
+          "text": "When this Unit is nominated to deploy from Reserves, it may Deploy from any table edge that is not a player's Entry Edge. This Unit cannot be set Within 8\" of any Enemy model."
         },
         {
           "name": "SEEKER MISSILE",
           "type": "ACTIVE",
           "cost": "1 CP",
-          "text": "Choose an Enemy Unit Within 12\". At the End of the Assault Phase, it suffers HITS 4 (2) if it has Stationary Status or is Within 8\" of this Unit. If Engaged, it may make an Evade Roll against these hits."
+          "text": "Select one Enemy Unit Within 12\". At the End of the Assault Phase, if that Enemy Unit has the Stationary Status or it is Within 8'' of this Unit, it suffers HITS 4 (2). If that Unit is Engaged, it is eligible to make an Evade Roll against these hits."
         }
       ]
     },
@@ -108,7 +108,7 @@
         {
           "name": "EXPLOSIVE SHRAPNEL SHELLS",
           "type": "PASSIVE",
-          "text": "Give the Gauss Cannon on the Auto-Turret this Unit deployed the Light Surge Type and D3+1 Surge Dice."
+          "text": "The Gauss Cannon of the Auto-Turret set by this Unit gains Surge Type: Light and S-Dice: D3+1."
         }
       ]
     }

@@ -1,4 +1,5 @@
 import test from "node:test";
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import { original as pdfFace, comparePanels, printed } from "./reference.mjs";
@@ -65,6 +66,67 @@ test("measure all 87 JSON panels against the 52 verified 300 dpi PDF faces", asy
   assert.ok(sameWrap >= 106, "Only " + sameWrap + " matching line breaks");
   assert.ok(heights.sort((a, b) => a - b)[43] <= 2);
   assert.ok(changed / pixels < 0.19, "Too many pixels exceed the channel tolerance");
+});
+
+test("Wave 2–4 abilities match the printed rules on the correct face and phase", async () => {
+  // These hashes come from the English PDFs, independently of the preset JSON.
+  const references = read("test/print-rules.json");
+  const seen = new Set();
+  let count = 0;
+  for (const card of units.filter((card) => card.sheet?.wave >= 2)) {
+    const { wave, faction, page } = card.sheet;
+    const key = [wave, faction, page].join("/");
+    const expected = references[key];
+    assert.ok(expected && !seen.has(key), card.portrait);
+    seen.add(key);
+    const actual = { trait: card.trait };
+    for (const face of faces) {
+      const { layout, small, boxes } = await render(card, face);
+      assert.deepEqual(small, [], card.portrait + " " + face);
+      if (face === "unit") assert.equal(!!boxes.trait, !!expected.trait, card.portrait);
+      for (const [i, panel] of layout.plan.entries()) {
+        const abilities = card[face][i].abilities;
+        assert.equal(panel.entries.length, abilities.length);
+        if (!abilities.length) continue;
+        const section = face + "/" + panel.banner.title;
+        actual[section] = panel.entries.map((run, j) => {
+          const a = abilities[j];
+          const orders = a.orders.map((o) => (o.cost ? o.cost + " : " : "") + o.text);
+          const source = [a.name + ":", a.type, a.cost, a.text, ...orders].filter(Boolean).join(" ");
+          const drawn = run.items.map(({ word }) => word.pieces.map((p) => p.text).join("")).join(" ");
+          const label = [card.portrait, section, a.name].join(" ");
+          assert.equal(drawn, source.replace(/\s+/g, " "), label);
+          const hash = createHash("sha256").update(drawn).digest("hex");
+          assert.equal(hash, expected[section]?.[j], label);
+          count++;
+          return hash;
+        });
+      }
+    }
+    assert.deepEqual(actual, expected, card.portrait);
+  }
+  assert.equal(seen.size, Object.keys(references).length);
+  assert.equal(count, 189);
+});
+
+test("line breaks keep phase effects and the following paragraph on separate lines", async () => {
+  const card = unit("high-templar");
+  delete card.portrait;
+  const spell = card.upgrade[0].abilities[0];
+  const { layout } = await render(card, "upgrade");
+  const [entry] = layout.plan[0].entries;
+  assert.equal(entry.col, "F");
+  const lines = new Map();
+  for (const { word, y } of entry.items) {
+    if (!lines.has(y)) lines.set(y, []);
+    lines.get(y).push(word.pieces.map((piece) => piece.text).join(""));
+  }
+  const text = [...lines.values()].map((words) => words.join(" "));
+  const [intro, movement, assault, followup] = spell.text.split("\n");
+  const start = text.indexOf(movement);
+  assert.ok(start > 0 && text.slice(0, start).join(" ").endsWith(intro));
+  assert.equal(text[start + 1], assault);
+  assert.equal(text.slice(start + 2).join(" "), followup);
 });
 
 test("rebuilding each preset from JSON and an uploaded portrait produces identical pixels on both faces", async () => {
@@ -207,8 +269,8 @@ test("individual upgrades and fully equipped fronts fit inside the shared frame"
     assert.notEqual(await hash(draft, "upgrade"), empty);
     full++;
   }
-  assert.equal(count, 74);
-  assert.equal(full, 24);
+  assert.equal(count, 89);
+  assert.equal(full, 29);
 });
 
 test("filter-only mode, changed references and hidden choices stay in sync", async () => {
@@ -328,8 +390,13 @@ test("all front selections fit their measured columns and clear banners, table r
         layout: { plan, size },
       } = await render(draft, "unit");
       const tag = draft.name + " " + flags;
+      assert.ok(size >= 20, tag + " text shrank below the smallest verified loadout");
       for (const panel of plan) {
-        const { entries, bodyTop, height, banner } = panel;
+        const { entries, bodyTop, height, banner, rows } = panel;
+        if (rows.length) {
+          const tableEnd = rows.reduce((y, row) => y + row.height, 65);
+          assert.ok(height - tableEnd >= 30, tag + " table overlaps the cut corner");
+        }
         for (const [index, run] of entries.entries()) {
           assert.ok(run.items.length > 0, tag);
           for (const prior of entries.slice(0, index)) {

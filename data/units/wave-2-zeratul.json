@@ -38,13 +38,13 @@
         {
           "name": "ONE WITH THE SHADOWS",
           "type": "PASSIVE",
-          "text": "This Unit gains HIDDEN Status once it finishes resolving an action."
+          "text": "After this Unit fully resolves an Action, it gains the HIDDEN Status."
         },
         {
           "name": "PROPHETIC VISION",
           "type": "REACTION",
           "cost": "1 PE",
-          "text": "REPEATABLE. When an attack targets this Unit, set its Evade to an unmodifiable 4+ for that attack."
+          "text": "REPEATABLE. Use when this Unit is selected as the target of an attack. This Unit's Evade characteristic is treated as 4+ against this attack and cannot be modified."
         }
       ]
     },
@@ -55,13 +55,13 @@
           "name": "SENTENCED TO DEATH",
           "type": "ACTIVE",
           "cost": "1 PE",
-          "text": "Choose an Enemy Unit on the battlefield. Zeratul’s weapon gains CRITICAL HIT (2) on each Close Combat Attack against that Unit."
+          "text": "Target Enemy Unit on the battlefield. Whenever Zeratul makes a Close Combat Attack targeting the selected Unit, its weapon gains CRITICAL HIT (2)."
         },
         {
           "name": "VOID PRISON",
           "type": "ACTIVE",
           "cost": "1 PE",
-          "text": "Put a Faction Indicator Within 8\" of this Unit on the battlefield. Enemy Units suffer DEBUFF Speed (2) while Within 2\" of the indicator."
+          "text": "Set a Faction Indicator on the battlefield Within 8\" of this Unit. While Enemy Units are Within 2\" of this Faction Indicator they suffer DEBUFF Speed (2)."
         }
       ]
     },
@@ -72,7 +72,7 @@
           "name": "VOID BLINK",
           "type": "ACTIVE",
           "cost": "1 PE",
-          "text": "This Unit can use PLACE (6) if Unengaged."
+          "text": "If Unengaged, resolve the PLACE (6) effect."
         },
         {
           "name": "DEVASTATING CHARGE",
@@ -103,7 +103,7 @@
           "name": "SHADOW STRIKE",
           "type": "ACTIVE",
           "cost": "1 PE",
-          "text": "Inflict HITS 4 (1) on every Enemy Unit Engaged with this Unit."
+          "text": "All Enemy Units Engaged with this Unit suffer HITS 4 (1)."
         }
       ]
     }

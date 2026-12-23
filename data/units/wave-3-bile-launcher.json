@@ -37,17 +37,17 @@
         {
           "name": "BIOLOGICAL STRUCTURE",
           "type": "PASSIVE",
-          "text": "This Unit is immune to IMPACT. It cannot return to Reserves or gain BURROWED Status."
+          "text": "This Unit cannot gain the BURROWED Status, cannot be returned to Reserves, and is immune to the IMPACT keyword."
         },
         {
           "name": "DETECTION",
           "type": "PASSIVE",
-          "text": "While Enemy Units are Within 6\" of this Unit, they lose HIDDEN Status."
+          "text": "While Enemy Units are Within 6\" of this Unit, they lose the HIDDEN Status."
         },
         {
           "name": "SOURCE OF CREEP",
           "type": "PASSIVE",
-          "text": "A Friendly or Enemy Ground Zerg Unit Within 6\" of this Unit, counts as being ON CREEP."
+          "text": "A Friendly or Enemy Ground Zerg Unit Within 6\" of this Unit counts as being ON CREEP."
         }
       ]
     },
@@ -63,7 +63,7 @@
           "name": "BOMBARD",
           "type": "ACTIVE",
           "cost": "1 BM",
-          "text": "Set a Bile Bomb token with DISPLACEMENT Within 24\" on the battlefield. When making a Bile Bomb Ranged Attack this Round, you may ignore its Range and target an Enemy Unit Within 3\" of that token, ignoring HIDDEN Status and Line of Sight. Remove the token once the attack finishes. Immediately before removing it, put a Creep Tumor token in base-to-base contact with it."
+          "text": "Set a Bile Bomb token on the battlefield Within 24\" of this Unit. When this Unit resolves a Ranged Attack using the Bile Bomb weapon profile this Round, it may choose to ignore the weapon's standard Range characteristic. If it does, it may target an Enemy Unit that is Within 3\" of that token (Line of Sight is not required), ignoring the HIDDEN Status. After the attack is fully resolved, remove the Bile Bomb token from the battlefield. When the Bile Bomb token is about to be removed, set a Creep Tumor token in base-to-base contact with it. The Bile Bomb token has DISPLACEMENT."
         }
       ]
     },

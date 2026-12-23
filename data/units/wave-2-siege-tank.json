@@ -37,12 +37,12 @@
         {
           "name": "LARGE",
           "type": "PASSIVE",
-          "text": "The Leading Model needs a gap at least 3\" wide to move through, whatever its Size. During movement, immediately remove any Size 0 or 1 Impassible Terrain piece (except Tokens) that the Leading Model crosses or that any model of this Unit finishes moving on."
+          "text": "When this Unit's Leading Model moves, it cannot pass through physical gaps smaller than 3\" wide, regardless of its size. If the Leading Model's path of travel passes through, or any model in this Unit ends its movement on a Size 0 or Size 1 Impassible Terrain piece (excluding Tokens) during any movement action, that terrain piece is immediately removed from the game."
         },
         {
           "name": "HEAVY PLATING",
           "type": "PASSIVE",
-          "text": "Apply TOUGH (1) to this Unit’s Armour Rolls unless it has SIEGE MODE Status."
+          "text": "When this Unit resolves an Armour Roll, it gains TOUGH (1), provided it does not currently have the SIEGE MODE Status."
         }
       ]
     },
@@ -85,12 +85,12 @@
         {
           "name": "POINT BLANK",
           "type": "PASSIVE",
-          "text": "With SIEGE MODE Status, this Unit cannot target an Enemy Unit Engaged with it."
+          "text": "While this Unit has the SIEGE MODE Status, it cannot target Enemy Units it is Engaged with."
         },
         {
           "name": "AFTERSHOCK ROUNDS",
           "type": "PASSIVE",
-          "text": "In SIEGE MODE Status, use the target Unit’s Size for this Unit’s Damage, with a minimum of 1."
+          "text": "When this Unit has the SIEGE MODE Status, its Damage characteristic is treated as equal to the Size characteristic of the current target Unit (to a minimum of 1)."
         },
         {
           "name": "DEVASTATING CHARGE",
@@ -124,13 +124,13 @@
           "name": "MODE TRANSFORMATION",
           "type": "ACTIVE",
           "cost": "1 CP",
-          "text": "Give the active Unit SIEGE MODE Status or remove it. While it has this Status, its Size counts as 3."
+          "text": "The active Unit gains or loses the SIEGE MODE Status. While this Unit has the SIEGE MODE Status, its Size characteristic is treated as if it was 3."
         },
         {
           "name": "COORDINATED STRIKE",
           "type": "ACTIVE",
           "cost": "0 CP",
-          "text": "Choose a Friendly Unit on the battlefield that is not Engaged, ignoring Line of Sight. This Round, when firing the Shock Cannon, you may ignore its normal Range. Instead choose a model from the selected Unit as the acting model and target an Enemy Unit Visible to and Within 8\" of that model."
+          "text": "Target a Friendly Non-Engaged Unit on the battlefield (Line of Sight is not required). When this Unit resolves a Ranged Attack using the Shock Cannon weapon profile this Round, it may choose to ignore the weapon's standard Range characteristic. If it does, it may target an Enemy Unit that is Within 8\" of, and Visible to, a model of the selected Friendly Unit, treating that model as the acting model."
         }
       ]
     },
@@ -141,13 +141,13 @@
           "name": "SHAPED BLAST",
           "type": "REACTION",
           "cost": "0 CP",
-          "text": "Once per Game, on declaring a Ranged Attack in SIEGE MODE Status, give the weapon PINPOINT and LOCKED IN (4)."
+          "text": "Once per Game. When this Unit declares a Ranged Attack action. If this Unit has SIEGE MODE Status, its weapon gains PINPOINT and LOCKED IN (4)."
         },
         {
           "name": "SMART SHELLS",
           "type": "REACTION",
           "cost": "0 CP",
-          "text": "Once per Game, on declaring a Ranged Attack in SIEGE MODE Status, give the weapon INDIRECT FIRE and LONG RANGE (24)."
+          "text": "Once per Game. When this Unit declares a Ranged Attack action. If this Unit has SIEGE MODE Status, its weapon gains INDIRECT FIRE and LONG RANGE (24)."
         }
       ]
     }

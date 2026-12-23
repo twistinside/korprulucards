@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "sheet": {
+    "wave": 4,
+    "page": 11,
+    "faction": "PROTOSS"
+  },
+  "name": "PHASING SCARAB",
+  "faction": "PROTOSS",
+  "portrait": "phasing-scarab",
+  "stats": {
+    "shield": "1",
+    "speed": "3",
+    "armour": "6+",
+    "evade": "3+",
+    "hp": "2",
+    "size": "1"
+  },
+  "supply": [
+    {
+      "models": "1-1",
+      "supply": "0"
+    }
+  ],
+  "tags": [
+    "PSIONIC",
+    "GROUND"
+  ],
+  "role": "DAMAGE DEALER",
+  "slot": "",
+  "base": "50MM",
+  "combat": 1,
+  "unit": [
+    {
+      "phase": "Any phase",
+      "abilities": [
+        {
+          "name": "TIMED LIFE",
+          "type": "PASSIVE",
+          "text": "Remove this Unit at the End of the Round."
+        },
+        {
+          "name": "NIMBLE",
+          "type": "PASSIVE",
+          "text": "This unit is always eligible to use Evade Rolls againts Attacks or Special Abilities."
+        }
+      ]
+    },
+    {
+      "phase": "Assault",
+      "abilities": [
+        {
+          "name": "PROXIMITY DETONATION",
+          "type": "PASSIVE",
+          "text": "When an Enemy Ground Unit ends its Activation Within 2\" of this Unit. This Unit immediately performs a Close Combat Attack against that Enemy Unit. Immediately after this Close Combat Attack is resolved, remove this Unit from the battlefield."
+        },
+        {
+          "name": "EXPLOSIVE CHARGE",
+          "type": "PASSIVE",
+          "text": "Immediately after this Unit completes a successful Charge, it performs a Close Combat Attack against one of the targets of that Charge. Immediately after this Close Combat Attack is resolved, remove this Unit from the battlefield."
+        }
+      ]
+    },
+    {
+      "phase": "Combat",
+      "weapons": [
+        {
+          "name": "PHASE BLAST",
+          "range": "E",
+          "target": "Ground",
+          "roa": "6",
+          "hit": "2+",
+          "surgeType": "Armoured",
+          "surgeDice": "D3",
+          "damage": "1",
+          "keywords": [
+            "CRITICAL HIT (2)",
+            "PIERCE Armoured (2)"
+          ]
+        }
+      ]
+    }
+  ],
+  "upgrade": []
+}

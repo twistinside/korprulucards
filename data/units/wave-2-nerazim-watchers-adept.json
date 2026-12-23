@@ -48,7 +48,7 @@
         {
           "name": "NERAZIM FARSIGHT",
           "type": "PASSIVE",
-          "text": "Enemy Units lose HIDDEN Status while Within 6\" of the Shade token belonging to this Unit."
+          "text": "While Enemy Units are Within 6\" of this Unit's Shade token, they lose HIDDEN Status."
         }
       ]
     },

@@ -96,7 +96,7 @@
         {
           "name": "DEBILITATING CLAWS",
           "type": "PASSIVE",
-          "text": "After this Unit damages an Enemy Unit, give all of that Enemy Unit’s Weapons DEBUFF Hit (1)."
+          "text": "After an Enemy Unit suffers Damage from this Unit, apply DEBUFF Hit (1) to each of that Unit's Weapons."
         }
       ]
     }

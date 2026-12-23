@@ -24,6 +24,7 @@ function tokens(block, mask, order) {
   if (cost) add("cost", [{ text: cost, font: "black" }], "#3fa435");
   if (order && cost && block.text.trim()) add("text", [{ text: ":", font: "regular" }]);
   const flags = mask(block.text);
+  let end = 0;
   for (const m of block.text.matchAll(/\S+/g)) {
     const pieces = [];
     let i = m.index;
@@ -34,6 +35,8 @@ function tokens(block, mask, order) {
       i += ch.length;
     }
     add("text", pieces);
+    if (end && /[\r\n]/.test(block.text.slice(end, m.index))) words.at(-1).breakBefore = true;
+    end = i;
   }
   return words;
 }
@@ -65,9 +68,10 @@ function wrap(group, x, right, first, size, scale = 1, keepArticle = true) {
       const next = words[i + 1];
       // Keep a lone article with its noun, and leave a little breathing
       // room after a cost badge at the end of a line.
-      const article = keepArticle && word.key === "text" && /^(a|an)$/.test(word.pieces[0].text) && next;
+      const article =
+        keepArticle && word.key === "text" && /^(a|an)$/.test(word.pieces[0].text) && next && !next.breakBefore;
       const extra = article ? (next.em + 0.205) * size * scale : word.key === "cost" ? size * 0.7 : 0;
-      if (cursor + advance + w + extra > right && (i || cursor > inset)) {
+      if (word.breakBefore || (cursor + advance + w + extra > right && (i || cursor > inset))) {
         if (article && cursor + w <= right) articleMoved = true;
         cursor = inset;
         // Even at the smallest size the second line must clear the phase ribbon.
@@ -189,6 +193,11 @@ export function layoutAbilities(groups, banner, belowTable, size, back, singleCo
       if (!best || score < best.score)
         best = { score, height: total, entries: [...a.entries, ...b.entries, ...(tail?.entries || [])] };
     }
+  }
+  // Keep multiline lists wide when a narrow column would make the panel taller.
+  if (best && groups.some((group) => group.blocks[0].some((word) => word.breakBefore))) {
+    const full = stack(0, groups.length, "F");
+    if (full && full.height < best.height) return full;
   }
   return best || stack(0, groups.length, "F");
 }

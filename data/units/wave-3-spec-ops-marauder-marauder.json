@@ -42,7 +42,7 @@
           "name": "SPEC OPS ARMOUR",
           "type": "ACTIVE",
           "cost": "1 CP",
-          "text": "Gain HIDDEN Status until this Unit takes its next action."
+          "text": "This Unit gains the HIDDEN Status until it performs another action."
         }
       ]
     },
@@ -53,7 +53,7 @@
           "name": "COMMANDO STIMPACK",
           "type": "ACTIVE",
           "cost": "1 CP",
-          "text": "Apply BUFF Speed (3) to this Unit. Give its Quad K12 and every Close Combat Weapon PRECISION (2)."
+          "text": "This Unit gains BUFF Speed (3). Additionally, its Quad K12 and all Close Combat Weapons gain PRECISION (2)."
         }
       ]
     },
@@ -79,13 +79,13 @@
         {
           "name": "MAGRAIL MUNITIONS",
           "type": "PASSIVE",
-          "text": "Give the Quad K12 PIERCE Armoured (3) for this Unit’s first Attack with it this game."
+          "text": "This Unit's first Attack in the game with its Quad K12 gains PIERCE Armoured (3)."
         },
         {
           "name": "SUPPRESSION SHELLS",
           "type": "REACTION",
           "cost": "1 CP",
-          "text": "If an Enemy declares a Charge against a Friendly Unit Within 8\", apply DEBUFF Speed (3) to the charging Enemy."
+          "text": "When an Enemy declares a Charge against a Friendly Unit Within 8\", that Enemy gains DEBUFF Speed (3)."
         }
       ]
     },

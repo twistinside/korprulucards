@@ -38,7 +38,7 @@
         {
           "name": "CONSUME",
           "type": "PASSIVE",
-          "text": "When paying BM for a Special Ability, this Unit may remove one model from a Friendly Unit Within 4\" to generate 1 BM toward the cost."
+          "text": "When this Unit resolves a Special Ability that costs BM, it can remove one model from a Friendly Unit Within 4\" to generate 1 BM to spend towards that ability’s cost."
         }
       ]
     },
@@ -49,7 +49,7 @@
           "name": "GESTATE DARK SWARM",
           "type": "ACTIVE",
           "cost": "0 BM",
-          "text": "Place a Dark Swarm token with DISPLACEMENT in empty space Within 4\" and in Line of Sight."
+          "text": "Set a Dark Swarm token in an unoccupied space Within 4\" and Line of Sight of this Unit. The Dark Swarm token has DISPLACEMENT."
         }
       ]
     },
@@ -60,7 +60,7 @@
           "name": "DARK SWARM",
           "type": "REACTION",
           "cost": "1 BM",
-          "text": "REPEATABLE. When an attack targets a Friendly Unit, check whether it and this Unit are both Within 4\" of the same Friendly Dark Swarm token. If so, the target can make an Evade Roll against this attack. A Size 1 target gains a +1 Modifier to that roll."
+          "text": "REPEATABLE. Use when a Friendly Unit Within 4\" of a Friendly Dark Swarm token is selected as the target of an attack. If this Unit is Within 4'' of the same token, the Targeted Friendly Unit is eligible to make an Evade Roll against that attack. If the targeted Unit is a Size 1, it gains a +1 Modifier to this Evade Roll."
         },
         {
           "name": "DEVASTATING CHARGE",
@@ -93,7 +93,7 @@
         {
           "name": "BURROW AMBUSH",
           "type": "PASSIVE",
-          "text": "When this Unit is nominated to deploy from the Reserves, it may resolve the PLACE (18) effect from the controlling player's Entry Edge. No model may be set Within 10\" of any Enemy model. This Unit's Activation ends."
+          "text": "When this Unit is nominated to deploy from Reserves, it may resolve the PLACE (18) effect from the controlling player's Entry Edge. No model may be placed Within 10\" of any Enemy model. This Unit's Activation ends."
         }
       ]
     },
@@ -104,19 +104,19 @@
           "name": "PLAGUE",
           "type": "ACTIVE",
           "cost": "X BM",
-          "text": "Spend 1–3 BM. Place a Plague Blast Template in Line of Sight and Wholly Within 10\". For each Unit with at least one base even partly covered, roll 2 dice plus 1 die per model with a covered base. That Unit loses HIDDEN Status and suffers NON-LETHAL DAMAGE (1) for every roll meeting the threshold.",
+          "text": "You may spend 1 to 3 BM to activate this ability. Set a Plague Blast Template Wholly Within 10\" and Line of Sight of this Unit. For each Unit that has at least one model whose base is partially covered by the template, roll 2 dice, plus 1 additional die for each model in that Unit whose base is partially covered. That Unit loses its HIDDEN Status, and, depending on the BM spent, it suffers NON-LETHAL DAMAGE (1) for:",
           "orders": [
             {
               "cost": "1 BM",
-              "text": "5+ on each die."
+              "text": "each result of 5+."
             },
             {
               "cost": "2 BM",
-              "text": "4+ on each die."
+              "text": "each result of 4+."
             },
             {
               "cost": "3 BM",
-              "text": "3+ on each die."
+              "text": "each result of 3+."
             }
           ]
         }

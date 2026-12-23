@@ -39,7 +39,7 @@
           "name": "IMPROVED BARRIER",
           "type": "REACTION",
           "cost": "0 PE",
-          "text": "When an attack targets this Unit, check for Shielded Status. If Shielded, cap the attacking weapon’s Damage at 1 for that attack."
+          "text": "Use when this Unit is selected as the target of an attack. If this Unit has the Shielded Status, the Damage characteristic of the attacking weapon is treated as a maximum of 1 for this attack."
         }
       ]
     },
@@ -114,7 +114,7 @@
           "name": "SHIELD OVERCHARGE",
           "type": "REACTION",
           "cost": "1 PE",
-          "text": "Before an Armour Roll, this Unit gains TOUGH (2) for that roll if it has Shielded Status."
+          "text": "Use before this Unit makes an Armour Roll. If this Unit has the Shielded Status, It gains TOUGH (2) for this roll."
         }
       ]
     },
@@ -155,12 +155,12 @@
         {
           "name": "FURY UNYIELDING",
           "type": "PASSIVE",
-          "text": "When this Unit and its Enemy target are both Within 3\" of the same Mission Marker, the Unit’s Ranged Weapons gain CRITICAL HIT (1)."
+          "text": "While this Unit is Within 3\" of a Mission Marker, its Ranged Weapons gain CRITICAL HIT (1) when targeting an Enemy Unit that is also Within 3\" of that same Mission Marker."
         },
         {
           "name": "FOR THE ANCIENTS",
           "type": "PASSIVE",
-          "text": "For Ranged Attacks against a target farther than 8\" away, give the attacking weapons PRECISION (1)."
+          "text": "When this Unit makes a Ranged Attack, if the target Unit is more than 8\" away, the attacking weapons gain PRECISION (1)."
         }
       ]
     }

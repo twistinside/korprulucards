@@ -58,7 +58,7 @@
         {
           "name": "INFESTED DROP",
           "type": "PASSIVE",
-          "text": "Use Zagara’s base as an Entry Edge. Each Round, Friendly Units costing a combined 1 Supply may Deploy from it."
+          "text": "The base of the Zagara counts as an Entry Edge. Each Round, Friendly Units with a combined Supply cost of 1 may be Deployed via this Entry Edge."
         }
       ]
     },
@@ -97,7 +97,7 @@
         {
           "name": "DEVASTATING CHARGE",
           "type": "PASSIVE",
-          "text": "Immediately resolve IMPACT (6) 3+ after this Unit succeeds on a Charge."
+          "text": "Immediately after this Unit completes a successful Charge, resolve the IMPACT (6) 3+ effect."
         }
       ]
     },
@@ -126,23 +126,24 @@
           "name": "BROODMOTHER",
           "type": "ACTIVE",
           "cost": "1 BM",
-          "text": "Choose one effect for all Friendly Units, ignoring Line of Sight. You cannot repeat the choice from the previous Round.",
+          "text": "Apply one of the following effects to all Friendly units (Line of Sight is not required). You cannot apply the effect chosen in the previous Game Round:",
           "orders": [
             {
               "cost": "",
-              "text": "Size 1 Units add a +1 Modifier to every IMPACT Roll."
+              "text": "‣ Units of Size 1 gain a +1 Modifier to all IMPACT Rolls."
             },
             {
               "cost": "",
-              "text": "Give each Weapon of a Size 2 Unit CRITICAL HIT (1)."
+              "text": "‣ All weapons of Size 2 Units gain CRITICAL HIT (1)."
             },
             {
               "cost": "",
-              "text": "Give Units of Size 3 or greater TOUGH (1)."
+              "text": "‣ Units of Size 3 or more gain TOUGH (1)."
             }
           ]
         }
       ]
     }
-  ]
+  ],
+  "trait": "UNIQUE"
 }

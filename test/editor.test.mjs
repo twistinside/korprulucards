@@ -12,6 +12,7 @@ import {
 import { arrange, choices, choose, setFront, setMode } from "../web/loadout.mjs";
 import { readProject, faces } from "../web/model.mjs";
 import { units, render, unit } from "./support.mjs";
+import { presetOptions } from "../web/presets.mjs";
 
 test("an empty editor needs no library and supports a first entry on either side", async () => {
   const draft = readProject(newUnit(), []);
@@ -123,7 +124,7 @@ test("a broken upgrade face rejects the pair and identifies the problem side", a
   );
 });
 
-test("Wave 2 and 3 presets map to the unit pages of each English sheet", () => {
+test("Wave 2–4 presets map to the unit pages of each English sheet", () => {
   const sheets = [
     [2, "TERRAN", ["siege-tank"]],
     [2, "PROTOSS", ["immortal", "zeratul", "nerazim-watchers-adept"]],
@@ -143,6 +144,25 @@ test("Wave 2 and 3 presets map to the unit pages of each English sheet", () => {
     ],
     [3, "PROTOSS", ["tassadar", "twilight-templar-high-templar", "high-templar"]],
     [3, "ZERG", ["zagara", "defiler", "vileling-zergling", "bile-launcher"]],
+    [4, "TERRAN", ["firebat"]],
+    [
+      4,
+      "PROTOSS",
+      [
+        "alarak",
+        "taldarim-pylon",
+        "slayer-stalker",
+        "reaver-red",
+        "scarab-red",
+        "solarite-scarab-red",
+        "phasing-scarab-red",
+        "reaver",
+        "scarab",
+        "solarite-scarab",
+        "phasing-scarab",
+      ],
+    ],
+    [4, "ZERG", ["stukov", "infested-missile-turret", "infested-trooper-infested-marine", "infested-marine"]],
   ];
   for (const [wave, faction, pages] of sheets) {
     const entries = units.filter((c) => c.sheet?.wave === wave && c.faction === faction);
@@ -153,5 +173,19 @@ test("Wave 2 and 3 presets map to the unit pages of each English sheet", () => {
       assert.equal(card.sheet.faction, faction);
       assert.deepEqual(readProject(JSON.parse(JSON.stringify(card)), []), card);
     }
+  }
+});
+
+test("alternate portraits have distinct picker labels and open as independent projects", () => {
+  for (const id of ["reaver", "scarab", "solarite-scarab", "phasing-scarab"]) {
+    const base = unit(id);
+    const [original, red] = presetOptions(base);
+    assert.equal(original.label, id === "reaver" ? "Gold" : "Blue");
+    assert.equal(red.label, "Red");
+    const draft = readProject(red.card, []);
+    assert.equal(draft.portrait, id + "-red");
+    assert.deepEqual({ ...draft, portrait: base.portrait, sheet: base.sheet }, base);
+    draft.unit[0].abilities[0].text = "Edited";
+    assert.deepEqual(base, unit(id));
   }
 });

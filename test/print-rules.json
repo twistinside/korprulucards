@@ -1,0 +1,510 @@
+{
+  "2/TERRAN/1": {
+    "trait": "",
+    "unit/ASSAULT PHASE": [
+      "e203e0afc0511e9be68899fa659ea376d074ffd0524afd7a6cb4095eb036b300",
+      "aed0793709266d585ac91c722c1ad37e80eb5d654268f210291788057b590a2e",
+      "7806c3a9baadc76a768d4b44831262552b8175879c9d2ed4f5a5ea518d134849",
+      "21f3a776964178dcfa17866bd4357435f9729cf48b2a499d32fff153ca3169c2"
+    ],
+    "unit/ANY PHASE": [
+      "4e654702a10fa79e3261f0a7d6aec661a3c83a902691238b51a52049eb586a3b",
+      "5f9df59492e58b40e033a722c1ead98daa9a94b06837a286cf294e28e33c0fb8"
+    ],
+    "upgrade/ASSAULT PHASE": [
+      "13af1715526dc3142445d9e999103e922baff48224b22c6d92d798048a10a781",
+      "c7e82672ecf02ae419daee2d36b4f8dbb44373f1769af066f7a85e5346e37122"
+    ],
+    "upgrade/MOVEMENT PHASE": [
+      "db78bf059dded6592dd9353c39636f79ed5b12dfc1010366d757505a07fbe69b",
+      "04d2790daa0d4d6937cd1fb7c816969e67e22337346b516c141d0a7b2f4bebf9"
+    ]
+  },
+  "2/PROTOSS/1": {
+    "trait": "",
+    "unit/ASSAULT PHASE": [
+      "e203e0afc0511e9be68899fa659ea376d074ffd0524afd7a6cb4095eb036b300",
+      "21f3a776964178dcfa17866bd4357435f9729cf48b2a499d32fff153ca3169c2"
+    ],
+    "unit/ANY PHASE": [
+      "b9339ce4208c3bd4ccacdd67b1e9a180915950c3a909b9575139954bcb33b853"
+    ],
+    "upgrade/ASSAULT PHASE": [
+      "f9d4c211d2957298354e8600d7bcedb07b7486b45e42ce7390dc72bcc6ef9eba",
+      "445d2cb55fd4f53d4feb6fce871cd4aa0b9a1c5901eded09d13c01cb47db7781"
+    ],
+    "upgrade/ANY PHASE": [
+      "64084fd8521bc50bf7ab901ea0c84c47c5ffbe581d00dd49d8f57c6d025d81c4"
+    ]
+  },
+  "2/PROTOSS/2": {
+    "trait": "UNIQUE",
+    "unit/COMBAT PHASE": [
+      "f2b5a5ab5228699a8e8c959716ea8c9dc044bbd462f76ac087be6c01384cfdf0"
+    ],
+    "unit/ASSAULT PHASE": [
+      "4c778523c072b4202a62f6a9613e05791bb80ff0ad597056471979aa109a0696",
+      "9df4fe12d2dc8e6e996e35e3bf2b871981547ae17bcf8554128bed7e10ae77c8"
+    ],
+    "unit/MOVEMENT PHASE": [
+      "55b50f06e5aa9ef44a67df5312b495688912eed1d89c607e182f3478bc17dcce",
+      "e2718c25d802487db55502fe7d619064d9c9f32c5f5246289813b0872c25d993"
+    ],
+    "unit/ANY PHASE": [
+      "1f16859f1a453f9c6c8260ab1bb148d5d1052557ba3b1e7a3d556bbb2101a7c4",
+      "d7914a0353f712401f411623a94dea9ab3e5d5c16bfb4638bd2fdaba5c0ce023"
+    ]
+  },
+  "2/PROTOSS/3": {
+    "trait": "",
+    "unit/MOVEMENT PHASE": [
+      "e03eb66f929ba30d8a18e905029968946474f7574770989dc9fc10f4c34e9598"
+    ],
+    "unit/ANY PHASE": [
+      "d6a5e56e41ce4e05a513b827faa645df8eac9b141246ed825f96236bebf2cac1",
+      "b46a5332a8da12fa8dc72bb4ebf6c54f0f75b7c736b2ebe4bb2078b794b3aacb"
+    ]
+  },
+  "2/ZERG/1": {
+    "trait": "",
+    "upgrade/ASSAULT PHASE": [
+      "b7c4c4436a353ea31f7c7eceffbd6dcd4400697ce6062e5ffb144906db35346f"
+    ],
+    "upgrade/ANY PHASE": [
+      "990a40a6f087a3d06ca9cdd9892a2aeff17fe665e031051efe104654476cb7de"
+    ],
+    "upgrade/MOVEMENT PHASE": [
+      "68a5c4acb90f61f27df625ede13cb6f5f3231dc6301d652bdc1bb83e5d0fd379"
+    ],
+    "unit/ASSAULT PHASE": [
+      "4cb3b97f6b3b9c0fc0dc406883a868e7190f99bd1721f5ce13c47654854af634"
+    ],
+    "unit/MOVEMENT PHASE": [
+      "c99f8b9116afb77baf0a383427e30bdfa0a5e0f26eb72ed81d0e5ecb9140c811",
+      "b6ff3e8f778c7a270dc6483abf824840e4a172774680cb1c41198e236c5fe2a6"
+    ],
+    "unit/ANY PHASE": [
+      "d017eb233ff94724fe8a3fcc157f476958418e3c7b21357afe276d19940f74a2"
+    ]
+  },
+  "3/TERRAN/1": {
+    "trait": "UNIQUE",
+    "unit/ASSAULT PHASE": [
+      "09833f7904e13849fb993c49ea80f2812a56b4a580417ed3b3a6a84ac006c262",
+      "919d0fd821d20dd01089a7b21ea3035d617a6e2848b518c32196faa9d4c2cd7a"
+    ],
+    "unit/MOVEMENT PHASE": [
+      "cb48c47593cb31d76917fa985f51cb92c1965aa38ae29bc5ffc48ad089b07aae",
+      "e8d003bec50aa8543266fd87da751f0b3c94a94e48f37614ebc5371323942120"
+    ],
+    "unit/ANY PHASE": [
+      "b5f2442a8538c80a1017214d7dac4e79153e4f9172e3e558e57d1cbe2be5273e",
+      "83a02bf9d1dc1d3c528193820a20f1326c96ce7f61a66bef39f955a157520d89",
+      "5d8dfeb766b88a47ec39ed9e1f79aed293baacad8434e0dca2bc006530d7f96c"
+    ]
+  },
+  "3/TERRAN/2": {
+    "trait": "UNIQUE",
+    "unit/ASSAULT PHASE": [
+      "dc3784acf8f11c2f113483d416f817fe5e8ed704cba3c5f166bec409032114dc",
+      "9df4fe12d2dc8e6e996e35e3bf2b871981547ae17bcf8554128bed7e10ae77c8"
+    ],
+    "unit/MOVEMENT PHASE": [
+      "cb48c47593cb31d76917fa985f51cb92c1965aa38ae29bc5ffc48ad089b07aae",
+      "e8d003bec50aa8543266fd87da751f0b3c94a94e48f37614ebc5371323942120"
+    ],
+    "unit/ANY PHASE": [
+      "b5f2442a8538c80a1017214d7dac4e79153e4f9172e3e558e57d1cbe2be5273e",
+      "5d8dfeb766b88a47ec39ed9e1f79aed293baacad8434e0dca2bc006530d7f96c"
+    ]
+  },
+  "3/TERRAN/3": {
+    "trait": "",
+    "unit/ANY PHASE": [
+      "650cdeaba8606683ffe8d6f575806765936d25df60dbbf2d8723fac2a9b7265e",
+      "af7508f733d2b1b9d40fd5242d9cfbee8b0cd50342f128e189e2a1d2c42d221c",
+      "679ef678d5f9be5a830e672ea4cfb47b895fd6bdf7c9cd2ee992621e7743c8e4",
+      "75dbbf5ec7d9c0a0e7bba0d8f7e51f5fa608dfb1f4ea7865544b504dd5657ed1"
+    ]
+  },
+  "3/TERRAN/4": {
+    "trait": "",
+    "unit/ASSAULT PHASE": [
+      "1a1ef4a64184bf1b39e2aa23e7d499a141e5078b41111c768e0d322745fc7dbb"
+    ],
+    "unit/ANY PHASE": [
+      "0e408a9cd5619525e7cb1f47f1caf541602fa27eb6b60b47a892941c75a64866"
+    ]
+  },
+  "3/TERRAN/5": {
+    "trait": "",
+    "unit/ASSAULT PHASE": [
+      "5da52f9a4d8b3716b7e774fccdb7a39ce022f4e81ce4ae0f12c7eaa9f2c27155",
+      "0bdf0ed7bcd1be6c8da840bb3dfc1c574bb6377f7c37d5b8bdebc0314d8cc9c8"
+    ],
+    "unit/MOVEMENT PHASE": [
+      "0f22b27d948269b9ca495fcddd3b2d1e6f493715939c8d724359043d66c5afe4"
+    ],
+    "unit/ANY PHASE": [
+      "1ef8d7161caef4c337eb56059b83c17aed76c987b380a82822bffbcd24e95db2"
+    ]
+  },
+  "3/TERRAN/6": {
+    "trait": "",
+    "unit/MOVEMENT PHASE": [
+      "da8e795402e8f79b1e11ab8e96fa45ed803e24957d7800feaf169afc76cc59d6",
+      "1daba8be44c6b6a75e80f771d0d74420a7faf2e52f5446b5379bf640209f828e"
+    ],
+    "unit/ANY PHASE": [
+      "353ecdd81f982dd0e69d144eb7f514ae9b6a6388ba5ea251198015a4220295a3"
+    ],
+    "upgrade/ASSAULT PHASE": [
+      "abbe61b1781a04a5826d3e3dd69f0e086ba6231dcf5c1a862f8b028555d2ec24"
+    ],
+    "upgrade/ANY PHASE": [
+      "e0ede617753acd76caa5c55905d257de48e9ae934c6902d92b5bda2be9987fed"
+    ],
+    "upgrade/MOVEMENT PHASE": [
+      "4161570e9f39ce42b036d0608ee24a60437ae33fa9396b6e546cc227a0b6e793",
+      "ee268aadc3e7fc53895f47a7223f35f5f56899c39faddf2b83d6343c84fbc68d"
+    ]
+  },
+  "3/TERRAN/7": {
+    "trait": "",
+    "unit/ASSAULT PHASE": [
+      "4e6de3df8aa1be19809c6108751e7eeabc54cf514414e0de4e1f1eaff0ff17b3"
+    ],
+    "unit/ANY PHASE": [
+      "650cdeaba8606683ffe8d6f575806765936d25df60dbbf2d8723fac2a9b7265e",
+      "0e408a9cd5619525e7cb1f47f1caf541602fa27eb6b60b47a892941c75a64866"
+    ]
+  },
+  "3/PROTOSS/1": {
+    "trait": "UNIQUE",
+    "unit/ASSAULT PHASE": [
+      "037fe15e499b2d0fe98266c7e69432a7f2c79d45a53d0eb602dc9342d099864a",
+      "d9fd0468faad359f42ad27d0cf8c330477645a8f3248a3a58c443ae6eff0adf5"
+    ],
+    "unit/MOVEMENT PHASE": [
+      "3eb6acada60735153bcf3035c43efbb5225c2bf238baa7429308550e083c842c",
+      "6b1853913395d013b6f53203926314a9abb18e00bc0b3d902a783c5fa9b99469",
+      "1c363be89891c1cdfd2abfc98c578724fb605d3f1772dbf58247076a4e6d9b52"
+    ],
+    "unit/ANY PHASE": [
+      "924091d7300d21ca4556ecc3bc6669a00ec08d95365a6d0e34f6d6a1bb0edaf6"
+    ]
+  },
+  "3/PROTOSS/2": {
+    "trait": "UNIQUE",
+    "unit/MOVEMENT PHASE": [
+      "b1637608e95234d4ec7904f7f4396eb67ac948da47e7dbbb43a5d4a881f7cf22",
+      "4fbea6c79672df84b10c06c7fcd610e1c4dc474fa73b0f3b68fee8eab0d91479",
+      "843434a399ac4796ae86460d620150567390d60f4386a5bac6a200ba612b9171"
+    ],
+    "unit/ANY PHASE": [
+      "42bec6e54d67b717399138ba154c1c6766f98bd84708b5ad2f494c1e7841c963"
+    ]
+  },
+  "3/PROTOSS/3": {
+    "trait": "",
+    "unit/MOVEMENT PHASE": [
+      "4fbea6c79672df84b10c06c7fcd610e1c4dc474fa73b0f3b68fee8eab0d91479"
+    ],
+    "unit/ANY PHASE": [
+      "466367ba64cb2d74bc8a42a9b281dc67455988b04fac4908dc7c672ba52d23c5"
+    ],
+    "upgrade/MOVEMENT PHASE": [
+      "466b9ff00bd5005072c05f920436ca59e7bc3071d7d4cb6dcca3f25c190d21c4",
+      "2341bc7510ccad6a7bf6be3113baac905149daf2e35f6ddcd452cd5969bc1732"
+    ]
+  },
+  "3/ZERG/1": {
+    "trait": "UNIQUE",
+    "upgrade/MOVEMENT PHASE": [
+      "f7a310996aca0911174713b18351497709fd18f65fc21e26df6fc724cc7fd686"
+    ],
+    "unit/ASSAULT PHASE": [
+      "e203e0afc0511e9be68899fa659ea376d074ffd0524afd7a6cb4095eb036b300",
+      "48638246b22ba44ec33ff2ebbe72d2bb45bd1251accfbbf462c00d270e5ba032"
+    ],
+    "unit/MOVEMENT PHASE": [
+      "4701c67ab1c75097aa7c4af9302d661d71859173db53a982812b9d24dff3ffda"
+    ],
+    "unit/ANY PHASE": [
+      "924091d7300d21ca4556ecc3bc6669a00ec08d95365a6d0e34f6d6a1bb0edaf6",
+      "694c86afbe29d40751931893775b5cf3a4ba4e58e81413da4b022be2f012103e",
+      "c03d752d775be57cb1536e70af74a31fb64dc696defaacfab0abe7d9063d496e"
+    ]
+  },
+  "3/ZERG/2": {
+    "trait": "",
+    "upgrade/ASSAULT PHASE": [
+      "8301758a203074db518f237921a2bb8ea11da9580f78012043e38ffe1ce782d7"
+    ],
+    "upgrade/MOVEMENT PHASE": [
+      "5d15dee2025b3744008eccca26a79662c1e78e342f5e96916c5ca68652b6658a"
+    ],
+    "unit/ASSAULT PHASE": [
+      "481bdd93fa15996d9631589844f3b848088c89a6d9b1b4d28d0cddb44075e6b5",
+      "9df4fe12d2dc8e6e996e35e3bf2b871981547ae17bcf8554128bed7e10ae77c8"
+    ],
+    "unit/MOVEMENT PHASE": [
+      "e6ab5cc190f9df9e9c59a0a3929c9d786682ffc2036d153e877dd69ab2c13668"
+    ],
+    "unit/ANY PHASE": [
+      "242265f5576dcea6dde685d30d019fcbef9fa41a0270f87add0d665e868f20d7"
+    ]
+  },
+  "3/ZERG/3": {
+    "trait": "",
+    "unit/COMBAT PHASE": [
+      "d038990e4daec4b71ccf82b3b7472180a38636f89ac09a01207b702056ae3850"
+    ],
+    "unit/ASSAULT PHASE": [
+      "5e7f40b49b90945e6c699649fdabf98bb65c538864f83f03145728125b8d2ef2",
+      "b1f923d2dfac160587cd501c21f4ac465e1d4ecc5077e7fcdc7a260c3700e615"
+    ],
+    "unit/MOVEMENT PHASE": [
+      "2d827a58e3f61f5912ea73499ac2ce719273a21581f0ef4a9ad041b13a3c71d4",
+      "68a5c4acb90f61f27df625ede13cb6f5f3231dc6301d652bdc1bb83e5d0fd379"
+    ],
+    "unit/ANY PHASE": [
+      "d017eb233ff94724fe8a3fcc157f476958418e3c7b21357afe276d19940f74a2"
+    ]
+  },
+  "3/ZERG/4": {
+    "trait": "UNIQUE",
+    "unit/ASSAULT PHASE": [
+      "e203e0afc0511e9be68899fa659ea376d074ffd0524afd7a6cb4095eb036b300"
+    ],
+    "unit/MOVEMENT PHASE": [
+      "68a5c4acb90f61f27df625ede13cb6f5f3231dc6301d652bdc1bb83e5d0fd379",
+      "530c9be874ce7df8f891bf4fcd0ec13d684ac5a0d01ff3f3adb49919bc9d071f"
+    ],
+    "unit/ANY PHASE": [
+      "78e4e7088405d351a6fc8d33ee2ff3798de30c35cb5d5fa2f3d0fe603076f2db",
+      "353ecdd81f982dd0e69d144eb7f514ae9b6a6388ba5ea251198015a4220295a3",
+      "1f6141045539373ccf16d94b4b168974f6950951732632e4eab9b426222b9f7c"
+    ]
+  },
+  "4/TERRAN/1": {
+    "trait": "",
+    "unit/ASSAULT PHASE": [
+      "37b96e65e00eb40356bb4a512e4d93454b8a69bef150a1663552498751d0d846"
+    ],
+    "unit/MOVEMENT PHASE": [
+      "497fdd6ff1973f0ff39813c093a5bc3165b5518961d46098fd2e04115e8aa19a"
+    ],
+    "upgrade/COMBAT PHASE": [
+      "5303b003a132f36be9247559ce705007c3497239621f22b06bab4d79e4c9ae77"
+    ],
+    "upgrade/MOVEMENT PHASE": [
+      "d462edb0c7c265fb990c285f1c63f27aa17a9da1278e74fc153916e3c380273f"
+    ]
+  },
+  "4/PROTOSS/1": {
+    "trait": "UNIQUE",
+    "unit/ASSAULT PHASE": [
+      "4f8f5023811a452ed47cbc26d55c0c3a4d60319964b066295decf4bd02035694",
+      "6d14969e713ba47e260a4d88164120a31f5e5d0a02f4b0d5b7eca3b01872ed3d",
+      "fb6ecb00a028d2786e31506229e28afb50e5437d97c8b4a8c44ff0e68ffc4c17",
+      "e3b89d7c20b6da7d8528d50feaf1afbd4c617203fce7280bb6077ee785cbce5e"
+    ],
+    "unit/ANY PHASE": [
+      "20e456e316920eb8f721d91515594521eceecab498f1fe4722c473aebe73c450",
+      "924091d7300d21ca4556ecc3bc6669a00ec08d95365a6d0e34f6d6a1bb0edaf6",
+      "7d5ad3fea6ff1c5e4ce6a13c19ea3316bb9596b6172ad015695300e25ca1e18d"
+    ]
+  },
+  "4/PROTOSS/2": {
+    "trait": "UNIQUE",
+    "unit/ASSAULT PHASE": [
+      "2f9c7594649f9fd17390e82a569937cdc6a37c9fc3a25fae2776a8ce524f8612"
+    ],
+    "unit/ANY PHASE": [
+      "38b4e13434c67f3e0b002917f5a0a26cc2531c13d1c801b847b220ce618df11a",
+      "651afa2b0f471f667ae9f492e86926e1dd62c8752c99c0fe897406a8cd4be757",
+      "0e408a9cd5619525e7cb1f47f1caf541602fa27eb6b60b47a892941c75a64866"
+    ]
+  },
+  "4/PROTOSS/3": {
+    "trait": "",
+    "unit/MOVEMENT PHASE": [
+      "bbaa759aafdb4df1d81e34969c394bfdadf81c69aa43143ace5d4a9ddd154157"
+    ],
+    "unit/ANY PHASE": [
+      "d017eb233ff94724fe8a3fcc157f476958418e3c7b21357afe276d19940f74a2",
+      "4caabc602346ec387e1ce193380f1051c57351e8b234542fa1bf9791bd100bf4",
+      "4a005e39dc8219e1acf9f8edb74236eb52398049bf0a341d28618c07ffd99986"
+    ]
+  },
+  "4/PROTOSS/4": {
+    "trait": "",
+    "unit/MOVEMENT PHASE": [
+      "dc521ba5946ba90047b6938091d028bc9b0638481d7aac347b6366ebde59e67d",
+      "f3bae6fd11cba1eed6a111e7af7f9b67e98beaca9b646f0254f5b211b3acc427"
+    ],
+    "unit/ASSAULT PHASE": [
+      "416fdc59965fc4ef197964c5661d868e08312e7e4a667c79b893cdee3080aa91",
+      "e203e0afc0511e9be68899fa659ea376d074ffd0524afd7a6cb4095eb036b300"
+    ],
+    "unit/ANY PHASE": [
+      "4e654702a10fa79e3261f0a7d6aec661a3c83a902691238b51a52049eb586a3b",
+      "8dbfdebc9eb5290c8a0758aa903384c05d6d4cd6f2b599a1579cc2be6c90b178"
+    ],
+    "upgrade/MOVEMENT PHASE": [
+      "00a0705832a3b450d667bf9a4f8863287e39e58ef77f33eb0735392a79d14ea4",
+      "069763a2ea5fe3f5e8908aa548e2af6393a16a7adb550ad26c3f5d6336d90f86",
+      "d6fcd4f631ea414701674ccad216e99190e0cb070361d197151c676257d4735e"
+    ]
+  },
+  "4/PROTOSS/5": {
+    "trait": "",
+    "unit/ASSAULT PHASE": [
+      "34143608a04ac7b204390786ebc7259c88fffbecb342d8fc6f9480925bb0d913",
+      "96909e36d159b38eb5258b62106334e762946529889e5ae9ac2af7e55205fd05"
+    ],
+    "unit/ANY PHASE": [
+      "650cdeaba8606683ffe8d6f575806765936d25df60dbbf2d8723fac2a9b7265e",
+      "e79f1a53185b4a5b6af059dadbf01b930db1563b73a25b54b6a7abc3f1f9e8d6"
+    ]
+  },
+  "4/PROTOSS/6": {
+    "trait": "",
+    "unit/ASSAULT PHASE": [
+      "34143608a04ac7b204390786ebc7259c88fffbecb342d8fc6f9480925bb0d913",
+      "96909e36d159b38eb5258b62106334e762946529889e5ae9ac2af7e55205fd05"
+    ],
+    "unit/ANY PHASE": [
+      "650cdeaba8606683ffe8d6f575806765936d25df60dbbf2d8723fac2a9b7265e",
+      "e79f1a53185b4a5b6af059dadbf01b930db1563b73a25b54b6a7abc3f1f9e8d6"
+    ]
+  },
+  "4/PROTOSS/7": {
+    "trait": "",
+    "unit/ASSAULT PHASE": [
+      "34143608a04ac7b204390786ebc7259c88fffbecb342d8fc6f9480925bb0d913",
+      "96909e36d159b38eb5258b62106334e762946529889e5ae9ac2af7e55205fd05"
+    ],
+    "unit/ANY PHASE": [
+      "650cdeaba8606683ffe8d6f575806765936d25df60dbbf2d8723fac2a9b7265e",
+      "e79f1a53185b4a5b6af059dadbf01b930db1563b73a25b54b6a7abc3f1f9e8d6"
+    ]
+  },
+  "4/PROTOSS/8": {
+    "trait": "",
+    "unit/MOVEMENT PHASE": [
+      "dc521ba5946ba90047b6938091d028bc9b0638481d7aac347b6366ebde59e67d",
+      "f3bae6fd11cba1eed6a111e7af7f9b67e98beaca9b646f0254f5b211b3acc427"
+    ],
+    "unit/ASSAULT PHASE": [
+      "416fdc59965fc4ef197964c5661d868e08312e7e4a667c79b893cdee3080aa91",
+      "e203e0afc0511e9be68899fa659ea376d074ffd0524afd7a6cb4095eb036b300"
+    ],
+    "unit/ANY PHASE": [
+      "4e654702a10fa79e3261f0a7d6aec661a3c83a902691238b51a52049eb586a3b",
+      "8dbfdebc9eb5290c8a0758aa903384c05d6d4cd6f2b599a1579cc2be6c90b178"
+    ],
+    "upgrade/MOVEMENT PHASE": [
+      "00a0705832a3b450d667bf9a4f8863287e39e58ef77f33eb0735392a79d14ea4",
+      "069763a2ea5fe3f5e8908aa548e2af6393a16a7adb550ad26c3f5d6336d90f86",
+      "d6fcd4f631ea414701674ccad216e99190e0cb070361d197151c676257d4735e"
+    ]
+  },
+  "4/PROTOSS/9": {
+    "trait": "",
+    "unit/ASSAULT PHASE": [
+      "34143608a04ac7b204390786ebc7259c88fffbecb342d8fc6f9480925bb0d913",
+      "96909e36d159b38eb5258b62106334e762946529889e5ae9ac2af7e55205fd05"
+    ],
+    "unit/ANY PHASE": [
+      "650cdeaba8606683ffe8d6f575806765936d25df60dbbf2d8723fac2a9b7265e",
+      "e79f1a53185b4a5b6af059dadbf01b930db1563b73a25b54b6a7abc3f1f9e8d6"
+    ]
+  },
+  "4/PROTOSS/10": {
+    "trait": "",
+    "unit/ASSAULT PHASE": [
+      "34143608a04ac7b204390786ebc7259c88fffbecb342d8fc6f9480925bb0d913",
+      "96909e36d159b38eb5258b62106334e762946529889e5ae9ac2af7e55205fd05"
+    ],
+    "unit/ANY PHASE": [
+      "650cdeaba8606683ffe8d6f575806765936d25df60dbbf2d8723fac2a9b7265e",
+      "e79f1a53185b4a5b6af059dadbf01b930db1563b73a25b54b6a7abc3f1f9e8d6"
+    ]
+  },
+  "4/PROTOSS/11": {
+    "trait": "",
+    "unit/ASSAULT PHASE": [
+      "34143608a04ac7b204390786ebc7259c88fffbecb342d8fc6f9480925bb0d913",
+      "96909e36d159b38eb5258b62106334e762946529889e5ae9ac2af7e55205fd05"
+    ],
+    "unit/ANY PHASE": [
+      "650cdeaba8606683ffe8d6f575806765936d25df60dbbf2d8723fac2a9b7265e",
+      "e79f1a53185b4a5b6af059dadbf01b930db1563b73a25b54b6a7abc3f1f9e8d6"
+    ]
+  },
+  "4/ZERG/1": {
+    "trait": "UNIQUE",
+    "unit/ASSAULT PHASE": [
+      "12ff6f6fbdccf064dc19b13ee846c45458f02d4f946dd0cdc679fbc4c2e015b4",
+      "e3b89d7c20b6da7d8528d50feaf1afbd4c617203fce7280bb6077ee785cbce5e"
+    ],
+    "unit/MOVEMENT PHASE": [
+      "1439fbf3e803b8ea4278bd22e01c79199e3c465ede9e02337cfb17ddebfaf069",
+      "a1ca5eefbfc5bb49968d128ceaf9924722286bfa887da8b769ff66f6226ca483"
+    ],
+    "unit/ANY PHASE": [
+      "924091d7300d21ca4556ecc3bc6669a00ec08d95365a6d0e34f6d6a1bb0edaf6"
+    ],
+    "upgrade/ASSAULT PHASE": [
+      "32f0478e20d72344b2d3a6ace1e54c9cc321337349ed99539c532b84bce8e22a"
+    ],
+    "upgrade/ANY PHASE": [
+      "feece993e8d3752be75d36edb8b4dbe53632a3812a0ea46b44a117bc2805876d"
+    ]
+  },
+  "4/ZERG/2": {
+    "trait": "UNIQUE",
+    "unit/ASSAULT PHASE": [
+      "f1422907b6d15991e2f167505505e626c384051717e86a30280d6234e1db3f80"
+    ],
+    "unit/ANY PHASE": [
+      "5352e6cddde63fe1460621bd93be5dee508fb812dbe77d43d0573e5c0f3d7d0d",
+      "af63812788d2770cd40cc8e3a73a6dbed79cf4d48e174faf6b18155ffaa6cfea",
+      "9af95d4fe46dc60dac5aba0e486f833e047d584d75ed185e44aabfc4e6b65501",
+      "0e408a9cd5619525e7cb1f47f1caf541602fa27eb6b60b47a892941c75a64866"
+    ]
+  },
+  "4/ZERG/3": {
+    "trait": "",
+    "unit/MOVEMENT PHASE": [
+      "68a5c4acb90f61f27df625ede13cb6f5f3231dc6301d652bdc1bb83e5d0fd379",
+      "1439fbf3e803b8ea4278bd22e01c79199e3c465ede9e02337cfb17ddebfaf069"
+    ],
+    "unit/ASSAULT PHASE": [
+      "6dada2eefe1fbb77485d8793697b75c2c943bd9d91b2f143dafad3dbc9f5d23a",
+      "4cb3b97f6b3b9c0fc0dc406883a868e7190f99bd1721f5ce13c47654854af634"
+    ],
+    "unit/ANY PHASE": [
+      "3ce63e60f1bfa0fce0fa9674777ad504cc92d5e0fc0ba9084cded54426ef2aa0",
+      "38659fcebaf476addd3b59e44bacf8d7948c3482f3adf2b824a2dc54ad18aefd"
+    ]
+  },
+  "4/ZERG/4": {
+    "trait": "",
+    "unit/ASSAULT PHASE": [
+      "4cb3b97f6b3b9c0fc0dc406883a868e7190f99bd1721f5ce13c47654854af634"
+    ],
+    "unit/ANY PHASE": [
+      "3ce63e60f1bfa0fce0fa9674777ad504cc92d5e0fc0ba9084cded54426ef2aa0",
+      "5c198368c10f805eec9a6bbc657a3772cbff71c4cd909f33e02ea44dbe862f97"
+    ],
+    "upgrade/ASSAULT PHASE": [
+      "6dada2eefe1fbb77485d8793697b75c2c943bd9d91b2f143dafad3dbc9f5d23a"
+    ],
+    "upgrade/MOVEMENT PHASE": [
+      "68a5c4acb90f61f27df625ede13cb6f5f3231dc6301d652bdc1bb83e5d0fd379"
+    ]
+  }
+}

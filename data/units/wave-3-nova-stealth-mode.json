@@ -37,17 +37,17 @@
         {
           "name": "BATTLE PREPARATION",
           "type": "PASSIVE",
-          "text": "During Army Building, choose at most one mode of Nova for your army. Nova Assault Mode and Nova Stealth Mode are mutually exclusive."
+          "text": "During Army Building, your army cannot include both the Nova Assault Mode Unit and the Nova Stealth Mode Unit."
         },
         {
           "name": "TACTICAL STEALTH SUIT",
           "type": "PASSIVE",
-          "text": "This Unit gains HIDDEN Status once it finishes resolving an action."
+          "text": "After this Unit fully resolves an Action, it gains the HIDDEN Status."
         },
         {
           "name": "GHOST VISOR",
           "type": "PASSIVE",
-          "text": "Enemy Units lose HIDDEN Status while Within 6\" of this Unit."
+          "text": "While Enemy Units are Within 6\" of this Unit, they lose the HIDDEN Status."
         }
       ]
     },
@@ -58,13 +58,13 @@
           "name": "SUPER STIMPACK",
           "type": "ACTIVE",
           "cost": "1 CP",
-          "text": "Apply BUFF Speed (2) to this Unit and PRECISION (2) to each of its Weapons."
+          "text": "This Unit gains BUFF Speed (2). Additionally, all its Weapons gain PRECISION (2)."
         },
         {
           "name": "HOLO DECOY",
           "type": "ACTIVE",
           "cost": "1 CP",
-          "text": "Use SUMMON (Holo Decoy). The summoned Holo Decoy may then take a Move action immediately."
+          "text": "Resolve the SUMMON (Holo Decoy) effect. Then, Holo Decoy may immediately perform a Move action."
         }
       ]
     },
@@ -90,13 +90,13 @@
         {
           "name": "OPERATIONAL EFFICIENCY",
           "type": "PASSIVE",
-          "text": "When this Unit finishes a Ranged Attack with the C-20A Canister Rifle, check the Enemy target. If Destroyed or its Current Supply Value decreased, the active player may ready one of their Exhausted non-Unique Tactical Cards."
+          "text": "After this Unit fully resolves a Ranged Attack with its C-20A Canister Rifle, if the target Enemy Unit was Destroyed or its Current Supply Value was reduced, the active player may return one of their Exhausted non-Unique Tactical Cards to its Ready state."
         },
         {
           "name": "HEAD SHOT",
           "type": "REACTION",
           "cost": "1 CP",
-          "text": "Once per Game, for a Ranged Attack with the C-20A Canister Rifle while Unengaged and Stationary, set its Damage to 3 and give it CONCENTRATED FIRE (1)."
+          "text": "Once Per Game. While this Unit is Unengaged and has the Stationary Status, when it makes a Ranged Attack with its C-20A Canister Rifle, treat that weapon's Damage characteristic as 3, and it gains CONCENTRATED FIRE (1)."
         }
       ]
     },

@@ -40,22 +40,25 @@ The draft strip keeps each name on one line. Hover over a draft to see its full 
 
 ## Unit presets
 
-The 45 presets include 26 original units, 5 from Wave 2 and 14 from Wave 3. Nova’s Stealth and Assault modes have separate presets. Both modes, summoned units and units with no upgrades still have two printable faces.
+The 61 presets include 26 original units, 5 from Wave 2, 14 from Wave 3 and 16 from Wave 4. Nova’s Stealth and Assault modes have separate presets. Both modes, summoned units and units with no upgrades still have two printable faces.
 
-The new presets use the miniature photographs and profile data from [Archon Studio’s English print-and-play sheets](https://starcraft-tmg.com/downloads). Ability descriptions use the original library’s wording where the same rule already exists and otherwise summarize the effects. The link under **Details** opens the unit’s page for the official wording. The site bundles its portraits and unit data, so rendering and export never need to fetch a PDF.
+The presets use the miniature photographs, profiles and rules text from [Archon Studio’s English print-and-play sheets](https://starcraft-tmg.com/downloads). For Waves 2–4 the link under **Details** opens the unit’s page in its source sheet. The site bundles its portraits and unit data, so rendering and export never need to fetch a PDF.
 
 | Release | Terran | Protoss | Zerg |
 | --- | --- | --- | --- |
 | Wave 2 | [Terran](https://starcraft-tmg.com/files/downloads/StarCraft-Terran-P2P-W2-Card-Sheets-A4_EN.pdf) | [Protoss](https://starcraft-tmg.com/files/downloads/StarCraft-Protoss-P2P-W2-Card-Sheets-A4_EN.pdf) | [Zerg](https://starcraft-tmg.com/files/downloads/StarCraft-Zerg-P2P-W2-Card-Sheets-A4_EN.pdf) |
 | Wave 3 | [Terran](https://starcraft-tmg.com/files/downloads/StarCraft-Terran-P2P-W3-Card-Sheets-A4_EN.pdf) | [Protoss](https://starcraft-tmg.com/files/downloads/StarCraft-Protoss-P2P-W3-Card-Sheets-A4_EN.pdf) | [Zerg](https://starcraft-tmg.com/files/downloads/StarCraft-Zerg-P2P-W3-Card-Sheets-A4_EN.pdf) |
+| Wave 4 | [Terran](https://starcraft-tmg.com/files/downloads/StarCraft-Terran-P2P-W4-Card-Sheets-A4_EN.pdf) | [Protoss](https://starcraft-tmg.com/files/downloads/StarCraft-Protoss-P2P-W4-Card-Sheets-A4_EN.pdf) | [Zerg](https://starcraft-tmg.com/files/downloads/StarCraft-Zerg-P2P-W4-Card-Sheets-A4_EN.pdf) |
+
+Wave 4 covers Firebat, Alarak, Tal’Darim Pylon, Slayer, Reaver, Scarab, Solarite Scarab, Phasing Scarab, Stukov, Infested Missile Turret, Infested Trooper and Infested Marine. The Reaver and each Scarab have two printed color schemes. [Portrait variants](data/portrait-variants.json) give each one a separate picker entry, portrait and PDF page. Both colors share a unit profile and open as independent, editable drafts. The color label stays off the printed card.
 
 ## Choosing upgrades
 
-Open **Loadout** in the inspector on either face. The 24 units with upgrades have 74 choices between them.
+Open **Loadout** in the inspector on either face. Across the 29 presets with upgrades there are 89 choices, counting the Reaver in both colors.
 
 - Check an upgrade to switch to **Selected**. By default the upgrade face shows only checked entries. Empty phases disappear. **Clear** removes the selections.
 - Check **Move selected upgrades to front** to print the entire loadout on the **Unit** face. Selected abilities follow the base abilities in their phases, including costs and orders. Shaded rows mark the upgrades. Selected weapons join or replace the appropriate profiles. The back retains the portrait and classification. Turning this option off restores the previous weapon setting and puts the selected upgrades back on the upgrade face.
-- **Apply selected weapons to unit face** starts on. A replacement takes the base weapon's place in the same phase. A weapon without a replacement target gets its own row. Selecting Haywire Missiles on a Goliath deselects Scatter Missiles because both replace Hellfire Missiles.
+- **Apply selected weapons to unit face** starts on. A replacement first looks for a match in its own phase. If the only match is in another phase, the base weapon is removed and the new profile appears in the upgrade’s phase. For example, Wild Mutation on an Infested Marine removes the rifle from Assault and adds a Combat weapon alongside Strike. A weapon without a replacement target gets its own row. Selecting Haywire Missiles on a Goliath deselects Scatter Missiles because both replace Hellfire Missiles.
 - **SPECIALIST** applies to one model. The squad keeps its base weapon row alongside each selected specialist weapon. Marines can show the C-14 Rifle, AGG-12 and Rocket Launcher together. The upgrade face keeps the printed replacement note.
 - Turn off **Apply selected weapons to unit face** to keep the original weapons on the unit face and filter only the upgrade face. The editor leaves conditional effects, stat bonuses, points and army legality to the player.
 - Switch to **All** to see the entire card again. Switch back to **Selected** to restore your choices. Moved entries can be edited on the unit face under **Abilities** and **Weapons**. The upgrade face still lets you edit the complete list. **Save unit JSON** preserves the editable unit and all choices.
@@ -92,11 +95,11 @@ Drag one unit JSON file into the editor, choose **Project → Import unit JSON**
 - **Stats** accept numbers and strings such as `"4/7"` and `"5+"`. Missing stats display a dash. Protoss includes Shield. The optional `combat` indicator runs from 1 (close) to 5 (ranged), or null. The base is a printed label such as `"32MM"`, `"40×100MM"` or `"FLIGHT STAND"`.
 - **Sheet** is optional source metadata. For example, `"sheet": {"wave": 3, "page": 6, "faction": "TERRAN"}` identifies the sixth page in the Terran Wave 3 PDF. The link stays with the original sheet even if you edit the draft’s faction. Presets without a sheet are grouped with Wave 1. Source metadata does not affect the printed card.
 - **Pictures** use a filename stem in `portrait`, resolved under [src/portraits](src/portraits/). Supported extensions are .jpg, .jpeg, .png and .webp. An embedded `image` data URL takes precedence. The JSON dialog hides this large string while preserving it on apply. Crop is [horizontal percent, vertical percent, zoom]. Absent artwork uses initials.
-- **Rules** are plain text. [emphasis.mjs](web/emphasis.mjs) recognizes references to unit, weapon, ability and keyword names on either face, plus gameplay terms, distances, rolls and modifiers. Renaming a weapon changes the bolding of references on both faces. The actual wording stays as you typed it. There is no markup or emphasis field.
+- **Rules** are plain text. Use line breaks to separate list items or paragraphs. [emphasis.mjs](web/emphasis.mjs) recognizes references to unit, weapon, ability and keyword names on either face, plus gameplay terms, distances, rolls and modifiers. Renaming a weapon changes the bolding of references on both faces. The actual wording stays as you typed it. There is no markup or emphasis field.
 
 ## Rendering and fidelity
 
-The library covers 15 Terran, 17 Zerg and 13 Protoss units. All 45 JSON records use the same [schema](unit.schema.json) and [renderer](web/render.mjs). The source PDFs are unnecessary for development, testing and hosting.
+The library covers 16 Terran, 21 Zerg and 20 Protoss unit profiles. All 57 JSON records use the same [schema](unit.schema.json) and [renderer](web/render.mjs). The source PDFs are unnecessary for development, testing and hosting.
 
 - [Loadout](web/loadout.mjs) computes the printable faces from the complete draft. Filtering, replacement and front placement leave the original choices intact.
 - [Frame](web/frame.mjs) draws the portrait window, name, stats, supply tiers, tags and classification directly from the draft. Each faction shares a palette and [vector symbol](data/factions.json). A portrait ID resolves only the artwork. The renderer has no lookup table of unit layouts.
@@ -110,7 +113,11 @@ Run `npm test` to exercise the browser renderer with an offline Canvas implement
 
 The tests include a repeatable sample of 80 generated drafts with blank, oversized and unusual values. Run `FUZZ_CASES=1000 node --test test/fuzz.test.mjs` for a longer run. It checks both faces, field validation, layout bounds and whether rendering leaves the draft unchanged.
 
-The [reference images](test/pdf.mjs) are assembled independently and verified against [RGB hashes of the 52 Wave 1 PDF crops](test/print-hashes.json) at 1914 × 1264 pixels. Print layers live under [test/print](test/print/) and stay out of the static build. A separate test replaces each preset’s portrait ID with an embedded image and verifies that both faces remain pixel-identical to the preset. The editor tests rebuild all 45 sets of phase panels from empty drafts and verify the page mapping for the 19 later units. The generated cards can differ from the PDF in typography, frame details, spacing and line wrapping.
+The [reference images](test/pdf.mjs) are assembled independently and verified against [RGB hashes of the 52 Wave 1 PDF crops](test/print-hashes.json) at 1914 × 1264 pixels. Print layers live under [test/print](test/print/) and stay out of the static build. A separate test replaces each preset’s portrait ID with an embedded image and verifies that both faces remain pixel-identical to the preset. The editor tests rebuild all 61 sets of phase panels from empty drafts and verify the page mapping for the 35 later presets. The generated cards can differ from the PDF in typography, frame details, spacing and line wrapping.
+
+For Waves 2–4, the [render tests](test/render.test.mjs) check all 189 printed ability entries across both faces against [text hashes](test/print-rules.json) extracted from the nine English PDFs. Each check covers the name, badge, cost, description and any orders in the correct phase. Whitespace and spacing before the ability name’s colon are normalized. These waves have text references only.
+
+To audit the references, put the nine PDFs listed above in one directory with their original filenames. With Poppler’s `pdftotext` installed, run `node scripts/print-rules.mjs /path/to/sheets --text` to read the extracted rules or `node scripts/print-rules.mjs /path/to/sheets | diff -u test/print-rules.json -` to compare hashes. The [extractor](scripts/print-rules.mjs) reads only the PDFs. Regular tests run offline without Poppler.
 
 The [component comparison](output/ability-comparison/components.html) shows the original crop, the shared renderer’s output and an RGB difference image. The [tests](test/components.test.mjs) use new drafts without preset IDs to check 117 stat, supply, tag, trait, faction, subfaction and emblem examples. For each field and value, the most frequent identical source crop wins. Tied stats favor the most common column position for that faction. Remaining ties follow PDF sheet order. Only the tests and report read these reference crops.
 

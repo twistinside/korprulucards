@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "sheet": {
+    "wave": 4,
+    "page": 2,
+    "faction": "PROTOSS"
+  },
+  "name": "TAL'DARIM PYLON",
+  "faction": "PROTOSS",
+  "portrait": "taldarim-pylon",
+  "trait": "UNIQUE",
+  "subfaction": "TAL'DARIM",
+  "stats": {
+    "shield": "2",
+    "speed": "-",
+    "armour": "5+",
+    "evade": "-",
+    "hp": "6",
+    "size": "3"
+  },
+  "supply": [
+    {
+      "models": "1-1",
+      "supply": "0"
+    }
+  ],
+  "tags": [
+    "ARMOURED",
+    "GROUND"
+  ],
+  "role": "TACTICIAN",
+  "slot": "",
+  "base": "80MM",
+  "combat": 3,
+  "unit": [
+    {
+      "phase": "Any phase",
+      "abilities": [
+        {
+          "name": "BLOODSHARD MONUMENT",
+          "type": "PASSIVE",
+          "text": "When the Current Supply Value of a Unit Within 8\" is reduced. Return one non-Unique Exhausted Tactical Card to the Ready state."
+        },
+        {
+          "name": "WARP CONDUIT",
+          "type": "PASSIVE",
+          "text": "Once per Round, the controlling player may deploy a Ground Unit from Reserves using this Pylon base as the Entry Edge. This Unit's Activation ends."
+        },
+        {
+          "name": "STRUCTURE",
+          "type": "PASSIVE",
+          "text": "This Unit cannot be Activated in any Phase and cannot perform actions. Additionally, its Current Supply Value is treated as 0, and it can never Control or Contest Mission Markers, ignoring the standard Zero Supply Exception. This Unit cannot be a target of an ability, unless stated otherwise."
+        }
+      ]
+    },
+    {
+      "phase": "Assault",
+      "weapons": [
+        {
+          "name": "OVERCHARGED PYLON",
+          "range": "8",
+          "target": "All",
+          "roa": "3",
+          "hit": "3+",
+          "surgeType": "-",
+          "surgeDice": "-",
+          "damage": "1",
+          "keywords": [
+            "PIERCE Armoured (2)",
+            "PINPOINT"
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "name": "OVERWATCH",
+          "type": "REACTION",
+          "cost": "1 PE",
+          "text": "When an Enemy Unit ends its Activation Within 8\". This Unit immediately performs a Ranged Attack against that Enemy Unit."
+        }
+      ]
+    }
+  ],
+  "upgrade": []
+}

@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "sheet": {
+    "wave": 4,
+    "page": 3,
+    "faction": "PROTOSS"
+  },
+  "name": "SLAYER (STALKER)",
+  "faction": "PROTOSS",
+  "portrait": "slayer-stalker",
+  "subfaction": "TAL'DARIM",
+  "stats": {
+    "shield": "3",
+    "speed": "4/8",
+    "armour": "4+",
+    "evade": "6+",
+    "hp": "6",
+    "size": "3"
+  },
+  "supply": [
+    {
+      "models": "1-1",
+      "supply": "1"
+    },
+    {
+      "models": "2-2",
+      "supply": "2"
+    }
+  ],
+  "tags": [
+    "ARMOURED",
+    "MECHANICAL",
+    "GROUND"
+  ],
+  "role": "DAMAGE DEALER",
+  "slot": "ELITE",
+  "base": "80MM",
+  "combat": 5,
+  "unit": [
+    {
+      "phase": "Any phase",
+      "abilities": [
+        {
+          "name": "SQUADRON",
+          "type": "PASSIVE",
+          "text": "This Unit’s Horizontal Coherency is 4\"."
+        },
+        {
+          "name": "SEEK BLOODSHED",
+          "type": "REACTION",
+          "cost": "1 PE",
+          "text": "When the Current Supply Value of another Friendly Unit Within 12\" of this Unit is reduced, this Unit, if Unengaged, may perform a Move action Directly Towards that Friendly Unit."
+        },
+        {
+          "name": "BLOODSHARD BLINK",
+          "type": "PASSIVE",
+          "text": "Immediately before this Unit resolves any PLACE effect, you may target one Enemy Unit. This Unit's weapons gain BUFF ROA (1) against the targeted Unit, but this Unit must perform PLACE Directly Towards the chosen Unit."
+        }
+      ]
+    },
+    {
+      "phase": "Movement",
+      "abilities": [
+        {
+          "name": "BLINK",
+          "type": "ACTIVE",
+          "cost": "1 PE",
+          "text": "Resolve the PLACE (6) effect. Models set by this effect cannot be set up Within the Engagement Range of any Enemy Unit."
+        }
+      ]
+    },
+    {
+      "phase": "Assault",
+      "weapons": [
+        {
+          "name": "PARTICLE DISRUPTORS",
+          "range": "12",
+          "target": "All",
+          "roa": "4",
+          "hit": "3+",
+          "surgeType": "Armoured",
+          "surgeDice": "D3",
+          "damage": "2",
+          "keywords": []
+        }
+      ]
+    },
+    {
+      "phase": "Combat",
+      "weapons": [
+        {
+          "name": "STOMP",
+          "range": "E",
+          "target": "Ground",
+          "roa": "2",
+          "hit": "5+",
+          "surgeType": "-",
+          "surgeDice": "-",
+          "damage": "1",
+          "keywords": []
+        }
+      ]
+    }
+  ],
+  "upgrade": []
+}

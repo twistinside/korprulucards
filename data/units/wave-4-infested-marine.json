@@ -1,0 +1,170 @@
+{
+  "version": 1,
+  "sheet": {
+    "wave": 4,
+    "page": 4,
+    "faction": "ZERG"
+  },
+  "name": "INFESTED MARINE",
+  "faction": "ZERG",
+  "portrait": "infested-marine",
+  "stats": {
+    "speed": "3/6",
+    "armour": "4+",
+    "evade": "6+",
+    "hp": "2",
+    "size": "2"
+  },
+  "supply": [
+    {
+      "models": "1-3",
+      "supply": "1"
+    },
+    {
+      "models": "4-6",
+      "supply": "2"
+    }
+  ],
+  "tags": [
+    "BIOLOGICAL",
+    "INFESTED",
+    "LIGHT",
+    "GROUND"
+  ],
+  "role": "DAMAGE DEALER",
+  "slot": "CORE",
+  "base": "40MM",
+  "combat": 4,
+  "unit": [
+    {
+      "phase": "Any phase",
+      "abilities": [
+        {
+          "name": "LIVE FOR THE SWARM!",
+          "type": "PASSIVE",
+          "text": "When this Unit attacks an Enemy Unit with the INFESTATION Status or a Unit Within 6\" of any Source of Creep or Creep Tumor, its Infested C-14 Rifle and all Close Combat Attacks gain PRECISION (2)."
+        },
+        {
+          "name": "DETONATION",
+          "type": "REACTION",
+          "cost": "1 BM",
+          "text": "Immediately before any models in this Unit are Destroyed, Enemy Units Within 2\" suffer HITS 1 (1) for each model in this Unit that will be Destroyed."
+        }
+      ]
+    },
+    {
+      "phase": "Assault",
+      "weapons": [
+        {
+          "name": "Infested C-14 Rifle",
+          "range": "12",
+          "target": "All",
+          "roa": "2",
+          "hit": "4+",
+          "surgeType": "Light",
+          "surgeDice": "D3",
+          "damage": "1",
+          "keywords": [
+            "BURST FIRE 6\" (2)"
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "name": "DEVASTATING CHARGE",
+          "type": "PASSIVE",
+          "text": "Immediately after this Unit completes a successful Charge, resolve the IMPACT (2) 4+ effect."
+        }
+      ]
+    },
+    {
+      "phase": "Combat",
+      "weapons": [
+        {
+          "name": "STRIKE",
+          "range": "E",
+          "target": "Ground",
+          "roa": "1",
+          "hit": "4+",
+          "surgeType": "-",
+          "surgeDice": "-",
+          "damage": "1",
+          "keywords": []
+        }
+      ]
+    }
+  ],
+  "upgrade": [
+    {
+      "phase": "Movement",
+      "abilities": [
+        {
+          "name": "BURROW AMBUSH",
+          "type": "PASSIVE",
+          "text": "When this Unit is nominated to deploy from the Reserves, it may resolve the PLACE (18) effect from the controlling player's Entry Edge. No model may be set Within 10\" of any Enemy model. This Unit's Activation ends."
+        }
+      ]
+    },
+    {
+      "phase": "Assault",
+      "weapons": [
+        {
+          "name": "INFESTED MISSILE LAUNCHER - ACID BLAST",
+          "range": "6",
+          "target": "All",
+          "roa": "3",
+          "hit": "3+",
+          "surgeType": "-",
+          "surgeDice": "-",
+          "damage": "1",
+          "keywords": [
+            "CRITICAL HIT (1)",
+            "LONG RANGE (12\")",
+            "PIERCE Armoured (2)",
+            "SPECIALIST"
+          ],
+          "replaces": "INFESTED C-14 RIFLE"
+        },
+        {
+          "name": "INFESTED MISSILE LAUNCHER - SCOURGESHOT",
+          "range": "12",
+          "target": "All",
+          "roa": "3",
+          "hit": "3+",
+          "surgeType": "-",
+          "surgeDice": "-",
+          "damage": "1",
+          "keywords": [
+            "BURST FIRE 6\" (2)",
+            "SPECIALIST"
+          ],
+          "replaces": "INFESTED C-14 RIFLE"
+        }
+      ],
+      "abilities": [
+        {
+          "name": "PLAGUED MUNITIONS",
+          "type": "PASSIVE",
+          "text": "Immediately after an attack with the Infested C-14 Rifle, if the attacked Unit suffered Damage, it also suffers NON-LETHAL Damage (1)."
+        }
+      ]
+    },
+    {
+      "phase": "Combat",
+      "weapons": [
+        {
+          "name": "WILD MUTATION",
+          "range": "E",
+          "target": "Ground",
+          "roa": "2",
+          "hit": "3+",
+          "surgeType": "Armoured",
+          "surgeDice": "D3+1",
+          "damage": "1",
+          "keywords": [],
+          "replaces": "INFESTED C-14 RIFLE"
+        }
+      ]
+    }
+  ]
+}

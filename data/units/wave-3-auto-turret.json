@@ -37,7 +37,7 @@
         {
           "name": "TIMED LIFE",
           "type": "PASSIVE",
-          "text": "At the End of the Round, remove this Unit."
+          "text": "Remove this Unit at the End of the Round."
         },
         {
           "name": "STRUCTURE",
@@ -68,7 +68,7 @@
           "name": "OVERWATCH",
           "type": "REACTION",
           "cost": "0 CP",
-          "text": "Immediately make a Ranged Attack against an Enemy Unit when it finishes its Activation Within 8\" of this Unit."
+          "text": "Use when an Enemy Unit ends its Activation Within 8\" of this Unit. This Unit immediately performs a Ranged Attack against that Enemy Unit."
         }
       ]
     }

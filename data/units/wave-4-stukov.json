@@ -1,0 +1,131 @@
+{
+  "version": 1,
+  "sheet": {
+    "wave": 4,
+    "page": 1,
+    "faction": "ZERG"
+  },
+  "name": "STUKOV",
+  "faction": "ZERG",
+  "portrait": "stukov",
+  "trait": "UNIQUE",
+  "stats": {
+    "speed": "7",
+    "armour": "4+",
+    "evade": "6+",
+    "hp": "10",
+    "size": "2"
+  },
+  "supply": [
+    {
+      "models": "1-1",
+      "supply": "1"
+    }
+  ],
+  "tags": [
+    "BIOLOGICAL",
+    "INFESTED",
+    "GROUND"
+  ],
+  "role": "TACTICIAN",
+  "slot": "HERO",
+  "base": "40MM",
+  "combat": 2,
+  "unit": [
+    {
+      "phase": "Any phase",
+      "abilities": [
+        {
+          "name": "COMMANDER",
+          "type": "PASSIVE",
+          "text": "Treat this Unit’s Supply characteristic as increased by 1 for Controlling and Contesting Mission Markers, completing objectives, and resolving Disengage checks."
+        }
+      ]
+    },
+    {
+      "phase": "Movement",
+      "abilities": [
+        {
+          "name": "SPREAD INFESTATION",
+          "type": "ACTIVE",
+          "cost": "1 BM",
+          "text": "Target an Enemy Unit Within 8\". The targeted Unit gains the INFESTATION Status. For the purposes of resolving Special Abilities, this effect is treated as a DEBUFF."
+        },
+        {
+          "name": "ADMIRAL OF THE INFESTED",
+          "type": "ACTIVE",
+          "cost": "1 BM",
+          "text": "Target an Enemy Unit Within 8\" that has the INFESTATION Status. That Unit counts as Activated in this Phase (set an Activation Marker next to it) and remove the INFESTATION Status from that Unit. You may target any Non-Unique Friendly Unit with the Infested Combat Tag that is Within 8\" of the previously targeted Enemy Unit. Remove the Activation Marker from that targeted Friendly Unit."
+        }
+      ]
+    },
+    {
+      "phase": "Assault",
+      "weapons": [
+        {
+          "name": "CORROSIVE BLAST",
+          "range": "8",
+          "target": "Ground",
+          "roa": "3",
+          "hit": "3+",
+          "surgeType": "Light, Armoured",
+          "surgeDice": "D3",
+          "damage": "1",
+          "keywords": []
+        }
+      ],
+      "abilities": [
+        {
+          "name": "CORRODE ARMOR",
+          "type": "REACTION",
+          "cost": "1 BM",
+          "text": "Immediately after this Unit resolves a Ranged Attack against an Enemy Unit, the target Unit gains the DEBUFF Armour (1)."
+        },
+        {
+          "name": "DEVASTATING CHARGE",
+          "type": "PASSIVE",
+          "text": "Immediately after this Unit completes a successful Charge, resolve the IMPACT (6) 4+ effect."
+        }
+      ]
+    },
+    {
+      "phase": "Combat",
+      "weapons": [
+        {
+          "name": "INFESTED ARM",
+          "range": "E",
+          "target": "Ground",
+          "roa": "3",
+          "hit": "3+",
+          "surgeType": "Armoured",
+          "surgeDice": "D3",
+          "damage": "2",
+          "keywords": []
+        }
+      ]
+    }
+  ],
+  "upgrade": [
+    {
+      "phase": "Any phase",
+      "abilities": [
+        {
+          "name": "PLAGUE WARDEN",
+          "type": "PASSIVE",
+          "text": "Treat the Supply characteristic of any Enemy Unit that has the INFESTATION Status and is Within 6\" as reduced by 1 (to a minimum of 0) for Controlling and Contesting Mission Markers, and completing objectives."
+        }
+      ]
+    },
+    {
+      "phase": "Assault",
+      "abilities": [
+        {
+          "name": "BIO-KILL SWITCH",
+          "type": "ACTIVE",
+          "cost": "0 BM",
+          "text": "Each Enemy Unit with the INFESTATION Status on the Battlefield suffers Damage (2). Immediately after this Special Ability is resolved, Remove the INFESTATION Status from Units that suffered Damage."
+        }
+      ]
+    }
+  ]
+}

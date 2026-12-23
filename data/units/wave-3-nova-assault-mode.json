@@ -37,12 +37,12 @@
         {
           "name": "BATTLE PREPARATION",
           "type": "PASSIVE",
-          "text": "During Army Building, choose at most one mode of Nova for your army. Nova Assault Mode and Nova Stealth Mode are mutually exclusive."
+          "text": "During Army Building, your army cannot include both the Nova Assault Mode Unit and the Nova Stealth Mode Unit."
         },
         {
           "name": "GHOST VISOR",
           "type": "PASSIVE",
-          "text": "Enemy Units lose HIDDEN Status while Within 6\" of this Unit."
+          "text": "While Enemy Units are Within 6\" of this Unit, they lose the HIDDEN Status."
         }
       ]
     },
@@ -53,13 +53,13 @@
           "name": "SUPER STIMPACK",
           "type": "ACTIVE",
           "cost": "1 CP",
-          "text": "Apply BUFF Speed (2) to this Unit and PRECISION (2) to each of its Weapons."
+          "text": "This Unit gains BUFF Speed (2). Additionally, all its Weapons gain PRECISION (2)."
         },
         {
           "name": "HOLO DECOY",
           "type": "ACTIVE",
           "cost": "1 CP",
-          "text": "Use SUMMON (Holo Decoy). The summoned Holo Decoy may then take a Move action immediately."
+          "text": "Resolve the SUMMON (Holo Decoy) effect. Then, Holo Decoy may immediately perform a Move action."
         }
       ]
     },
@@ -86,7 +86,7 @@
           "name": "PHASE REACTOR SUIT",
           "type": "ACTIVE",
           "cost": "1 CP",
-          "text": "This Unit can use PLACE (6) if Unengaged."
+          "text": "If Unengaged, resolve the PLACE (6) effect."
         },
         {
           "name": "DEVASTATING CHARGE",

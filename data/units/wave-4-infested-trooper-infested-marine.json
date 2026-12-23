@@ -1,0 +1,120 @@
+{
+  "version": 1,
+  "sheet": {
+    "wave": 4,
+    "page": 3,
+    "faction": "ZERG"
+  },
+  "name": "INFESTED TROOPER (INFESTED MARINE)",
+  "faction": "ZERG",
+  "portrait": "infested-trooper-infested-marine",
+  "subfaction": "STUKOV'S FORCES",
+  "stats": {
+    "speed": "3/6",
+    "armour": "4+",
+    "evade": "6+",
+    "hp": "4",
+    "size": "2"
+  },
+  "supply": [
+    {
+      "models": "1-1",
+      "supply": "0"
+    },
+    {
+      "models": "2-3",
+      "supply": "1"
+    }
+  ],
+  "tags": [
+    "BIOLOGICAL",
+    "INFESTED",
+    "LIGHT",
+    "GROUND"
+  ],
+  "role": "DAMAGE DEALER",
+  "slot": "ELITE",
+  "base": "40MM",
+  "combat": 4,
+  "unit": [
+    {
+      "phase": "Any phase",
+      "abilities": [
+        {
+          "name": "LIVE FOR THE SWARM!",
+          "type": "PASSIVE",
+          "text": "When this Unit attacks an Enemy Unit with the INFESTATION Status or a Unit Within 6\" of any Source of Creep or Creep Tumor, its Infested C-14 Rifle and all Close Combat Attacks gain PRECISION (2)."
+        },
+        {
+          "name": "DETONATION",
+          "type": "REACTION",
+          "cost": "1 BM",
+          "text": "Immediately before any models in this Unit are Destroyed, Enemy Units Within 2\" suffer HITS 1 (2) for each model in this Unit that will be Destroyed."
+        }
+      ]
+    },
+    {
+      "phase": "Movement",
+      "abilities": [
+        {
+          "name": "BURROW AMBUSH",
+          "type": "PASSIVE",
+          "text": "When this Unit is nominated to deploy from the Reserves, it may resolve the PLACE (18) effect from the controlling player's Entry Edge. No model may be set Within 10\" of any Enemy model. This Unit's Activation ends."
+        },
+        {
+          "name": "SPREAD INFESTATION",
+          "type": "ACTIVE",
+          "cost": "1 BM",
+          "text": "Target an Enemy Unit Within 8\". The targeted Unit gains the INFESTATION Status. For the purposes of resolving Special Abilities, this effect is treated as a DEBUFF."
+        }
+      ]
+    },
+    {
+      "phase": "Assault",
+      "weapons": [
+        {
+          "name": "INFESTED C-14 RIFLE",
+          "range": "12",
+          "target": "All",
+          "roa": "3",
+          "hit": "3+",
+          "surgeType": "Light",
+          "surgeDice": "D3",
+          "damage": "1",
+          "keywords": [
+            "BURST FIRE 6\" (2)"
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "name": "PLAGUED MUNITIONS",
+          "type": "PASSIVE",
+          "text": "Immediately after an attack with the Infested C-14 Rifle, if the attacked Unit suffered Damage, it also suffers NON-LETHAL Damage (1)."
+        },
+        {
+          "name": "DEVASTATING CHARGE",
+          "type": "PASSIVE",
+          "text": "Immediately after this Unit completes a successful Charge, resolve the IMPACT (2) 4+ effect."
+        }
+      ]
+    },
+    {
+      "phase": "Combat",
+      "weapons": [
+        {
+          "name": "BAYONET",
+          "range": "E",
+          "target": "Ground",
+          "roa": "2",
+          "hit": "5+",
+          "surgeType": "-",
+          "surgeDice": "-",
+          "damage": "1",
+          "keywords": []
+        }
+      ]
+    }
+  ],
+  "upgrade": []
+}

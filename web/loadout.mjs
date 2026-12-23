@@ -16,23 +16,28 @@ export function previewFace(card, row) {
 
 export function choices(card) {
   const rows = [];
+  const weapons = card.unit.flatMap((p) =>
+    (p.weapons || []).map((weapon) => ({ weapon, phase: key(p.phase) })),
+  );
   for (const phase of card.upgrade) {
-    const weapons = card.unit
-      .filter((p) => key(p.phase) === key(phase.phase))
-      .flatMap((p) => p.weapons || []);
     for (const item of phase.weapons || []) {
-      const matches =
-        item.replaces &&
-        weapons.filter((w) =>
-          [w.name, ...(w.aliases || [])].some((name) => key(name) === key(item.replaces)),
-        );
+      // Prefer a matching weapon in this phase. An upgrade can also trade
+      // a ranged weapon for a melee profile (or vice versa).
+      const candidates = item.replaces
+        ? weapons.filter(({ weapon }) =>
+            [weapon.name, ...(weapon.aliases || [])].some((name) => key(name) === key(item.replaces)),
+          )
+        : [];
+      const local = candidates.filter((w) => w.phase === key(phase.phase));
+      const matches = local.length ? local : candidates;
       const specialist = item.keywords?.some((term) => key(term) === "specialist") ?? false;
       rows.push({
         phase,
         item,
         weapon: true,
-        target: matches?.[0],
-        ambiguous: matches?.length > 1,
+        target: matches[0]?.weapon,
+        crossPhase: !local.length && candidates.length > 0,
+        ambiguous: matches.length > 1,
         specialist,
       });
     }
@@ -100,8 +105,9 @@ export function arrange(project) {
   if (!active(project)) return { card, moved, paths };
   const front = moveToFront(card);
   const occupied = new Map();
+  const removed = new Set();
   const additions = [];
-  for (const { phase, item, weapon, specialist, target, ambiguous } of choices(card)) {
+  for (const { phase, item, weapon, specialist, target, crossPhase, ambiguous } of choices(card)) {
     if (!weapon || !item.selected || !applying(card)) continue;
     const equipped = { ...item, replaces: "" };
     paths.set(equipped, paths.get(item));
@@ -112,9 +118,7 @@ export function arrange(project) {
     }
     if (!target || ambiguous) {
       const reason = ambiguous ? "Multiple matches for " : "No match for ";
-      throw Error(
-        item.name + " — " + reason + item.replaces + " in " + phase.phase + ". Check the Replaces field.",
-      );
+      throw Error(item.name + " — " + reason + item.replaces + ". Check the Replaces field.");
     }
     if (occupied.has(target))
       throw Error(
@@ -127,9 +131,14 @@ export function arrange(project) {
           ".",
       );
     occupied.set(target, equipped);
+    if (crossPhase) {
+      removed.add(target);
+      additions.push([phase.phase, equipped]);
+    }
   }
   delete card.loadout;
-  for (const panel of card.unit) panel.weapons = panel.weapons.map((w) => occupied.get(w) || w);
+  for (const panel of card.unit)
+    panel.weapons = panel.weapons.filter((w) => !removed.has(w)).map((w) => occupied.get(w) || w);
   for (const [name, item] of additions) destination(card.unit, name, "weapons").weapons.push(item);
   for (const phase of card.upgrade) {
     for (const kind of ["weapons", "abilities"]) {
@@ -145,5 +154,6 @@ export function arrange(project) {
     }
   }
   card.upgrade = front ? [] : card.upgrade.filter((p) => p.weapons.length || p.abilities.length);
+  if (removed.size) card.unit = card.unit.filter((p) => p.weapons.length || p.abilities.length);
   return { card, moved, paths };
 }

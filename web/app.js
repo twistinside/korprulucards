@@ -315,7 +315,8 @@ function loadoutPanel(panel, card, rows) {
     const name = make("strong", "", hasName(item.name) ? item.name : weapon ? "Untitled weapon" : "Untitled ability");
     let detail;
     if (specialist) {
-      detail = target ? "Specialist · Keeps "+target.name+" listed" : "Specialist · Adds a weapon";
+      const replaced = rows.some(r=>r.target===target && !r.specialist && r.item.selected);
+      detail = target && !replaced ? "Specialist · Keeps "+target.name+" listed" : "Specialist · Adds a weapon";
     } else if (weapon) {
       detail = item.replaces ? "Replaces "+(target?.name || item.replaces) : "Adds a weapon";
       if (target && rows.some(r=>r !== row && !r.specialist && r.target === target)) detail += " · Choose one";
@@ -450,7 +451,7 @@ function inspector(){
     addArt(identity);
     if (card.sheet) {
       const {wave,page,faction} = card.sheet;
-      const note = make("p","sheetLink","Condensed rules · ");
+      const note = make("p","sheetLink");
       const link = make("a","","Official Wave "+wave+" card ↗");
       const suffix = wave===1 ? "" : "-W"+wave;
       link.href = "https://starcraft-tmg.com/files/downloads/StarCraft-"+title(faction)+"-P2P"+suffix+"-Card-Sheets-A4_EN.pdf#page="+page;
@@ -611,17 +612,18 @@ function initPresets(){
   function show(){
     const query=search.value.trim().toLowerCase();
     list.replaceChildren();
-    for(const {card,thumb} of presets){
+    for(const {card,thumb,label} of presets){
       if(filter.value && card.faction.toUpperCase()!==filter.value)continue;
       if(wave.value && waveOf(card)!==Number(wave.value))continue;
-      if(![card.name,card.name+"s",card.faction,card.subfaction].some(value=>value.toLowerCase().includes(query)))continue;
+      const name=title(card.name)+(label?" · "+label:"");
+      if(![name,card.name+"s",card.faction,card.subfaction].some(value=>value.toLowerCase().includes(query)))continue;
       const control=button("",()=>{
         importUnit(card);
         dialog.close();
       });
       const image=portrait(card.name,thumb);
       if(thumb)image.loading="lazy";
-      control.append(image,make("strong","",title(card.name)),make("span","",title(card.faction)+" · Wave "+waveOf(card)));
+      control.append(image,make("strong","",name),make("span","",title(card.faction)+" · Wave "+waveOf(card)));
       list.append(control);
     }
     list.scrollTop=0;

@@ -1,5 +1,6 @@
 import { readProject } from "./model.mjs";
 import { printPNG } from "./png.mjs";
+import { presetOptions } from "./presets.mjs";
 
 const sources = import.meta.glob("../data/units/*.json", { eager: true, import: "default" });
 const catalog = Object.keys(sources)
@@ -30,7 +31,7 @@ export function library() {
     errors = [];
   for (const [i, unit] of catalog.entries()) {
     try {
-      cards.push(describe(unit));
+      for (const { card, label } of presetOptions(unit)) cards.push({ ...describe(card), label });
     } catch (e) {
       errors.push("Unit " + (i + 1) + " — " + e.message);
     }

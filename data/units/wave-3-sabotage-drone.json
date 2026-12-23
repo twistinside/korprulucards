@@ -47,7 +47,7 @@
         {
           "name": "HAVE A NICE DAY",
           "type": "PASSIVE",
-          "text": "At the End of the Assault Phase, each Unit Within 3\" suffers HITS 5 (1). Include Units with the Structure ability and apply HITS 5 (1) to those Units a second time."
+          "text": "At the End of the Assault Phase, target each Unit Within 3\" of this Unit (including Units with the Structure ability) suffers HITS 5 (1). If an affected Unit has the Structure ability, that Unit suffers an additional HITS 5 (1)."
         }
       ]
     }

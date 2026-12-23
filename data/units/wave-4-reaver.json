@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "sheet": {
+    "wave": 4,
+    "page": 8,
+    "faction": "PROTOSS"
+  },
+  "name": "REAVER",
+  "faction": "PROTOSS",
+  "portrait": "reaver",
+  "stats": {
+    "shield": "6",
+    "speed": "6",
+    "armour": "5+",
+    "evade": "-",
+    "hp": "8",
+    "size": "4"
+  },
+  "supply": [
+    {
+      "models": "1-1",
+      "supply": "2"
+    }
+  ],
+  "tags": [
+    "ARMOURED",
+    "MECHANICAL",
+    "GROUND"
+  ],
+  "role": "DAMAGE DEALER",
+  "slot": "ELITE",
+  "base": "150MM",
+  "combat": 5,
+  "unit": [
+    {
+      "phase": "Any phase",
+      "abilities": [
+        {
+          "name": "LARGE",
+          "type": "PASSIVE",
+          "text": "When this Unit's Leading Model moves, it cannot pass through physical gaps smaller than 3\" wide, regardless of its size. If the Leading Model's path of travel passes through, or any model in this Unit ends its movement on a Size 0 or Size 1 Impassible Terrain piece (excluding Tokens) during any movement action, that terrain piece is immediately removed from the game."
+        },
+        {
+          "name": "LIMITED ARTIFICIAL INTELLIGENCE",
+          "type": "PASSIVE",
+          "text": "If this Unit is a parent to any SUMMONED Unit, it cannot SUMMON another one."
+        }
+      ]
+    },
+    {
+      "phase": "Movement",
+      "abilities": [
+        {
+          "name": "MICROFACTORY",
+          "type": "ACTIVE",
+          "cost": "2 PE",
+          "text": "This Unit's Scarab Special Ability can be used this Round even if it was already used."
+        },
+        {
+          "name": "SCARAB",
+          "type": "ACTIVE",
+          "cost": "0 PE",
+          "text": "Once per Game. Resolve the SUMMON (Scarab) effect. Then, the Scarab may immediately perform a Move action."
+        }
+      ]
+    },
+    {
+      "phase": "Assault",
+      "abilities": [
+        {
+          "name": "SIEGE TRIANGULATION",
+          "type": "ACTIVE",
+          "cost": "1 PE",
+          "text": "Move a Scarab, Solarite Scarab or Phasing Scarab created by this Unit up to 5\"."
+        },
+        {
+          "name": "INDOMITABLE",
+          "type": "PASSIVE",
+          "text": "While Engaged, this Unit may target and be targeted by Unengaged Enemy Units. In both cases, the defending Unit gains an Evade Roll against those attacks."
+        }
+      ]
+    },
+    {
+      "phase": "Combat",
+      "weapons": [
+        {
+          "name": "CRAWL OVER",
+          "range": "E",
+          "target": "Ground",
+          "roa": "2",
+          "hit": "2+",
+          "surgeType": "-",
+          "surgeDice": "-",
+          "damage": "1",
+          "keywords": []
+        }
+      ]
+    }
+  ],
+  "upgrade": [
+    {
+      "phase": "Movement",
+      "abilities": [
+        {
+          "name": "SOLARITE SCARAB",
+          "type": "ACTIVE",
+          "cost": "0 PE",
+          "text": "Once per Game. Resolve the SUMMON (Solarite Scarab) effect. Then, the Solarite Scarab may immediately perform a Move action."
+        },
+        {
+          "name": "PHASING SCARAB",
+          "type": "ACTIVE",
+          "cost": "0 PE",
+          "text": "Once per Game. Resolve the SUMMON (Phasing Scarab) effect. Then, the Phasing Scarab may immediately perform a Move action."
+        },
+        {
+          "name": "SHUTTLE",
+          "type": "ACTIVE",
+          "cost": "0 PE",
+          "text": "Once per Game. This ability can be used while this Unit is in Reserves. Set a Faction Indicator anywhere on the battlefield more than 10\" away from any Enemy model. At the End of the Round, the controlling player may Deploy this Unit base-to-base contact with this Faction Indicator. This Unit's Activation ends."
+        }
+      ]
+    }
+  ]
+}

@@ -3,6 +3,7 @@ import { units } from "./support.mjs";
 import test from "node:test";
 import {
   active,
+  arrange,
   applying,
   choices,
   choose,
@@ -19,13 +20,52 @@ const chosen = (unit) =>
     .filter((row) => row.item.selected)
     .map((row) => row.item.name);
 
-test("the catalog resolves all replacements within the proper phase", () => {
+test("every printed replacement resolves to one base weapon", () => {
   const rows = units.flatMap(choices);
-  assert.equal(rows.length, 74);
-  assert.equal(units.filter((unit) => choices(unit).length > 0).length, 24);
+  assert.equal(rows.length, 89);
+  assert.equal(units.filter((unit) => choices(unit).length > 0).length, 29);
   for (const row of rows) {
-    if (row.item.replaces) assert.ok(row.target, row.item.name);
+    if (row.item.replaces) assert.ok(row.target && !row.ambiguous, row.item.name);
   }
+});
+
+test("Wild Mutation trades the rifle for a Combat weapon and keeps specialist launchers in Assault", () => {
+  const marine = card("INFESTED MARINE");
+  const rows = choices(marine);
+  const mutation = rows.find((row) => row.item.name === "WILD MUTATION");
+  const specialist = rows.find((row) => row.specialist);
+  const weapons = (phase) =>
+    arrange(marine).card.unit.find((p) => p.phase === phase).weapons.map((w) => w.name);
+  choose(marine, specialist, true);
+  assert.deepEqual(weapons("Assault"), ["Infested C-14 Rifle", specialist.item.name]);
+  choose(marine, mutation, true);
+  for (const front of [false, true]) {
+    setFront(marine, front);
+    assert.deepEqual(weapons("Assault"), [specialist.item.name]);
+    assert.deepEqual(weapons("Combat"), ["STRIKE", "WILD MUTATION"]);
+  }
+  choose(marine, mutation, false);
+  assert.deepEqual(weapons("Assault"), ["Infested C-14 Rifle", specialist.item.name]);
+  assert.deepEqual(weapons("Combat"), ["STRIKE"]);
+});
+
+test("cross-phase swaps require a unique match, prefer the local weapon and clear emptied panels", () => {
+  const draft = card("INFESTED MARINE");
+  delete draft.portrait;
+  const assault = draft.unit.find((p) => p.phase === "Assault");
+  const combat = draft.unit.find((p) => p.phase === "Combat");
+  const mutation = choices(draft).find((row) => row.crossPhase);
+  assault.abilities = [];
+  mutation.item.replaces = "Test";
+  assault.weapons[0].aliases = ["TEST"];
+  choose(draft, mutation, true);
+  assert.ok(!arrange(draft).card.unit.some((p) => p.phase === "Assault"));
+  draft.unit.unshift({ phase: "Movement", weapons: [{ name: "Test" }], abilities: [] });
+  assert.throws(() => arrange(draft), /Multiple matches/);
+  combat.weapons[0].name = "Test";
+  const result = arrange(draft).card;
+  assert.equal(result.unit.find((p) => p.phase === "Combat").weapons[0].name, mutation.item.name);
+  assert.deepEqual(result.unit.find((p) => p.phase === "Assault"), assault);
 });
 
 test("Marine selections survive toggling the original view and JSON round trips", () => {
