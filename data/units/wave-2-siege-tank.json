@@ -1,0 +1,155 @@
+{
+  "version": 1,
+  "sheet": {
+    "wave": 2,
+    "page": 1,
+    "faction": "TERRAN"
+  },
+  "name": "SIEGE TANK",
+  "faction": "TERRAN",
+  "portrait": "siege-tank",
+  "stats": {
+    "speed": "7",
+    "armour": "5+",
+    "evade": "-",
+    "hp": "14",
+    "size": "2"
+  },
+  "supply": [
+    {
+      "models": "1-1",
+      "supply": "2"
+    }
+  ],
+  "tags": [
+    "ARMOURED",
+    "MECHANICAL",
+    "GROUND"
+  ],
+  "role": "DAMAGE DEALER",
+  "slot": "ELITE",
+  "base": "150MM",
+  "combat": 5,
+  "unit": [
+    {
+      "phase": "Any phase",
+      "abilities": [
+        {
+          "name": "LARGE",
+          "type": "PASSIVE",
+          "text": "The Leading Model needs a gap at least 3\" wide to move through, whatever its Size. During movement, immediately remove any Size 0 or 1 Impassible Terrain piece (except Tokens) that the Leading Model crosses or that any model of this Unit finishes moving on."
+        },
+        {
+          "name": "HEAVY PLATING",
+          "type": "PASSIVE",
+          "text": "Apply TOUGH (1) to this Unit’s Armour Rolls unless it has SIEGE MODE Status."
+        }
+      ]
+    },
+    {
+      "phase": "Assault",
+      "weapons": [
+        {
+          "name": "TWIN CANNON",
+          "range": "12",
+          "target": "Ground",
+          "roa": "8",
+          "hit": "3+",
+          "surgeType": "Armoured",
+          "surgeDice": "D6",
+          "damage": "1",
+          "keywords": [
+            "PIERCE Armoured (2)"
+          ]
+        },
+        {
+          "name": "SHOCK CANNON",
+          "range": "18",
+          "target": "Ground",
+          "roa": "BT+4",
+          "hit": "4+",
+          "surgeType": "Light, Armoured",
+          "surgeDice": "BT",
+          "damage": "1",
+          "keywords": [
+            "SIEGE MODE Status"
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "name": "INDOMITABLE",
+          "type": "PASSIVE",
+          "text": "While Engaged, this Unit may target and be targeted by Unengaged Enemy Units. In both cases, the defending Unit gains an Evade Roll against those attacks."
+        },
+        {
+          "name": "POINT BLANK",
+          "type": "PASSIVE",
+          "text": "With SIEGE MODE Status, this Unit cannot target an Enemy Unit Engaged with it."
+        },
+        {
+          "name": "AFTERSHOCK ROUNDS",
+          "type": "PASSIVE",
+          "text": "In SIEGE MODE Status, use the target Unit’s Size for this Unit’s Damage, with a minimum of 1."
+        },
+        {
+          "name": "DEVASTATING CHARGE",
+          "type": "PASSIVE",
+          "text": "Immediately after this Unit completes a successful Charge, resolve the IMPACT (4) 3+ effect."
+        }
+      ]
+    },
+    {
+      "phase": "Combat",
+      "weapons": [
+        {
+          "name": "ROLLING OVER",
+          "range": "E",
+          "target": "Ground",
+          "roa": "2",
+          "hit": "2+",
+          "surgeType": "-",
+          "surgeDice": "-",
+          "damage": "1",
+          "keywords": []
+        }
+      ]
+    }
+  ],
+  "upgrade": [
+    {
+      "phase": "Movement",
+      "abilities": [
+        {
+          "name": "MODE TRANSFORMATION",
+          "type": "ACTIVE",
+          "cost": "1 CP",
+          "text": "Give the active Unit SIEGE MODE Status or remove it. While it has this Status, its Size counts as 3."
+        },
+        {
+          "name": "COORDINATED STRIKE",
+          "type": "ACTIVE",
+          "cost": "0 CP",
+          "text": "Choose a Friendly Unit on the battlefield that is not Engaged, ignoring Line of Sight. This Round, when firing the Shock Cannon, you may ignore its normal Range. Instead choose a model from the selected Unit as the acting model and target an Enemy Unit Visible to and Within 8\" of that model."
+        }
+      ]
+    },
+    {
+      "phase": "Assault",
+      "abilities": [
+        {
+          "name": "SHAPED BLAST",
+          "type": "REACTION",
+          "cost": "0 CP",
+          "text": "Once per Game, on declaring a Ranged Attack in SIEGE MODE Status, give the weapon PINPOINT and LOCKED IN (4)."
+        },
+        {
+          "name": "SMART SHELLS",
+          "type": "REACTION",
+          "cost": "0 CP",
+          "text": "Once per Game, on declaring a Ranged Attack in SIEGE MODE Status, give the weapon INDIRECT FIRE and LONG RANGE (24)."
+        }
+      ]
+    }
+  ]
+}

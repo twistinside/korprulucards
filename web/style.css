@@ -45,6 +45,9 @@ main { display: grid; grid-template-columns: minmax(0,1fr) clamp(340px,28vw,408p
 @keyframes enter { from { transform: translateY(4px); opacity: .65 } }
 #focusBox { position: absolute; pointer-events: none; outline: 2px solid #0ea7ff; background: #5fcaff28; box-shadow: 0 0 0 3px #fff9; border-radius: 2px }
 .meta { margin: 13px 26px 19px; justify-content: space-between; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; gap: 10px }
+#pngFiles:empty, #pngFiles:not(:empty) + span { display:none }
+#pngFiles { display:flex; gap:12px; white-space:nowrap }
+#pngFiles button { color:var(--accent); padding:0; text-decoration:underline; text-underline-offset:2px }
 #status::before { content:""; display:inline-block; margin-right: 7px; width: 6px; height: 6px; background: var(--accent); border-radius: 50%; vertical-align: 2px }
 #status.warn { color:#ffc784 }
 #status.warn::before { background:currentColor }
@@ -192,9 +195,11 @@ body.dropping::after { content:"Drop unit JSON to import"; display:grid; place-c
 .presetHeader h2 { margin:0 }
 #presetDialog p { font-size:13px; color:var(--muted); margin:6px 0 0 }
 #cancelPreset { font-size:22px; padding:0 9px; color:var(--muted) }
-.filters { padding:20px 0 14px }
+.filters { display:grid; grid-template-columns:minmax(0,1fr) 150px 130px; padding:20px 0 14px }
 .filters input { min-width:0; height:40px }
-.filters select { width:36%; color:var(--ink) }
+.filters select { color:var(--ink) }
+#fields .sheetLink { color:var(--muted); margin:0; font-size:12px }
+.sheetLink a { color:var(--accent); text-underline-offset:2px }
 #presetList { display:grid; grid-template-columns:repeat(auto-fill,minmax(135px,1fr)); gap:18px 12px; padding:5px; margin:0 -5px; overflow:auto; scrollbar-width:thin; scrollbar-color:#485664 transparent }
 #presetList button { padding:0; flex-direction:column; text-align:left; align-items:stretch; justify-content:start; gap:3px; line-height:1.25; font-size:13px; overflow-wrap:anywhere }
 #presetList button:hover { color:var(--accent); background:none }
@@ -216,7 +221,8 @@ body.dropping::after { content:"Drop unit JSON to import"; display:grid; place-c
   #emptyFace button { padding:7px }
   #presetDialog { padding:15px }
   #presetList { grid-template-columns:repeat(2,minmax(0,1fr)) }
-  .filters select { width:50% }
+  .filters { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; padding-top:14px }
+  .filters input { grid-column:1/-1 }
 }
 @media(max-width:394px) {
   #blank { display:none }

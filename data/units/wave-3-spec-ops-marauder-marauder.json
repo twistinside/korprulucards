@@ -1,0 +1,111 @@
+{
+  "version": 1,
+  "sheet": {
+    "wave": 3,
+    "page": 5,
+    "faction": "TERRAN"
+  },
+  "name": "SPEC OPS MARAUDER (MARAUDER)",
+  "faction": "TERRAN",
+  "portrait": "spec-ops-marauder-marauder",
+  "stats": {
+    "speed": "4/7",
+    "armour": "4+",
+    "evade": "6+",
+    "hp": "5",
+    "size": "2"
+  },
+  "supply": [
+    {
+      "models": "1-1",
+      "supply": "0"
+    },
+    {
+      "models": "2-2",
+      "supply": "1"
+    }
+  ],
+  "tags": [
+    "ARMOURED",
+    "BIOLOGICAL",
+    "GROUND"
+  ],
+  "role": "DAMAGE DEALER",
+  "slot": "CORE",
+  "base": "50MM",
+  "combat": 5,
+  "unit": [
+    {
+      "phase": "Any phase",
+      "abilities": [
+        {
+          "name": "SPEC OPS ARMOUR",
+          "type": "ACTIVE",
+          "cost": "1 CP",
+          "text": "Gain HIDDEN Status until this Unit takes its next action."
+        }
+      ]
+    },
+    {
+      "phase": "Movement",
+      "abilities": [
+        {
+          "name": "COMMANDO STIMPACK",
+          "type": "ACTIVE",
+          "cost": "1 CP",
+          "text": "Apply BUFF Speed (3) to this Unit. Give its Quad K12 and every Close Combat Weapon PRECISION (2)."
+        }
+      ]
+    },
+    {
+      "phase": "Assault",
+      "weapons": [
+        {
+          "name": "QUAD K12",
+          "range": "12",
+          "target": "Ground",
+          "roa": "3",
+          "hit": "3+",
+          "surgeType": "Armoured",
+          "surgeDice": "D3",
+          "damage": "1",
+          "keywords": [
+            "LONG RANGE (16\")",
+            "PIERCE Armoured (2)"
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "name": "MAGRAIL MUNITIONS",
+          "type": "PASSIVE",
+          "text": "Give the Quad K12 PIERCE Armoured (3) for this Unit’s first Attack with it this game."
+        },
+        {
+          "name": "SUPPRESSION SHELLS",
+          "type": "REACTION",
+          "cost": "1 CP",
+          "text": "If an Enemy declares a Charge against a Friendly Unit Within 8\", apply DEBUFF Speed (3) to the charging Enemy."
+        }
+      ]
+    },
+    {
+      "phase": "Combat",
+      "weapons": [
+        {
+          "name": "STRIKE",
+          "range": "E",
+          "target": "Ground",
+          "roa": "3",
+          "hit": "4+",
+          "surgeType": "-",
+          "surgeDice": "-",
+          "damage": "1",
+          "keywords": []
+        }
+      ]
+    }
+  ],
+  "upgrade": [],
+  "subfaction": "NOVA COVERT OPS"
+}

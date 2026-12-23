@@ -1,0 +1,116 @@
+{
+  "version": 1,
+  "sheet": {
+    "wave": 3,
+    "page": 6,
+    "faction": "TERRAN"
+  },
+  "name": "RAVEN",
+  "faction": "TERRAN",
+  "portrait": "raven",
+  "stats": {
+    "speed": "7",
+    "armour": "5+",
+    "evade": "6+",
+    "hp": "8",
+    "size": "-"
+  },
+  "supply": [
+    {
+      "models": "1-1",
+      "supply": "1"
+    }
+  ],
+  "tags": [
+    "LIGHT",
+    "MECHANICAL",
+    "FLYING"
+  ],
+  "role": "TACTICIAN",
+  "slot": "SUPPORT",
+  "base": "FLIGHT STAND",
+  "combat": 4,
+  "unit": [
+    {
+      "phase": "Any phase",
+      "abilities": [
+        {
+          "name": "DETECTION",
+          "type": "PASSIVE",
+          "text": "While Enemy Units are Within 6\" of this Unit, they lose HIDDEN Status."
+        }
+      ]
+    },
+    {
+      "phase": "Movement",
+      "abilities": [
+        {
+          "name": "DEPLOY AUTO-TURRET",
+          "type": "ACTIVE",
+          "cost": "1 CP",
+          "text": "Place a Friendly Auto-Turret Within 6\" and outside every Enemy Unit’s Engagement Range."
+        },
+        {
+          "name": "ANTI-ARMOUR MISSILE",
+          "type": "ACTIVE",
+          "cost": "1 CP",
+          "text": "Apply DEBUFF Armour (1) to one Enemy Unit Within 12\"."
+        }
+      ]
+    },
+    {
+      "phase": "Assault",
+      "weapons": [
+        {
+          "name": "RAILGUNS",
+          "range": "12",
+          "target": "Ground",
+          "roa": "4",
+          "hit": "3+",
+          "surgeType": "-",
+          "surgeDice": "-",
+          "damage": "1",
+          "keywords": []
+        }
+      ]
+    }
+  ],
+  "upgrade": [
+    {
+      "phase": "Any phase",
+      "abilities": [
+        {
+          "name": "CORVID REACTOR",
+          "type": "PASSIVE",
+          "text": "This Unit may reduce the CP cost of its first Special Ability by 1 when targeting the nearest Enemy Unit."
+        }
+      ]
+    },
+    {
+      "phase": "Movement",
+      "abilities": [
+        {
+          "name": "INTERNAL TECH MODULE",
+          "type": "PASSIVE",
+          "text": "When deploying from Reserves, this Unit can enter from any table edge other than a player’s Entry Edge. Keep it more than 8\" from every Enemy model."
+        },
+        {
+          "name": "SEEKER MISSILE",
+          "type": "ACTIVE",
+          "cost": "1 CP",
+          "text": "Choose an Enemy Unit Within 12\". At the End of the Assault Phase, it suffers HITS 4 (2) if it has Stationary Status or is Within 8\" of this Unit. If Engaged, it may make an Evade Roll against these hits."
+        }
+      ]
+    },
+    {
+      "phase": "Assault",
+      "abilities": [
+        {
+          "name": "EXPLOSIVE SHRAPNEL SHELLS",
+          "type": "PASSIVE",
+          "text": "Give the Gauss Cannon on the Auto-Turret this Unit deployed the Light Surge Type and D3+1 Surge Dice."
+        }
+      ]
+    }
+  ]
+}

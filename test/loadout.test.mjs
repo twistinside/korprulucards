@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { catalog } from "./support.mjs";
+import { units } from "./support.mjs";
 import test from "node:test";
 import {
   active,
@@ -13,16 +13,16 @@ import {
   setMode,
 } from "../web/loadout.mjs";
 
-const card = (name) => structuredClone(catalog.find((c) => c.name === name));
+const card = (name) => structuredClone(units.find((c) => c.name === name));
 const chosen = (unit) =>
   choices(unit)
     .filter((row) => row.item.selected)
     .map((row) => row.item.name);
 
 test("the catalog resolves all replacements within the proper phase", () => {
-  const rows = catalog.flatMap(choices);
-  assert.equal(rows.length, 52);
-  assert.equal(catalog.filter((unit) => choices(unit).length > 0).length, 17);
+  const rows = units.flatMap(choices);
+  assert.equal(rows.length, 74);
+  assert.equal(units.filter((unit) => choices(unit).length > 0).length, 24);
   for (const row of rows) {
     if (row.item.replaces) assert.ok(row.target, row.item.name);
   }

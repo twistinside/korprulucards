@@ -1,4 +1,4 @@
-import { parse, normalizeEntry, hasName } from "./model.mjs";
+import { faces, parse, normalizeEntry, hasName } from "./model.mjs";
 import { active, destination, insertPhase, setMode } from "./loadout.mjs";
 
 export function newUnit(faction = "TERRAN") {
@@ -12,12 +12,27 @@ export function newUnit(faction = "TERRAN") {
   });
 }
 
+// Finish both faces from a single snapshot before starting either download.
+export async function cardPNGs(draft, render) {
+  const card = structuredClone(draft);
+  const files = [];
+  for (const face of faces) {
+    try {
+      const { blob } = await render({ card, face }, "png");
+      files.push({ face, blob });
+    } catch (error) {
+      throw new Error("Could not export the " + face + " face. " + error.message, { cause: error });
+    }
+  }
+  return files;
+}
+
 // A draft can temporarily have blank required names while the user types.
 // Use placeholders only in the preview. Save and export validate the real draft.
 export function previewDraft(draft) {
   const missing = new Map();
   if (!hasName(draft.name)) missing.set("name", "unit");
-  for (const face of ["unit", "upgrade"]) {
+  for (const face of faces) {
     for (const [i, phase] of draft[face].entries()) {
       for (const kind of ["weapons", "abilities"]) {
         for (const [j, entry] of phase[kind].entries()) {

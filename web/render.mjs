@@ -4,7 +4,7 @@ import { emphasis } from "./emphasis.mjs";
 import { typography } from "./type.mjs";
 import icons from "../data/factions.json" with { type: "json" };
 import { drawFrame, palettes } from "./frame.mjs";
-import { body, panelBoxes } from "./panels.mjs";
+import { layoutBody, drawBody, panelBoxes } from "./panels.mjs";
 
 export const W = 1914,
   H = 1264;
@@ -43,18 +43,10 @@ export function renderer({ createCanvas, loadImage, Path2D, portraits }) {
     const small = [];
     const url = project.image || portraits.get(project.portrait);
     const art = url ? await load(url) : null;
-    const boxes = drawFrame(ctx, type, card, face, art, palette, emblems.get(faction), small);
-    const layout = body(
-      ctx,
-      type,
-      card[face],
-      mask,
-      moved,
-      face === "upgrade",
-      card.faction,
-      palette[0],
-      paths,
-    );
+    const back = face === "upgrade";
+    const layout = layoutBody(card[face], mask, moved, back, card.faction, palette[0]);
+    const boxes = drawFrame(ctx, type, card, face, art, palette, emblems.get(faction), small, layout.plan);
+    drawBody(ctx, type, card[face], layout, back, paths);
     if (layout.size < 23) small.push("body");
     Object.assign(boxes, panelBoxes(layout, card[face], paths));
     return { canvas, small, layout, boxes };

@@ -70,7 +70,8 @@ function wrap(group, x, right, first, size, scale = 1, keepArticle = true) {
       if (cursor + advance + w + extra > right && (i || cursor > inset)) {
         if (article && cursor + w <= right) articleMoved = true;
         cursor = inset;
-        y += !n && !i && first > x ? Math.max(30, leading) : leading;
+        // Even at the smallest size the second line must clear the phase ribbon.
+        y += y === 0 && first > x ? Math.max(i ? 25 : 30, leading) : leading;
       }
       if (cursor + advance + w > right || y > 950) return;
       if (marked) arrow = { x: cursor, y };

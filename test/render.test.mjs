@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import { original as pdfFace, comparePanels, printed } from "./reference.mjs";
 import { PNG } from "pngjs";
-import { catalog, read, unit, render, hashRGB } from "./support.mjs";
+import { catalog, read, unit, units, render, hashRGB } from "./support.mjs";
 import { choices, choose, setFront, setMode } from "../web/loadout.mjs";
 import { faces } from "../web/model.mjs";
 import { printPNG } from "../web/png.mjs";
@@ -68,15 +68,16 @@ test("measure all 87 JSON panels against the 52 verified 300 dpi PDF faces", asy
 });
 
 test("rebuilding each preset from JSON and an uploaded portrait produces identical pixels on both faces", async () => {
-  for (const key of Object.keys(reference)) {
-    const [, id, face] = key.match(/^(.*)-(unit|upgrade)$/);
-    const draft = unit(id);
-    const expected = await hash(draft, face);
-    delete draft.portrait;
-    draft.image = art(id);
-    const { canvas } = await render(draft, face);
-    assert.equal(hashRGB(canvas.data()), expected, key);
-  }
+  for (const { portrait: id } of units)
+    for (const face of faces) {
+      const key = id + "-" + face;
+      const draft = unit(id);
+      const expected = await hash(draft, face);
+      delete draft.portrait;
+      draft.image = art(id);
+      const { canvas } = await render(draft, face);
+      assert.equal(hashRGB(canvas.data()), expected, key);
+    }
 });
 
 test("PNG export preserves pixels and sets 300 dpi exactly once", async () => {
@@ -184,7 +185,7 @@ test("Marine specialists keep the original full-width type and an edited damage 
 test("individual upgrades and fully equipped fronts fit inside the shared frame", async () => {
   let count = 0,
     full = 0;
-  for (const base of catalog) {
+  for (const base of units) {
     if (!choices(base).length) continue;
     for (let i = 0; i < choices(base).length; i++) {
       const draft = structuredClone(base);
@@ -206,8 +207,8 @@ test("individual upgrades and fully equipped fronts fit inside the shared frame"
     assert.notEqual(await hash(draft, "upgrade"), empty);
     full++;
   }
-  assert.equal(count, 52);
-  assert.equal(full, 17);
+  assert.equal(count, 74);
+  assert.equal(full, 24);
 });
 
 test("filter-only mode, changed references and hidden choices stay in sync", async () => {
@@ -316,7 +317,7 @@ test("filtered and promoted abilities keep their own focus boxes, costs and orde
 });
 
 test("all front selections fit their measured columns and clear banners, table rows and corners", async () => {
-  for (const base of catalog) {
+  for (const base of units) {
     const count = choices(base).length;
     if (!count) continue;
     for (let flags = 0; flags < 2 ** count; flags++) {
@@ -345,4 +346,39 @@ test("all front selections fit their measured columns and clear banners, table r
       }
     }
   }
+});
+
+test("long subfactions wrap clear of the final panel even on a custom card", async () => {
+  const draft = unit("twilight-templar-high-templar");
+  delete draft.portrait;
+  draft.name = "CUSTOM";
+  draft.subfaction = "TEMPLAR ORDER";
+  const { boxes, layout } = await render(draft, "unit");
+  const [, top, right, bottom] = boxes.subfaction.map((v) => (v * 300) / 72);
+  assert.ok(bottom - top > 60);
+  const panel = layout.plan.at(-1);
+  assert.ok(panel.top < bottom && panel.top + panel.height > top);
+  assert.ok(right < panel.banner.left);
+});
+
+test("equipping one Immortal arm leaves the other photon weapon in place", async () => {
+  const draft = unit("immortal");
+  const back = await render(draft, "upgrade");
+  const arms = back.layout.plan.find((panel) => panel.rows.length).rows.slice(1);
+  assert.equal(arms.length, 2);
+  for (const { note } of arms) {
+    assert.equal(note.lines.length, 2);
+    assert.equal(note.lines.join(" "), note.target);
+  }
+  choose(
+    draft,
+    choices(draft).find((row) => row.item.name === "LEFT PHASE DISRUPTOR"),
+    true,
+  );
+  const equipped = await render(draft, "unit");
+  const table = equipped.layout.plan.find((panel) => panel.banner.title === "ASSAULT PHASE");
+  assert.deepEqual(
+    table.rows.slice(1).map((row) => row.cells[0].lines.join(" ")),
+    ["LEFT PHASE DISRUPTOR", "RIGHT PHOTON DISRUPTOR"],
+  );
 });

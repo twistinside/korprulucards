@@ -1,0 +1,122 @@
+{
+  "version": 1,
+  "sheet": {
+    "wave": 3,
+    "page": 1,
+    "faction": "TERRAN"
+  },
+  "name": "NOVA STEALTH MODE",
+  "faction": "TERRAN",
+  "portrait": "nova-stealth-mode",
+  "stats": {
+    "speed": "7",
+    "armour": "5+",
+    "evade": "5+",
+    "hp": "8",
+    "size": "2"
+  },
+  "supply": [
+    {
+      "models": "1-1",
+      "supply": "1"
+    }
+  ],
+  "tags": [
+    "BIOLOGICAL",
+    "PSIONIC",
+    "GROUND"
+  ],
+  "role": "DAMAGE DEALER",
+  "slot": "HERO",
+  "base": "40MM",
+  "combat": 5,
+  "unit": [
+    {
+      "phase": "Any phase",
+      "abilities": [
+        {
+          "name": "BATTLE PREPARATION",
+          "type": "PASSIVE",
+          "text": "During Army Building, choose at most one mode of Nova for your army. Nova Assault Mode and Nova Stealth Mode are mutually exclusive."
+        },
+        {
+          "name": "TACTICAL STEALTH SUIT",
+          "type": "PASSIVE",
+          "text": "This Unit gains HIDDEN Status once it finishes resolving an action."
+        },
+        {
+          "name": "GHOST VISOR",
+          "type": "PASSIVE",
+          "text": "Enemy Units lose HIDDEN Status while Within 6\" of this Unit."
+        }
+      ]
+    },
+    {
+      "phase": "Movement",
+      "abilities": [
+        {
+          "name": "SUPER STIMPACK",
+          "type": "ACTIVE",
+          "cost": "1 CP",
+          "text": "Apply BUFF Speed (2) to this Unit and PRECISION (2) to each of its Weapons."
+        },
+        {
+          "name": "HOLO DECOY",
+          "type": "ACTIVE",
+          "cost": "1 CP",
+          "text": "Use SUMMON (Holo Decoy). The summoned Holo Decoy may then take a Move action immediately."
+        }
+      ]
+    },
+    {
+      "phase": "Assault",
+      "weapons": [
+        {
+          "name": "C-20A CANISTER RIFLE",
+          "range": "12",
+          "target": "All",
+          "roa": "4",
+          "hit": "3+",
+          "surgeType": "-",
+          "surgeDice": "-",
+          "damage": "2",
+          "keywords": [
+            "CRITICAL HIT (2)",
+            "LONG RANGE (18\")"
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "name": "OPERATIONAL EFFICIENCY",
+          "type": "PASSIVE",
+          "text": "When this Unit finishes a Ranged Attack with the C-20A Canister Rifle, check the Enemy target. If Destroyed or its Current Supply Value decreased, the active player may ready one of their Exhausted non-Unique Tactical Cards."
+        },
+        {
+          "name": "HEAD SHOT",
+          "type": "REACTION",
+          "cost": "1 CP",
+          "text": "Once per Game, for a Ranged Attack with the C-20A Canister Rifle while Unengaged and Stationary, set its Damage to 3 and give it CONCENTRATED FIRE (1)."
+        }
+      ]
+    },
+    {
+      "phase": "Combat",
+      "weapons": [
+        {
+          "name": "COMBAT KNIFE",
+          "range": "E",
+          "target": "Ground",
+          "roa": "3",
+          "hit": "5+",
+          "surgeType": "-",
+          "surgeDice": "-",
+          "damage": "1",
+          "keywords": []
+        }
+      ]
+    }
+  ],
+  "upgrade": [],
+  "trait": "UNIQUE"
+}

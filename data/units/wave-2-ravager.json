@@ -1,0 +1,137 @@
+{
+  "version": 1,
+  "sheet": {
+    "wave": 2,
+    "page": 1,
+    "faction": "ZERG"
+  },
+  "name": "RAVAGER",
+  "faction": "ZERG",
+  "portrait": "ravager",
+  "stats": {
+    "speed": "4/8",
+    "armour": "5+",
+    "evade": "5+",
+    "hp": "9",
+    "size": "3"
+  },
+  "supply": [
+    {
+      "models": "1-1",
+      "supply": "1"
+    },
+    {
+      "models": "2-2",
+      "supply": "2"
+    }
+  ],
+  "tags": [
+    "ARMOURED",
+    "BIOLOGICAL",
+    "GROUND"
+  ],
+  "role": "TACTICIAN",
+  "slot": "CORE",
+  "base": "80MM",
+  "combat": 5,
+  "unit": [
+    {
+      "phase": "Any phase",
+      "abilities": [
+        {
+          "name": "SQUADRON",
+          "type": "PASSIVE",
+          "text": "This Unit’s Horizontal Coherency is 4\"."
+        }
+      ]
+    },
+    {
+      "phase": "Movement",
+      "abilities": [
+        {
+          "name": "DEEP TUNNEL",
+          "type": "ACTIVE",
+          "cost": "1 BM",
+          "text": "Place a Ravager Burrow token Wholly Within 12\" of a model in this Unit. The token has DISPLACEMENT. At the End of the Round you may reposition the entire Unit in Coherency using that token as its Leading Model."
+        },
+        {
+          "name": "CORROSIVE BILE",
+          "type": "ACTIVE",
+          "cost": "1 BM",
+          "text": "Each model places a Corrosive Bile token Within 14\" of itself. The tokens stay if this Unit is Destroyed. At the End of the Assault Phase, each Unit suffers HITS 5 (1) per token from this Unit Within 1\" of it. Then clear all this Unit’s Corrosive Bile tokens. Use Part 8.9.4 to order simultaneous effects."
+        }
+      ]
+    },
+    {
+      "phase": "Assault",
+      "weapons": [
+        {
+          "name": "PLASMA DISCHARGE",
+          "range": "12",
+          "target": "Ground",
+          "roa": "4",
+          "hit": "3+",
+          "surgeType": "Light",
+          "surgeDice": "D3+1",
+          "damage": "1",
+          "keywords": []
+        }
+      ],
+      "abilities": [
+        {
+          "name": "DEVASTATING CHARGE",
+          "type": "PASSIVE",
+          "text": "Immediately after this Unit completes a successful Charge, resolve the IMPACT (2) 4+ effect."
+        }
+      ]
+    },
+    {
+      "phase": "Combat",
+      "weapons": [
+        {
+          "name": "CLAWS",
+          "range": "E",
+          "target": "Ground",
+          "roa": "2",
+          "hit": "4+",
+          "surgeType": "-",
+          "surgeDice": "-",
+          "damage": "1",
+          "keywords": []
+        }
+      ]
+    }
+  ],
+  "upgrade": [
+    {
+      "phase": "Any phase",
+      "abilities": [
+        {
+          "name": "BLOATED BILE DUCTS",
+          "type": "PASSIVE",
+          "text": "Use a 2\" radius for Corrosive Bile."
+        }
+      ]
+    },
+    {
+      "phase": "Movement",
+      "abilities": [
+        {
+          "name": "BURROW AMBUSH",
+          "type": "PASSIVE",
+          "text": "When this Unit is nominated to deploy from the Reserves, it may resolve the PLACE (18) effect from the controlling player's Entry Edge. No model may be set Within 10\" of any Enemy model. This Unit's Activation ends."
+        }
+      ]
+    },
+    {
+      "phase": "Assault",
+      "abilities": [
+        {
+          "name": "POTENT BILE",
+          "type": "PASSIVE",
+          "text": "Apply DEBUFF Armour (1) to an Enemy Unit before it rolls Armour against HITS inflicted by this Unit’s Corrosive Bile."
+        }
+      ]
+    }
+  ]
+}

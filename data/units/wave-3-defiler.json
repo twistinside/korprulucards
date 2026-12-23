@@ -1,0 +1,145 @@
+{
+  "version": 1,
+  "sheet": {
+    "wave": 3,
+    "page": 2,
+    "faction": "ZERG"
+  },
+  "name": "DEFILER",
+  "faction": "ZERG",
+  "portrait": "defiler",
+  "stats": {
+    "speed": "7",
+    "armour": "5+",
+    "evade": "5+",
+    "hp": "8",
+    "size": "2"
+  },
+  "supply": [
+    {
+      "models": "1-1",
+      "supply": "1"
+    }
+  ],
+  "tags": [
+    "BIOLOGICAL",
+    "LIGHT",
+    "PSIONIC",
+    "GROUND"
+  ],
+  "role": "LIFESAVER",
+  "slot": "SUPPORT",
+  "base": "80MM",
+  "combat": 2,
+  "unit": [
+    {
+      "phase": "Any phase",
+      "abilities": [
+        {
+          "name": "CONSUME",
+          "type": "PASSIVE",
+          "text": "When paying BM for a Special Ability, this Unit may remove one model from a Friendly Unit Within 4\" to generate 1 BM toward the cost."
+        }
+      ]
+    },
+    {
+      "phase": "Movement",
+      "abilities": [
+        {
+          "name": "GESTATE DARK SWARM",
+          "type": "ACTIVE",
+          "cost": "0 BM",
+          "text": "Place a Dark Swarm token with DISPLACEMENT in empty space Within 4\" and in Line of Sight."
+        }
+      ]
+    },
+    {
+      "phase": "Assault",
+      "abilities": [
+        {
+          "name": "DARK SWARM",
+          "type": "REACTION",
+          "cost": "1 BM",
+          "text": "REPEATABLE. When an attack targets a Friendly Unit, check whether it and this Unit are both Within 4\" of the same Friendly Dark Swarm token. If so, the target can make an Evade Roll against this attack. A Size 1 target gains a +1 Modifier to that roll."
+        },
+        {
+          "name": "DEVASTATING CHARGE",
+          "type": "PASSIVE",
+          "text": "Immediately after this Unit completes a successful Charge, resolve the IMPACT (4) 4+ effect."
+        }
+      ]
+    },
+    {
+      "phase": "Combat",
+      "weapons": [
+        {
+          "name": "CLAWS",
+          "range": "E",
+          "target": "Ground",
+          "roa": "4",
+          "hit": "3+",
+          "surgeType": "-",
+          "surgeDice": "-",
+          "damage": "1",
+          "keywords": []
+        }
+      ]
+    }
+  ],
+  "upgrade": [
+    {
+      "phase": "Movement",
+      "abilities": [
+        {
+          "name": "BURROW AMBUSH",
+          "type": "PASSIVE",
+          "text": "When this Unit is nominated to deploy from the Reserves, it may resolve the PLACE (18) effect from the controlling player's Entry Edge. No model may be set Within 10\" of any Enemy model. This Unit's Activation ends."
+        }
+      ]
+    },
+    {
+      "phase": "Assault",
+      "abilities": [
+        {
+          "name": "PLAGUE",
+          "type": "ACTIVE",
+          "cost": "X BM",
+          "text": "Spend 1–3 BM. Place a Plague Blast Template in Line of Sight and Wholly Within 10\". For each Unit with at least one base even partly covered, roll 2 dice plus 1 die per model with a covered base. That Unit loses HIDDEN Status and suffers NON-LETHAL DAMAGE (1) for every roll meeting the threshold.",
+          "orders": [
+            {
+              "cost": "1 BM",
+              "text": "5+ on each die."
+            },
+            {
+              "cost": "2 BM",
+              "text": "4+ on each die."
+            },
+            {
+              "cost": "3 BM",
+              "text": "3+ on each die."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "Combat",
+      "weapons": [
+        {
+          "name": "CANCEROUS BITE",
+          "range": "E",
+          "target": "Ground",
+          "roa": "2",
+          "hit": "3+",
+          "surgeType": "-",
+          "surgeDice": "-",
+          "damage": "2",
+          "keywords": [
+            "CRITICAL HIT (1)",
+            "SIDEARM"
+          ]
+        }
+      ]
+    }
+  ]
+}

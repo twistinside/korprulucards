@@ -1,4 +1,4 @@
-import { addEntry, changePhase, entryPath, newUnit, previewDraft, removeEntry, setFaction } from "./editor.mjs";
+import { addEntry, cardPNGs, changePhase, entryPath, newUnit, previewDraft, removeEntry, setFaction } from "./editor.mjs";
 import { fieldLimit, hasName, validateProject } from "./model.mjs";
 import {describe,library,render} from "./browser.mjs";
 import { active, applying, choices, choose, clearChoices, moveToFront, phases, previewFace, setFront, setMode } from "./loadout.mjs";
@@ -75,6 +75,7 @@ function update(delay=0) {
   const id = ++generation;
   clearTimeout(timer);
   error();
+  $("#pngFiles").replaceChildren();
   status("Rendering…");
   $("#roster").children[index].classList.toggle("edited",changed(index));
   timer = setTimeout(async () => {
@@ -146,7 +147,7 @@ function addField(group, field) {
   if (key==="faction") return factionPicker(group);
   const multiline = ["Rules","Order","Keywords","Combat tags"].includes(label);
   const size = ["Shield","Speed","Armour","Evade","Range","Target","RoA","Hit","S Dice","Damage"].includes(label)
-      ? "third" : ["Hit points","Size","Models","Supply","Cost","Type","Army slot","Base diameter"].includes(label)
+      ? "third" : ["Hit points","Size","Models","Supply","Cost","Type","Army slot","Base size"].includes(label)
       ? "half" : "";
   const wrap = make("label",size,label);
   const input = make(key==="combat" ? "select" : multiline?"textarea":"input");
@@ -447,6 +448,17 @@ function inspector(){
     const identity=group();
     fields(identity,"",{name:"Unit name",faction:"Faction"});
     addArt(identity);
+    if (card.sheet) {
+      const {wave,page,faction} = card.sheet;
+      const note = make("p","sheetLink","Condensed rules · ");
+      const link = make("a","","Official Wave "+wave+" card ↗");
+      const suffix = wave===1 ? "" : "-W"+wave;
+      link.href = "https://starcraft-tmg.com/files/downloads/StarCraft-"+title(faction)+"-P2P"+suffix+"-Card-Sheets-A4_EN.pdf#page="+page;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      note.append(link);
+      identity.append(note);
+    }
     if(face==="unit"){
       fields(group("Characteristics"),"stats.",{...("shield" in card.stats ? {shield:"Shield"} : {}),speed:"Speed",armour:"Armour",evade:"Evade",hp:"Hit points",size:"Size"});
       const supply=group("Models & supply");
@@ -465,7 +477,7 @@ function inspector(){
       }));
       fields(group("Affiliation"),"",{tags:"Combat tags",subfaction:"Subfaction",trait:"Trait"});
     }else{
-      fields(group("Classification"),"",{role:"Combat role",slot:"Army slot",base:"Base diameter",combat:"Combat indicator (1–5)"});
+      fields(group("Classification"),"",{role:"Combat role",slot:"Army slot",base:"Base size",combat:"Combat indicator (1–5)"});
     }
     return;
   }
@@ -587,7 +599,12 @@ async function importFile(file, isArt) {
 }
 function initPresets(){
   const dialog=$("#presetDialog"), search=$("#presetSearch"), filter=$("#factionFilter");
-  const list=$("#presetList");
+  const list=$("#presetList"), wave=$("#waveFilter");
+  const waveOf=card=>card.sheet?.wave ?? 1;
+  presets.sort((a,b)=>waveOf(a.card)-waveOf(b.card));
+  const waves=new Set(presets.map(p=>waveOf(p.card)));
+  wave.add(new Option("All waves",""));
+  for(const n of [...waves].sort((a,b)=>a-b))wave.add(new Option("Wave "+n,String(n)));
   const races=new Set(presets.map(p=>p.card.faction.toUpperCase()));
   filter.add(new Option("All factions",""));
   for(const race of races)filter.add(new Option(title(race),race));
@@ -596,22 +613,25 @@ function initPresets(){
     list.replaceChildren();
     for(const {card,thumb} of presets){
       if(filter.value && card.faction.toUpperCase()!==filter.value)continue;
+      if(wave.value && waveOf(card)!==Number(wave.value))continue;
       if(![card.name,card.name+"s",card.faction,card.subfaction].some(value=>value.toLowerCase().includes(query)))continue;
       const control=button("",()=>{
         importUnit(card);
         dialog.close();
       });
-      control.append(portrait(card.name,thumb),make("strong","",title(card.name)),make("span","",title(card.faction)));
+      const image=portrait(card.name,thumb);
+      if(thumb)image.loading="lazy";
+      control.append(image,make("strong","",title(card.name)),make("span","",title(card.faction)+" · Wave "+waveOf(card)));
       list.append(control);
     }
     list.scrollTop=0;
     $("#noPresets").hidden=!!list.childElementCount;
   }
-  search.oninput=filter.onchange=show;
+  search.oninput=filter.onchange=wave.onchange=show;
   search.onkeydown=e=>{if(e.key==="Enter" && list.childElementCount===1)list.firstChild.click()};
   $("#presets").disabled=!presets.length;
   $("#presets").onclick=()=>{
-    search.value=filter.value="";
+    search.value=filter.value=wave.value="";
     show();
     dialog.showModal();
     search.focus();
@@ -637,14 +657,31 @@ function editJSON(){
   $("#applyJSON").onclick=()=>apply(false);
   $("#jsonDialog").showModal();
 }
-async function fullSize(zoom) {
-  const name = slug()+(active(current())?"-loadout":"")+"-"+face+".png";
-  const button = zoom ? $("#zoom") : $("#download");
+async function exportCard() {
+  const control = $("#download");
+  if (control.disabled) return;
+  control.disabled = true;
+  const id = generation;
+  const prefix = slug()+(active(current())?"-loadout":"");
+  try {
+    const files = await cardPNGs(current(),render);
+    const retries = [];
+    for (const {face,blob} of files) {
+      const save = ()=>downloadBlob(blob,prefix+"-"+face+".png");
+      save();
+      // Some browsers ask permission for the second automatic download.
+      retries.push(button(face==="unit" ? "Unit PNG" : "Upgrade PNG",save));
+    }
+    if (generation===id) $("#pngFiles").replaceChildren(...retries);
+  } catch(e) { error(e.message); }
+  finally { control.disabled = false; }
+}
+async function zoomCard() {
+  const button = $("#zoom");
   button.disabled = true;
   try {
     const project = current(), side = face;
     const {blob} = await render({card:project,face:side},"png");
-    if (!zoom) return downloadBlob(blob,name);
     if (project!==current() || side!==face) return;
     modalURL = URL.createObjectURL(blob);
     $("#large img").src = modalURL;
@@ -694,8 +731,8 @@ async function start() {
       importFile(file,id==="#portraitFile");
     };
   }
-  $("#download").onclick = ()=>fullSize(false);
-  $("#zoom").onclick = $("#preview").onclick = ()=>fullSize(true);
+  $("#download").onclick = exportCard;
+  $("#zoom").onclick = $("#preview").onclick = zoomCard;
   $("#large").onclick = ()=>$("#large").close();
   $("#large").onclose = ()=>URL.revokeObjectURL(modalURL);
   $("#load").onclick = ()=>$("#projectFile").click();

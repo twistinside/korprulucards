@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { catalog, read, unit } from "./support.mjs";
+import { catalog, read, unit, units } from "./support.mjs";
 import { parse, flatten, readProject } from "../web/model.mjs";
 import { emphasis } from "../web/emphasis.mjs";
 import { arrange, choices, choose, setFront } from "../web/loadout.mjs";
@@ -90,7 +90,7 @@ const abilities = (phases) => phases.flatMap((p) => p.abilities.map((a) => [p.ph
 test("every upgrade subset filters, equips and moves without mutating the draft", () => {
   let tested = 0,
     conflicts = 0;
-  for (const source of catalog) {
+  for (const source of units) {
     const total = choices(source).length;
     for (let flags = 0; flags < 2 ** total; flags++) {
       const draft = structuredClone(source);

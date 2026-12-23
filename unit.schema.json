@@ -7,6 +7,14 @@
   "properties": {
     "$schema": {"type": "string"},
     "version": {"const": 1},
+    "sheet": {
+      "type": "object", "additionalProperties": false, "required": ["wave", "page", "faction"],
+      "properties": {
+        "wave": {"type": "integer", "minimum": 1},
+        "page": {"type": "integer", "minimum": 1},
+        "faction": {"enum": ["PROTOSS", "TERRAN", "ZERG"]}
+      }
+    },
     "name": {"$ref": "#/$defs/name"},
     "faction": {"$ref": "#/$defs/name"},
     "subfaction": {"$ref": "#/$defs/label"},

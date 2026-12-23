@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "sheet": {
+    "wave": 2,
+    "page": 2,
+    "faction": "PROTOSS"
+  },
+  "name": "ZERATUL",
+  "faction": "PROTOSS",
+  "portrait": "zeratul",
+  "stats": {
+    "shield": "3",
+    "speed": "7",
+    "armour": "5+",
+    "evade": "5+",
+    "hp": "5",
+    "size": "2"
+  },
+  "supply": [
+    {
+      "models": "1-1",
+      "supply": "1"
+    }
+  ],
+  "tags": [
+    "BIOLOGICAL",
+    "PSIONIC",
+    "GROUND"
+  ],
+  "role": "DAMAGE DEALER",
+  "slot": "HERO",
+  "base": "40MM",
+  "combat": 1,
+  "unit": [
+    {
+      "phase": "Any phase",
+      "abilities": [
+        {
+          "name": "ONE WITH THE SHADOWS",
+          "type": "PASSIVE",
+          "text": "This Unit gains HIDDEN Status once it finishes resolving an action."
+        },
+        {
+          "name": "PROPHETIC VISION",
+          "type": "REACTION",
+          "cost": "1 PE",
+          "text": "REPEATABLE. When an attack targets this Unit, set its Evade to an unmodifiable 4+ for that attack."
+        }
+      ]
+    },
+    {
+      "phase": "Movement",
+      "abilities": [
+        {
+          "name": "SENTENCED TO DEATH",
+          "type": "ACTIVE",
+          "cost": "1 PE",
+          "text": "Choose an Enemy Unit on the battlefield. Zeratul’s weapon gains CRITICAL HIT (2) on each Close Combat Attack against that Unit."
+        },
+        {
+          "name": "VOID PRISON",
+          "type": "ACTIVE",
+          "cost": "1 PE",
+          "text": "Put a Faction Indicator Within 8\" of this Unit on the battlefield. Enemy Units suffer DEBUFF Speed (2) while Within 2\" of the indicator."
+        }
+      ]
+    },
+    {
+      "phase": "Assault",
+      "abilities": [
+        {
+          "name": "VOID BLINK",
+          "type": "ACTIVE",
+          "cost": "1 PE",
+          "text": "This Unit can use PLACE (6) if Unengaged."
+        },
+        {
+          "name": "DEVASTATING CHARGE",
+          "type": "PASSIVE",
+          "text": "Immediately after this Unit completes a successful Charge, resolve the IMPACT (4) 4+ effect."
+        }
+      ]
+    },
+    {
+      "phase": "Combat",
+      "weapons": [
+        {
+          "name": "MASTER WARP BLADE",
+          "range": "E",
+          "target": "Ground",
+          "roa": "4",
+          "hit": "3+",
+          "surgeType": "Light, Armoured",
+          "surgeDice": "D3",
+          "damage": "2",
+          "keywords": [
+            "INSTANT"
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "name": "SHADOW STRIKE",
+          "type": "ACTIVE",
+          "cost": "1 PE",
+          "text": "Inflict HITS 4 (1) on every Enemy Unit Engaged with this Unit."
+        }
+      ]
+    }
+  ],
+  "upgrade": [],
+  "trait": "UNIQUE"
+}

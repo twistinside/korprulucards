@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "sheet": {
+    "wave": 3,
+    "page": 1,
+    "faction": "PROTOSS"
+  },
+  "name": "TASSADAR",
+  "faction": "PROTOSS",
+  "portrait": "tassadar",
+  "stats": {
+    "shield": "3",
+    "speed": "7",
+    "armour": "5+",
+    "evade": "5+",
+    "hp": "6",
+    "size": "2"
+  },
+  "supply": [
+    {
+      "models": "1-1",
+      "supply": "1"
+    }
+  ],
+  "tags": [
+    "BIOLOGICAL",
+    "PSIONIC",
+    "GROUND"
+  ],
+  "role": "TACTICIAN",
+  "slot": "HERO",
+  "base": "40MM",
+  "combat": 4,
+  "unit": [
+    {
+      "phase": "Any phase",
+      "abilities": [
+        {
+          "name": "COMMANDER",
+          "type": "PASSIVE",
+          "text": "Treat this Unit’s Supply characteristic as increased by 1 for Controlling and Contesting Mission Markers, completing objectives, and resolving Disengage checks."
+        }
+      ]
+    },
+    {
+      "phase": "Movement",
+      "abilities": [
+        {
+          "name": "FORCE WALL",
+          "type": "ACTIVE",
+          "cost": "1 PE",
+          "text": "Place two Force Wall tokens Wholly Within 8\" in unoccupied space. Units of Size 2 or less cannot cross a Force Wall. A Size 3 or larger model may cross it, removing the wall afterward."
+        },
+        {
+          "name": "KHALA'S GIFT",
+          "type": "ACTIVE",
+          "cost": "0 PE",
+          "text": "Choose another Friendly Biological Unit Within 12\". Until this Round ends, reduce the cost of its first Special Ability by 1, to a minimum of 0."
+        },
+        {
+          "name": "EXECUTOR'S WILL",
+          "type": "ACTIVE",
+          "cost": "1 PE",
+          "text": "Mark two Enemy Units on the battlefield with one Faction Indicator each. Ignore Line of Sight. In the next Assault Phase, if either marked Unit ends its Activation with its indicator still in play, you may Activate two Friendly Units in succession. Remove both markers after any Enemy Unit finishes its Activation in that Assault Phase."
+        }
+      ]
+    },
+    {
+      "phase": "Assault",
+      "weapons": [
+        {
+          "name": "RESONANCE BEAM",
+          "range": "12",
+          "target": "All",
+          "roa": "6",
+          "hit": "3+",
+          "surgeType": "Armoured",
+          "surgeDice": "D3",
+          "damage": "1",
+          "keywords": [
+            "INSTANT"
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "name": "PSI LIGHTNING",
+          "type": "ACTIVE",
+          "cost": "0 PE",
+          "text": "Deal 1 Damage to every Unit Within 2\" of at least one Friendly Force Wall token."
+        },
+        {
+          "name": "TELEKINETIC PUSH",
+          "type": "ACTIVE",
+          "cost": "1 PE",
+          "text": "Reposition every Friendly Force Wall token Wholly Within 6\" of its current location."
+        }
+      ]
+    },
+    {
+      "phase": "Combat",
+      "weapons": [
+        {
+          "name": "STRIKE",
+          "range": "E",
+          "target": "Ground",
+          "roa": "6",
+          "hit": "4+",
+          "surgeType": "-",
+          "surgeDice": "-",
+          "damage": "1",
+          "keywords": []
+        }
+      ]
+    }
+  ],
+  "upgrade": [],
+  "trait": "UNIQUE"
+}

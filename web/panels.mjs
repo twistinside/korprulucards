@@ -12,6 +12,17 @@ const nominal = (7 * 300) / 72;
 const insetFor = (i, back) => (!i && back ? 12 : 6);
 const lineBaseline = (n, size) => 9 + size * 0.85 + n * (size + 5);
 
+function cellLines(text, font, limit) {
+  const lines = [];
+  for (const word of text.split(/\s+/)) {
+    // Single tokens such as a range or dice value fit locally in their cell.
+    if (lines.length && width(lines.at(-1) + " " + word, font) <= limit)
+      lines[lines.length - 1] += " " + word;
+    else lines.push(word);
+  }
+  return lines;
+}
+
 function tableLine(weapon, size, back) {
   const data = [weapon.name, ...weaponStats.map((k) => String(weapon[k])), weapon.keywords.join(", ") || "-"];
   const cells = [];
@@ -19,19 +30,25 @@ function tableLine(weapon, size, back) {
   for (const [i, text] of data.entries()) {
     const font = i === 0 ? "heavy" : i === 8 ? "bold" : "regular";
     const limit = (columns[i] - 2 * insetFor(i, back)) / size;
-    const lines = [];
-    for (const word of text.split(/\s+/)) {
-      // Single tokens such as a range or dice value fit locally in their cell.
-      if (lines.length && width(lines.at(-1) + " " + word, font) <= limit)
-        lines[lines.length - 1] += " " + word;
-      else lines.push(word);
-    }
-    cells.push({ lines, font });
+    cells.push({ lines: cellLines(text, font, limit), font });
   }
   const nameLines = cells[0].lines.length;
-  const count = Math.max(nameLines + (replaces ? 1 : 0), ...cells.slice(1).map((cell) => cell.lines.length));
-  const note = replaces ? { target: replaces, baseline: Math.round(lineBaseline(nameLines, size)) } : null;
-  return { cells, note, height: Math.round(count * (size + 5) + 13) };
+  let note = null;
+  if (replaces) {
+    // Allow modest compression on short replacements, then wrap at a word
+    // boundary. Leave room for the arrow and the FOR prefix.
+    const em = (size * 6) / 7;
+    const available = (columns[0] - 2 * insetFor(0, back) - 1) / em - 2.7;
+    note = {
+      target: replaces,
+      lines: cellLines(replaces, "bold", available / 0.86),
+      baseline: Math.round(lineBaseline(nameLines, size)),
+      leading: em,
+    };
+  }
+  const extra = note ? size + 5 + (note.lines.length - 1) * note.leading : 0;
+  const content = Math.max(...cells.map((cell, i) => cell.lines.length * (size + 5) + (i ? 0 : extra)));
+  return { cells, note, height: Math.round(content + 13) };
 }
 
 function table(phase, size, back) {
@@ -48,8 +65,9 @@ function table(phase, size, back) {
 
 // The printed 6 pt marker is a solid square arrow with a half-width stem.
 // Reserve its space independently so long weapon names never squash the icon.
-function drawReplacement(ctx, type, target, x, baseline, limit, size, field) {
-  const em = (size * 6) / 7;
+function drawReplacement(ctx, type, note, x, top, limit, field) {
+  const { lines, leading: em } = note;
+  const baseline = top + note.baseline;
   const ink = "#000";
   const center = x + 0.445 * em;
   const half = 0.36 * em;
@@ -68,16 +86,19 @@ function drawReplacement(ctx, type, target, x, baseline, limit, size, field) {
     ink,
   );
   const prefix = x + 1.09 * em;
-  const tight = prefix + (1.61 + width(target, "bold")) * em > x + limit;
+  const tight = prefix + (1.61 + width(lines[0], "bold")) * em > x + limit;
   const start = prefix + (tight ? 1.45 : 1.61) * em;
   type.label(ctx, "FOR", prefix, baseline, (tight ? 1.33 : 1.41) * em, em, "regular", ink, false, true, {
     minScaleX: 0.8,
   });
-  type.label(ctx, target, start, baseline, x + limit - start, em, "bold", ink, false, false, {
-    field,
-    tracking: tight ? -0.04 : 0,
-    minScaleX: 0.6,
-  });
+  for (const [i, line] of lines.entries()) {
+    const left = i ? prefix : start;
+    type.label(ctx, line, left, baseline + i * em, x + limit - left, em, "bold", ink, false, false, {
+      field,
+      tracking: !i && tight ? -0.04 : 0,
+      minScaleX: 0.6,
+    });
+  }
 }
 
 function drawTable(ctx, type, rows, y, size, back, weapons, paths) {
@@ -107,17 +128,7 @@ function drawTable(ctx, type, rows, y, size, back, weapons, paths) {
           { field: path && path + "." + weaponKeys[i] },
         );
       });
-      if (note)
-        drawReplacement(
-          ctx,
-          type,
-          note.target,
-          x + inset,
-          y + note.baseline,
-          limit,
-          size,
-          path + ".replaces",
-        );
+      if (note) drawReplacement(ctx, type, note, x + inset, y, limit, path + ".replaces");
       x += w;
     });
     y += row.height;
@@ -138,7 +149,16 @@ function planPanel(panel, size, back, singleColumn) {
   const height = groups.length
     ? bodyTop + flow.height + (back ? (single ? 48 : 43) : 41)
     : tableEnd + (back ? 36 : 34);
-  return { height: Math.max(60, Math.round(height)), banner, rows, bodyTop, entries: flow.entries };
+  // A line ending close to the right edge needs room for the 36 px corner cut.
+  let bottom = Math.max(60, Math.round(height));
+  for (const run of flow.entries) {
+    const last = run.items.at(-1);
+    if (!last) continue;
+    const rightGap = 1853 - last.x - last.w;
+    const textBottom = bodyTop + run.y + last.y + 22 + size;
+    bottom = Math.max(bottom, Math.ceil(textBottom + 36 - rightGap));
+  }
+  return { height: bottom, banner, rows, bodyTop, entries: flow.entries };
 }
 
 // Try full-size columns first. Tighten the gaps and allow full-width wrapping
@@ -170,21 +190,23 @@ function measure(panels, back, limit) {
   );
 }
 
-export function body(ctx, type, phases, mask, moved, back, faction, color, paths) {
+export function layoutBody(phases, mask, moved, back, faction, color) {
   const panels = phases.map((phase) => ({
     phase,
     banner: bannerFor(phase.phase, back, faction, color),
     groups: abilityGroups(phase.abilities, mask, moved),
   }));
   const limit = back ? 1134 : 1166;
-  const { size, plan } = measure(panels, back, limit);
+  return measure(panels, back, limit);
+}
+
+export function drawBody(ctx, type, phases, { size, plan }, back, paths) {
   for (const [i, { top, height, banner, rows, bodyTop, entries }] of plan.entries()) {
     plate(ctx, banner.left + 2, top + 2, 1853, top + height - 2, "#fff", 36, banner.accent);
     drawTable(ctx, type, rows, top + 65, size, back, phases[i].weapons, paths);
     drawAbilities(ctx, type, entries, top + bodyTop, size, banner.accent);
     drawBanner(ctx, type, banner, top);
   }
-  return { size, plan };
 }
 
 // Preview hit boxes follow the measured text even when a loadout changes its
@@ -219,7 +241,7 @@ export function panelBoxes(layout, phases, paths) {
             526,
             y + row.note.baseline - layout.size,
             columns[0] - 8,
-            layout.size + 5,
+            layout.size + 5 + (row.note.lines.length - 1) * row.note.leading,
           );
       }
       y += row.height;

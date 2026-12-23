@@ -1,9 +1,17 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { newUnit, setFaction, addEntry, changePhase, entryPath, removeEntry } from "../web/editor.mjs";
+import {
+  cardPNGs,
+  newUnit,
+  setFaction,
+  addEntry,
+  changePhase,
+  entryPath,
+  removeEntry,
+} from "../web/editor.mjs";
 import { arrange, choices, choose, setFront, setMode } from "../web/loadout.mjs";
 import { readProject, faces } from "../web/model.mjs";
-import { catalog, render, unit } from "./support.mjs";
+import { units, render, unit } from "./support.mjs";
 
 test("an empty editor needs no library and supports a first entry on either side", async () => {
   const draft = readProject(newUnit(), []);
@@ -53,7 +61,7 @@ test("an empty editor needs no library and supports a first entry on either side
 });
 
 test("the editor can construct every preset phase and entry from a blank draft", () => {
-  for (const source of catalog) {
+  for (const source of units) {
     const draft = newUnit(source.faction);
     for (const side of faces) {
       for (const [i, panel] of source[side].entries()) {
@@ -85,4 +93,65 @@ test("opening a preset again has no dependency on the first draft or on a catalo
   const next = readProject(source, []);
   assert.deepEqual(next, unit("jim-raynor"));
   assert.notDeepEqual(next, draft);
+});
+
+test("paired PNGs use one snapshot, including an empty upgrade face", async () => {
+  const draft = newUnit();
+  draft.name = "FIRST";
+  const files = await cardPNGs(draft, async ({ card, face }, mode) => {
+    assert.equal(mode, "png");
+    assert.equal(card.name, "FIRST");
+    draft.name = "NEXT";
+    return { blob: new Blob([face], { type: "image/png" }) };
+  });
+  assert.deepEqual(
+    files.map((file) => file.face),
+    ["unit", "upgrade"],
+  );
+  for (const { face, blob } of files) assert.equal(await blob.text(), face);
+});
+
+test("a broken upgrade face rejects the pair and identifies the problem side", async () => {
+  const draft = newUnit();
+  draft.role = "W".repeat(80);
+  await assert.rejects(
+    cardPNGs(draft, async ({ card, face }) => {
+      const { canvas } = await render(card, face);
+      return { blob: new Blob([canvas.toBuffer("image/png")]) };
+    }),
+    /upgrade face.*Shorten/,
+  );
+});
+
+test("Wave 2 and 3 presets map to the unit pages of each English sheet", () => {
+  const sheets = [
+    [2, "TERRAN", ["siege-tank"]],
+    [2, "PROTOSS", ["immortal", "zeratul", "nerazim-watchers-adept"]],
+    [2, "ZERG", ["ravager"]],
+    [
+      3,
+      "TERRAN",
+      [
+        "nova-stealth-mode",
+        "nova-assault-mode",
+        "holo-decoy",
+        "sabotage-drone",
+        "spec-ops-marauder-marauder",
+        "raven",
+        "auto-turret",
+      ],
+    ],
+    [3, "PROTOSS", ["tassadar", "twilight-templar-high-templar", "high-templar"]],
+    [3, "ZERG", ["zagara", "defiler", "vileling-zergling", "bile-launcher"]],
+  ];
+  for (const [wave, faction, pages] of sheets) {
+    const entries = units.filter((c) => c.sheet?.wave === wave && c.faction === faction);
+    assert.equal(entries.length, pages.length);
+    for (const [i, id] of pages.entries()) {
+      const card = entries.find((c) => c.sheet.page === i + 1);
+      assert.equal(card?.portrait, id);
+      assert.equal(card.sheet.faction, faction);
+      assert.deepEqual(readProject(JSON.parse(JSON.stringify(card)), []), card);
+    }
+  }
 });

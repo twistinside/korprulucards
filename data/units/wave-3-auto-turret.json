@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "sheet": {
+    "wave": 3,
+    "page": 7,
+    "faction": "TERRAN"
+  },
+  "name": "AUTO-TURRET",
+  "faction": "TERRAN",
+  "portrait": "auto-turret",
+  "stats": {
+    "speed": "-",
+    "armour": "5+",
+    "evade": "-",
+    "hp": "3",
+    "size": "2"
+  },
+  "supply": [
+    {
+      "models": "1-1",
+      "supply": "0"
+    }
+  ],
+  "tags": [
+    "ARMOURED",
+    "MECHANICAL",
+    "GROUND"
+  ],
+  "role": "DAMAGE DEALER",
+  "slot": "",
+  "base": "40MM",
+  "combat": 3,
+  "unit": [
+    {
+      "phase": "Any phase",
+      "abilities": [
+        {
+          "name": "TIMED LIFE",
+          "type": "PASSIVE",
+          "text": "At the End of the Round, remove this Unit."
+        },
+        {
+          "name": "STRUCTURE",
+          "type": "PASSIVE",
+          "text": "This Unit cannot be Activated in any Phase and cannot perform actions. Additionally, its Current Supply Value is treated as 0, and it can never Control or Contest Mission Markers, ignoring the standard Zero Supply Exception. This Unit cannot be a target of an ability, unless stated otherwise."
+        }
+      ]
+    },
+    {
+      "phase": "Assault",
+      "weapons": [
+        {
+          "name": "GAUSS CANNON",
+          "range": "8",
+          "target": "All",
+          "roa": "6",
+          "hit": "3+",
+          "surgeType": "-",
+          "surgeDice": "-",
+          "damage": "1",
+          "keywords": [
+            "PINPOINT"
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "name": "OVERWATCH",
+          "type": "REACTION",
+          "cost": "0 CP",
+          "text": "Immediately make a Ranged Attack against an Enemy Unit when it finishes its Activation Within 8\" of this Unit."
+        }
+      ]
+    }
+  ],
+  "upgrade": []
+}

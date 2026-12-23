@@ -248,14 +248,18 @@ function nameLines(name, max) {
   const suffix = text.lastIndexOf(" (");
   if (suffix > 0) {
     const pair = [text.slice(0, suffix), text.slice(suffix + 1)];
-    if (pair.every((t) => width(t, "display") * em <= max)) return pair;
+    if (pair.every((t) => width(t, "display") * em <= max * 1.1)) return pair;
   }
+  return balancedLines(text, "display");
+}
+
+function balancedLines(text, font) {
   const words = text.split(/\s+/);
   let lines = [text],
     best = Infinity;
   for (let i = 1; i < words.length; i++) {
     const split = [words.slice(0, i).join(" "), words.slice(i).join(" ")];
-    const score = Math.max(...split.map((t) => width(t, "display")));
+    const score = Math.max(...split.map((t) => width(t, font)));
     if (score < best) {
       lines = split;
       best = score;
@@ -328,7 +332,12 @@ function drawTrait(ctx, label, text, gold) {
   label("trait", text, x - 78, 223.12, 156, 8.16 * point, "#fff", "bold", true, false, { scaleX: 1 / 1.02 });
 }
 
-function drawAffiliation(ctx, label, card, accent, dark) {
+function drawAffiliation(ctx, label, card, accent, dark, panels) {
+  // Leave room for the bottom panel, including a second line on a long badge.
+  let right = 571;
+  for (const { top, height, banner } of panels) {
+    if (top < 1120 && top + height > 1072) right = Math.min(right, banner.left - 14);
+  }
   const faction = card.faction.toUpperCase();
   const gold = faction === "PROTOSS";
   const swarm = faction === "ZERG";
@@ -340,15 +349,18 @@ function drawAffiliation(ctx, label, card, accent, dark) {
   for (const key of ["faction", "subfaction"]) {
     const text = card[key].toUpperCase();
     if (!text) continue;
-    const measured = width(text, "black", factionStyle) * pt;
+    const measure = (line) => width(line, "black", factionStyle) * pt;
     const gap = gold ? 24.8 : 20.3;
-    const maxWidth = key === "faction" && card.subfaction ? 215 : 571 - x;
+    const maxWidth = key === "faction" && card.subfaction ? 215 : right - x;
+    const lines =
+      key === "subfaction" && measure(text) + padding + 6 > maxWidth ? balancedLines(text, "black") : [text];
+    const measured = Math.max(...lines.map(measure));
     const w = Math.min(
       maxWidth,
       key === "faction" && primary ? primary : measured + padding * 2 + (swarm ? 4 : 0),
     );
     const fill = gradient(ctx, x, 0, x + w, 0, gold ? ["#ffcf00", "#cd9600"] : [accent, dark]);
-    plate(ctx, x, 1072.44, x + w, 1119.4, fill, 11.8);
+    plate(ctx, x, 1072.44 - (lines.length - 1) * pt, x + w, 1119.4, fill, 11.8);
     ctx.save();
     if (gold) {
       ctx.shadowColor = "#523600cc";
@@ -363,31 +375,34 @@ function drawAffiliation(ctx, label, card, accent, dark) {
           : padding
         : Math.min(padding, w * 0.18);
 
-    label(
-      key,
-      text,
-      x + inset,
-      gold ? 1107.65 : 1108.07,
-      w - inset - 6,
-      pt,
-      "#fff",
-      "black",
-      false,
-      false,
-      factionStyle,
-    );
+    for (const [i, line] of lines.entries())
+      label(
+        key,
+        line,
+        x + inset,
+        (gold ? 1107.65 : 1108.07) - (lines.length - 1 - i) * pt,
+        w - inset - 6,
+        pt,
+        "#fff",
+        "black",
+        false,
+        false,
+        factionStyle,
+      );
     ctx.restore();
     x += w + gap;
   }
 }
 
-export function drawFrame(ctx, type, card, face, art, [accent, dark, light], emblem, small) {
+export function drawFrame(ctx, type, card, face, art, [accent, dark, light], emblem, small, panels) {
   const boxes = {};
   const back = face === "upgrade";
   const faction = card.faction.toUpperCase();
   const gold = faction === "PROTOSS";
   const box = (key, x, y, w, h) => {
-    boxes[key] = [x, y, x + w, y + h].map((v) => (v * 72) / 300);
+    const bounds = [x, y, x + w, y + h].map((v) => (v * 72) / 300);
+    if (boxes[key]) bounds[1] = Math.min(boxes[key][1], bounds[1]);
+    boxes[key] = bounds;
   };
   function label(
     key,
@@ -628,7 +643,7 @@ export function drawFrame(ctx, type, card, face, art, [accent, dark, light], emb
       ctx.fill(emblem);
       ctx.restore();
     }
-    drawAffiliation(ctx, label, card, accent, dark);
+    drawAffiliation(ctx, label, card, accent, dark, panels);
     polygon(
       ctx,
       [
@@ -670,7 +685,7 @@ export function drawFrame(ctx, type, card, face, art, [accent, dark, light], emb
       label(key, card[key].toUpperCase(), x + 10, 123, end - x - 20, 34);
     }
     if (card.base !== "") {
-      const text = (String(card.base).includes("×") ? "" : "Ø ") + card.base;
+      const text = (/^\d+(?:[.,]\d+)?(?:\s*mm)?$/i.test(card.base) ? "Ø " : "") + card.base;
       const end = Math.min(392, 104 + width(text, "black") * 34);
       plate(ctx, 59, 1071, end, 1120, "#112b3d");
       label("base", text, 68, 1107, end - 77, 34);

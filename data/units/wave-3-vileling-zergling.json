@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "sheet": {
+    "wave": 3,
+    "page": 3,
+    "faction": "ZERG"
+  },
+  "name": "VILELING (ZERGLING)",
+  "faction": "ZERG",
+  "portrait": "vileling-zergling",
+  "stats": {
+    "speed": "4/8",
+    "armour": "6+",
+    "evade": "5+",
+    "hp": "1",
+    "size": "1"
+  },
+  "supply": [
+    {
+      "models": "1-6",
+      "supply": "1"
+    },
+    {
+      "models": "7-18",
+      "supply": "2"
+    }
+  ],
+  "tags": [
+    "BIOLOGICAL",
+    "LIGHT",
+    "GROUND"
+  ],
+  "role": "DAMAGE DEALER",
+  "slot": "CORE",
+  "base": "32MM",
+  "combat": 1,
+  "unit": [
+    {
+      "phase": "Any phase",
+      "abilities": [
+        {
+          "name": "SQUADRON",
+          "type": "PASSIVE",
+          "text": "This Unit’s Horizontal Coherency is 4\"."
+        }
+      ]
+    },
+    {
+      "phase": "Movement",
+      "abilities": [
+        {
+          "name": "ZERGLING RECONSTITUTION",
+          "type": "ACTIVE",
+          "cost": "1 BM",
+          "text": "Resolve the RESPAWN (2) effect, or RESPAWN (3) if the Unit is ON CREEP."
+        },
+        {
+          "name": "BURROW AMBUSH",
+          "type": "PASSIVE",
+          "text": "When this Unit is nominated to deploy from the Reserves, it may resolve the PLACE (18) effect from the controlling player's Entry Edge. No model may be set Within 10\" of any Enemy model. This Unit's Activation ends."
+        }
+      ]
+    },
+    {
+      "phase": "Assault",
+      "abilities": [
+        {
+          "name": "DEVASTATING CHARGE",
+          "type": "PASSIVE",
+          "text": "Immediately after this Unit completes a successful Charge, resolve the IMPACT (1) 5+ effect."
+        },
+        {
+          "name": "METABOLIC BOOST",
+          "type": "ACTIVE",
+          "cost": "1 BM",
+          "text": "When determining Charge Distance for this Unit, roll 2D6 instead of D6 and use the higher result to add to the Unit’s Speed characteristic."
+        }
+      ]
+    },
+    {
+      "phase": "Combat",
+      "weapons": [
+        {
+          "name": "CLAWS",
+          "range": "E",
+          "target": "Ground",
+          "roa": "2",
+          "hit": "5+",
+          "surgeType": "-",
+          "surgeDice": "-",
+          "damage": "1",
+          "keywords": []
+        }
+      ],
+      "abilities": [
+        {
+          "name": "DEBILITATING CLAWS",
+          "type": "PASSIVE",
+          "text": "After this Unit damages an Enemy Unit, give all of that Enemy Unit’s Weapons DEBUFF Hit (1)."
+        }
+      ]
+    }
+  ],
+  "upgrade": [],
+  "subfaction": "ZAGARA'S SWARM"
+}

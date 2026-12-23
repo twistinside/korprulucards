@@ -1,0 +1,148 @@
+{
+  "version": 1,
+  "sheet": {
+    "wave": 3,
+    "page": 1,
+    "faction": "ZERG"
+  },
+  "name": "ZAGARA",
+  "faction": "ZERG",
+  "portrait": "zagara",
+  "stats": {
+    "speed": "7",
+    "armour": "4+",
+    "evade": "6+",
+    "hp": "10",
+    "size": "3"
+  },
+  "supply": [
+    {
+      "models": "1-1",
+      "supply": "1"
+    }
+  ],
+  "tags": [
+    "BIOLOGICAL",
+    "PSIONIC",
+    "GROUND"
+  ],
+  "role": "TACTICIAN",
+  "slot": "HERO",
+  "base": "100MM",
+  "combat": 3,
+  "unit": [
+    {
+      "phase": "Any phase",
+      "abilities": [
+        {
+          "name": "COMMANDER",
+          "type": "PASSIVE",
+          "text": "Treat this Unit’s Supply characteristic as increased by 1 for Controlling and Contesting Mission Markers, completing objectives, and resolving Disengage checks."
+        },
+        {
+          "name": "TRANSFUSION",
+          "type": "REACTION",
+          "cost": "1 BM",
+          "text": "Use when another Friendly Biological Unit (including a Structure) suffers Damage Within 4\". Reduce the Total Damage before allocation by 2."
+        },
+        {
+          "name": "PSIONIC LINK",
+          "type": "PASSIVE",
+          "text": "Once per Round, if there are at least 7 Friendly models Within 6\" of this Unit, it may resolve its Special Ability with the BM cost reduced by 1."
+        }
+      ]
+    },
+    {
+      "phase": "Movement",
+      "abilities": [
+        {
+          "name": "INFESTED DROP",
+          "type": "PASSIVE",
+          "text": "Use Zagara’s base as an Entry Edge. Each Round, Friendly Units costing a combined 1 Supply may Deploy from it."
+        }
+      ]
+    },
+    {
+      "phase": "Assault",
+      "weapons": [
+        {
+          "name": "ZAGARA'S TALONS",
+          "range": "8",
+          "target": "Ground",
+          "roa": "4",
+          "hit": "3+",
+          "surgeType": "Light, Armoured",
+          "surgeDice": "D3",
+          "damage": "2",
+          "keywords": []
+        },
+        {
+          "name": "ZAGARA'S ACID SPINES",
+          "range": "14",
+          "target": "Flying",
+          "roa": "8",
+          "hit": "3+",
+          "surgeType": "Light, Armoured",
+          "surgeDice": "D3",
+          "damage": "1",
+          "keywords": []
+        }
+      ],
+      "abilities": [
+        {
+          "name": "INDOMITABLE",
+          "type": "PASSIVE",
+          "text": "While Engaged, this Unit may target and be targeted by Unengaged Enemy Units. In both cases, the defending Unit gains an Evade Roll against those attacks."
+        },
+        {
+          "name": "DEVASTATING CHARGE",
+          "type": "PASSIVE",
+          "text": "Immediately resolve IMPACT (6) 3+ after this Unit succeeds on a Charge."
+        }
+      ]
+    },
+    {
+      "phase": "Combat",
+      "weapons": [
+        {
+          "name": "TALONS",
+          "range": "E",
+          "target": "Ground",
+          "roa": "4",
+          "hit": "3+",
+          "surgeType": "-",
+          "surgeDice": "-",
+          "damage": "1",
+          "keywords": []
+        }
+      ]
+    }
+  ],
+  "upgrade": [
+    {
+      "phase": "Movement",
+      "abilities": [
+        {
+          "name": "BROODMOTHER",
+          "type": "ACTIVE",
+          "cost": "1 BM",
+          "text": "Choose one effect for all Friendly Units, ignoring Line of Sight. You cannot repeat the choice from the previous Round.",
+          "orders": [
+            {
+              "cost": "",
+              "text": "Size 1 Units add a +1 Modifier to every IMPACT Roll."
+            },
+            {
+              "cost": "",
+              "text": "Give each Weapon of a Size 2 Unit CRITICAL HIT (1)."
+            },
+            {
+              "cost": "",
+              "text": "Give Units of Size 3 or greater TOUGH (1)."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

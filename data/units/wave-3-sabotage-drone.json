@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "sheet": {
+    "wave": 3,
+    "page": 4,
+    "faction": "TERRAN"
+  },
+  "name": "SABOTAGE DRONE",
+  "faction": "TERRAN",
+  "portrait": "sabotage-drone",
+  "stats": {
+    "speed": "-",
+    "armour": "6+",
+    "evade": "6+",
+    "hp": "3",
+    "size": "1"
+  },
+  "supply": [
+    {
+      "models": "1-1",
+      "supply": "0"
+    }
+  ],
+  "tags": [
+    "ARMOURED",
+    "MECHANICAL",
+    "GROUND"
+  ],
+  "role": "DAMAGE DEALER",
+  "slot": "",
+  "base": "40MM",
+  "combat": null,
+  "unit": [
+    {
+      "phase": "Any phase",
+      "abilities": [
+        {
+          "name": "STRUCTURE",
+          "type": "PASSIVE",
+          "text": "This Unit cannot be Activated in any Phase and cannot perform actions. Additionally, its Current Supply Value is treated as 0, and it can never Control or Contest Mission Markers, ignoring the standard Zero Supply Exception. This Unit cannot be a target of an ability, unless stated otherwise."
+        }
+      ]
+    },
+    {
+      "phase": "Assault",
+      "abilities": [
+        {
+          "name": "HAVE A NICE DAY",
+          "type": "PASSIVE",
+          "text": "At the End of the Assault Phase, each Unit Within 3\" suffers HITS 5 (1). Include Units with the Structure ability and apply HITS 5 (1) to those Units a second time."
+        }
+      ]
+    }
+  ],
+  "upgrade": [],
+  "subfaction": "NOVA COVERT OPS"
+}

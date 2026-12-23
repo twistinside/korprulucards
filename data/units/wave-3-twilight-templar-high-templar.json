@@ -1,0 +1,112 @@
+{
+  "version": 1,
+  "sheet": {
+    "wave": 3,
+    "page": 2,
+    "faction": "PROTOSS"
+  },
+  "name": "TWILIGHT TEMPLAR (HIGH TEMPLAR)",
+  "faction": "PROTOSS",
+  "portrait": "twilight-templar-high-templar",
+  "stats": {
+    "shield": "3",
+    "speed": "4/7",
+    "armour": "5+",
+    "evade": "6+",
+    "hp": "3",
+    "size": "2"
+  },
+  "supply": [
+    {
+      "models": "1-1",
+      "supply": "0"
+    },
+    {
+      "models": "2-2",
+      "supply": "1"
+    }
+  ],
+  "tags": [
+    "BIOLOGICAL",
+    "LIGHT",
+    "PSIONIC",
+    "GROUND"
+  ],
+  "role": "DAMAGE DEALER",
+  "slot": "SUPPORT",
+  "base": "40MM",
+  "combat": 4,
+  "unit": [
+    {
+      "phase": "Any phase",
+      "abilities": [
+        {
+          "name": "BOUND BY THE KHALA",
+          "type": "REACTION",
+          "cost": "0 PE",
+          "text": "When another Friendly Unit Within 8\" loses Current Supply Value, ready one Exhausted Tactical Card that is not Unique."
+        }
+      ]
+    },
+    {
+      "phase": "Movement",
+      "abilities": [
+        {
+          "name": "PSIONIC GALE",
+          "type": "ACTIVE",
+          "cost": "2 PE",
+          "text": "Place a Psionic Storm token in Line of Sight Within 10\". It stays if this Unit is Destroyed. At each Phase end, centre a Psionic Storm Blast Template on the token. For each Unit with at least one model’s base even partly under it, roll 3 dice plus 1 die per such model. Each 4+ inflicts NON-LETHAL DAMAGE (1) in the Movement Phase or 1 Damage in the Assault Phase. Resolve simultaneous Assault Phase end effects in the order in Part 8.9.4."
+        },
+        {
+          "name": "FEEDBACK",
+          "type": "ACTIVE",
+          "cost": "1 PE",
+          "text": "Choose an Enemy Mechanical or Psionic Unit Within 8\". Until the Round ends, it takes NON-LETHAL DAMAGE (3) after resolving each Active or Reaction Special Ability, except those from Tactical Cards or Faction Cards."
+        },
+        {
+          "name": "WARP-IN",
+          "type": "ACTIVE",
+          "cost": "1 PE",
+          "text": "Use PLACE (6)."
+        }
+      ]
+    },
+    {
+      "phase": "Assault",
+      "weapons": [
+        {
+          "name": "PSI BLAST",
+          "range": "8",
+          "target": "All",
+          "roa": "2",
+          "hit": "3+",
+          "surgeType": "Light",
+          "surgeDice": "D3",
+          "damage": "2",
+          "keywords": [
+            "INSTANT"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "Combat",
+      "weapons": [
+        {
+          "name": "STRIKE",
+          "range": "E",
+          "target": "Ground",
+          "roa": "1",
+          "hit": "4+",
+          "surgeType": "-",
+          "surgeDice": "-",
+          "damage": "1",
+          "keywords": []
+        }
+      ]
+    }
+  ],
+  "upgrade": [],
+  "subfaction": "TEMPLAR CASTE",
+  "trait": "UNIQUE"
+}

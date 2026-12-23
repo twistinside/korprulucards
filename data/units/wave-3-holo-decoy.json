@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "sheet": {
+    "wave": 3,
+    "page": 3,
+    "faction": "TERRAN"
+  },
+  "name": "HOLO DECOY",
+  "faction": "TERRAN",
+  "portrait": "holo-decoy",
+  "stats": {
+    "speed": "7",
+    "armour": "6+",
+    "evade": "6+",
+    "hp": "1",
+    "size": "2"
+  },
+  "supply": [
+    {
+      "models": "1-1",
+      "supply": "0"
+    }
+  ],
+  "tags": [
+    "PSIONIC",
+    "GROUND"
+  ],
+  "role": "TACTICIAN",
+  "slot": "",
+  "base": "32MM",
+  "combat": null,
+  "unit": [
+    {
+      "phase": "Any phase",
+      "abilities": [
+        {
+          "name": "TIMED LIFE",
+          "type": "PASSIVE",
+          "text": "At the End of the Round, remove this Unit."
+        },
+        {
+          "name": "DECOY",
+          "type": "PASSIVE",
+          "text": "This Unit is always Unengaged. It can neither Engage nor be Engaged by Enemy Units. It cannot Charge, Control or Contest Mission Markers. Only abilities that specifically allow it may target this Unit."
+        },
+        {
+          "name": "SURPRISE!",
+          "type": "PASSIVE",
+          "text": "At the End of the Round you may position a Friendly Nova Stealth Mode or Nova Assault Mode in Coherency with this Unit."
+        },
+        {
+          "name": "LETHAL HOLOGRAM",
+          "type": "PASSIVE",
+          "text": "Friendly Weapons gain PRECISION (1) against Enemy Units Within 4\" of this Unit."
+        }
+      ]
+    }
+  ],
+  "upgrade": []
+}

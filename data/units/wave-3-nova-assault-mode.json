@@ -1,0 +1,117 @@
+{
+  "version": 1,
+  "sheet": {
+    "wave": 3,
+    "page": 2,
+    "faction": "TERRAN"
+  },
+  "name": "NOVA ASSAULT MODE",
+  "faction": "TERRAN",
+  "portrait": "nova-assault-mode",
+  "stats": {
+    "speed": "7",
+    "armour": "5+",
+    "evade": "5+",
+    "hp": "8",
+    "size": "2"
+  },
+  "supply": [
+    {
+      "models": "1-1",
+      "supply": "1"
+    }
+  ],
+  "tags": [
+    "BIOLOGICAL",
+    "PSIONIC",
+    "GROUND"
+  ],
+  "role": "DAMAGE DEALER",
+  "slot": "HERO",
+  "base": "40MM",
+  "combat": 2,
+  "unit": [
+    {
+      "phase": "Any phase",
+      "abilities": [
+        {
+          "name": "BATTLE PREPARATION",
+          "type": "PASSIVE",
+          "text": "During Army Building, choose at most one mode of Nova for your army. Nova Assault Mode and Nova Stealth Mode are mutually exclusive."
+        },
+        {
+          "name": "GHOST VISOR",
+          "type": "PASSIVE",
+          "text": "Enemy Units lose HIDDEN Status while Within 6\" of this Unit."
+        }
+      ]
+    },
+    {
+      "phase": "Movement",
+      "abilities": [
+        {
+          "name": "SUPER STIMPACK",
+          "type": "ACTIVE",
+          "cost": "1 CP",
+          "text": "Apply BUFF Speed (2) to this Unit and PRECISION (2) to each of its Weapons."
+        },
+        {
+          "name": "HOLO DECOY",
+          "type": "ACTIVE",
+          "cost": "1 CP",
+          "text": "Use SUMMON (Holo Decoy). The summoned Holo Decoy may then take a Move action immediately."
+        }
+      ]
+    },
+    {
+      "phase": "Assault",
+      "weapons": [
+        {
+          "name": "HELLFIRE SHOTGUN",
+          "range": "8",
+          "target": "Ground",
+          "roa": "3",
+          "hit": "4+",
+          "surgeType": "Light",
+          "surgeDice": "D3",
+          "damage": "2",
+          "keywords": [
+            "ANTI-EVADE (1)",
+            "BURST FIRE 4\" (3)"
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "name": "PHASE REACTOR SUIT",
+          "type": "ACTIVE",
+          "cost": "1 CP",
+          "text": "This Unit can use PLACE (6) if Unengaged."
+        },
+        {
+          "name": "DEVASTATING CHARGE",
+          "type": "PASSIVE",
+          "text": "Immediately after this Unit completes a successful Charge, resolve the IMPACT (4) 4+ effect."
+        }
+      ]
+    },
+    {
+      "phase": "Combat",
+      "weapons": [
+        {
+          "name": "MONOMOLECULAR BLADE",
+          "range": "E",
+          "target": "Ground",
+          "roa": "8",
+          "hit": "3+",
+          "surgeType": "Light, Armoured",
+          "surgeDice": "D6",
+          "damage": "1",
+          "keywords": []
+        }
+      ]
+    }
+  ],
+  "upgrade": [],
+  "trait": "UNIQUE"
+}

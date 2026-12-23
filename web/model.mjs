@@ -134,7 +134,7 @@ export function flatten(card) {
     }
   }
   for (const [key, value] of Object.entries(card)) {
-    if (!["version", "$schema", "combat", "image", "portrait", "crop", "loadout"].includes(key))
+    if (!["version", "$schema", "sheet", "combat", "image", "portrait", "crop", "loadout"].includes(key))
       walk(key, value);
   }
   return fields;

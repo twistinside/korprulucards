@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "sheet": {
+    "wave": 3,
+    "page": 4,
+    "faction": "ZERG"
+  },
+  "name": "BILE LAUNCHER",
+  "faction": "ZERG",
+  "portrait": "bile-launcher",
+  "stats": {
+    "speed": "-",
+    "armour": "4+",
+    "evade": "-",
+    "hp": "10",
+    "size": "3"
+  },
+  "supply": [
+    {
+      "models": "1-1",
+      "supply": "1"
+    }
+  ],
+  "tags": [
+    "ARMOURED",
+    "BIOLOGICAL",
+    "GROUND"
+  ],
+  "role": "DAMAGE DEALER",
+  "slot": "SUPPORT",
+  "base": "100MM",
+  "combat": 5,
+  "unit": [
+    {
+      "phase": "Any phase",
+      "abilities": [
+        {
+          "name": "BIOLOGICAL STRUCTURE",
+          "type": "PASSIVE",
+          "text": "This Unit is immune to IMPACT. It cannot return to Reserves or gain BURROWED Status."
+        },
+        {
+          "name": "DETECTION",
+          "type": "PASSIVE",
+          "text": "While Enemy Units are Within 6\" of this Unit, they lose HIDDEN Status."
+        },
+        {
+          "name": "SOURCE OF CREEP",
+          "type": "PASSIVE",
+          "text": "A Friendly or Enemy Ground Zerg Unit Within 6\" of this Unit, counts as being ON CREEP."
+        }
+      ]
+    },
+    {
+      "phase": "Movement",
+      "abilities": [
+        {
+          "name": "BURROW AMBUSH",
+          "type": "PASSIVE",
+          "text": "When this Unit is nominated to deploy from the Reserves, it may resolve the PLACE (18) effect from the controlling player's Entry Edge. No model may be set Within 10\" of any Enemy model. This Unit's Activation ends."
+        },
+        {
+          "name": "BOMBARD",
+          "type": "ACTIVE",
+          "cost": "1 BM",
+          "text": "Set a Bile Bomb token with DISPLACEMENT Within 24\" on the battlefield. When making a Bile Bomb Ranged Attack this Round, you may ignore its Range and target an Enemy Unit Within 3\" of that token, ignoring HIDDEN Status and Line of Sight. Remove the token once the attack finishes. Immediately before removing it, put a Creep Tumor token in base-to-base contact with it."
+        }
+      ]
+    },
+    {
+      "phase": "Assault",
+      "weapons": [
+        {
+          "name": "BILE BOMB",
+          "range": "12",
+          "target": "Ground",
+          "roa": "6",
+          "hit": "3+",
+          "surgeType": "Light, Armoured",
+          "surgeDice": "D3",
+          "damage": "1",
+          "keywords": [
+            "PIERCE Armoured (2)",
+            "PINPOINT"
+          ]
+        }
+      ],
+      "abilities": [
+        {
+          "name": "INDOMITABLE",
+          "type": "PASSIVE",
+          "text": "While Engaged, this Unit may target and be targeted by Unengaged Enemy Units. In both cases, the defending Unit gains an Evade Roll against those attacks."
+        }
+      ]
+    }
+  ],
+  "upgrade": [],
+  "trait": "UNIQUE"
+}

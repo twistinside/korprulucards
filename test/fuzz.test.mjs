@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { catalog, hashRGB, render } from "./support.mjs";
+import { units, hashRGB, render } from "./support.mjs";
 import { addEntry, newUnit, previewDraft } from "../web/editor.mjs";
 import { choices, choose, setFront } from "../web/loadout.mjs";
 import { fieldLimit, parse, validateProject, weaponStats } from "../web/model.mjs";
@@ -101,7 +101,7 @@ test("fuzz " + count + " editor drafts without mutation or content outside the c
   for (let i = 0; i < count; i++) {
     const card = random(2)
       ? newUnit(pick(["TERRAN", "PROTOSS", "ZERG", "CUSTOM"]))
-      : structuredClone(pick(catalog));
+      : structuredClone(pick(units));
     const face = pick(["unit", "upgrade"]);
     if (!card[face].length || !random(4)) addEntry(card, face, pick(["weapons", "abilities"]));
     const edits = 1 + random(5);

@@ -28,7 +28,7 @@ const siteName = "Korprulu Cards";
           <button id="closeDraft">Close this draft</button>
         </div>
       </details>
-      <button class="primary" id="download"><svg viewBox="0 0 20 20"><path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>Export PNG</button>
+      <button class="primary" id="download" title="Export both sides as separate PNGs"><svg viewBox="0 0 20 20"><path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>Export PNGs</button>
     </div>
   </header>
   <main>
@@ -55,7 +55,7 @@ const siteName = "Korprulu Cards";
           <div id="focusBox" hidden></div>
         </div>
       </div>
-      <div class="meta"><span id="status" role="status">Loading editor…</span><span>1914 × 1264 px &nbsp;·&nbsp; 300 dpi</span></div>
+      <div class="meta"><span id="status" role="status">Loading editor…</span><span id="pngFiles"></span><span>1914 × 1264 px &nbsp;·&nbsp; 300 dpi</span></div>
       <section class="library" id="draftBar" aria-label="My drafts" hidden>
         <div class="libraryTop"><div class="eyebrow">My drafts</div><div class="libraryActions"><button id="previousUnits" aria-label="Previous units">‹</button><button id="nextUnits" aria-label="More units">›</button></div></div>
         <div id="roster"></div>
@@ -80,9 +80,10 @@ const siteName = "Korprulu Cards";
     <div class="filters">
       <input id="presetSearch" type="search" aria-label="Search presets" placeholder="Search units…" autofocus />
       <select id="factionFilter" aria-label="Filter by faction"></select>
+      <select id="waveFilter" aria-label="Filter by wave"></select>
     </div>
     <div id="presetList"></div>
-    <p id="noPresets" role="status" hidden>No matching units. Try another name or faction.</p>
+    <p id="noPresets" role="status" hidden>No matching units. Try a different search, faction or wave.</p>
   </dialog>
   <dialog id="jsonDialog">
     <h2>Edit unit JSON</h2>
